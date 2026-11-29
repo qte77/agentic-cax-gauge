@@ -232,6 +232,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Changed
 
+- `.claude/settings.json` sets `CLAUDE_CODE_AUTO_COMPACT_WINDOW` to `200000` instead of `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` `50`: the percentage applies to the auto-compact window, so with a 200K window set at user level the pair compacted at about 100K ([env vars](https://code.claude.com/docs/en/env-vars)).
 - **Link check excludes one Autodesk news URL**, exact URL only
   (`adsknews.autodesk.com/en/news/upcoming-3d-generative-ai-foundation-models/`): CI's runner
   got 403 on it on two of three attempts on 2026-11-26, and a local lychee run confirmed it
