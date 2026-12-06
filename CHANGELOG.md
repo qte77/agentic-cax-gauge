@@ -102,8 +102,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Documentation
 
+- Landscape §3.2: removed the link to `drawing-agent.com` (owner 2026-12-06). The site
+  refused connections from the CI link check on 2026-12-06; the entry and its text stay.
 - Plan 005 (#152, owner 2026-12-06): an entry-level graph of the landscape docs. The data
-  build (G1a) is ready now and the page (G1b) waits on THEME. The plan has a code, file and
+  build (G1a) is ready now and the page (G1b) waits on THEME, whose kit gate the owner cleared
+  the same day (latest kit, 0.5.0). The plan has a code, file and
   source map, and worker briefs for running G1a, ORBIT and THEME in parallel
   worktrees. Its approval reverses plan 004's "no graph" note for the graph only. Plan 001's
   handoff now says that kit PR qte77/qte77#242 merged on 2026-11-26.
