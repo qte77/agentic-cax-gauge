@@ -102,6 +102,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Documentation
 
+- Landscape §3.2: removed the link to `drawing-agent.com` (owner 2026-12-06). The site
+  refused connections from the CI link check on 2026-12-06; the entry and its text stay.
 - Plan §5 row **THEME** (owner 2026-11-25): brand tokens and dark mode for `report.html` and
   the Pages index from an unedited committed copy of the brand kit's `eyerest.css`; waits for
   the kit PR. Status colours, the viewer and the render PNGs are unchanged.

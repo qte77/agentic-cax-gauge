@@ -31,7 +31,7 @@ Added by the 2026-07-25 marketplace sweep. All of these ship as agent skills:
 |---|---|---|
 | [jdilla1277/agentcad][agentcad] | build123d/CadQuery CLI + MCP. OCCT validity + free-edge count, four-view PNG every run, human-only review viewer | **Highest — see §3.4** |
 | [flowful-ai/cad-skill][cadskill] | CadQuery skill; `--strict` fails on non-watertight via trimesh; 4-6 view PNG shown to the user before finalising | High |
-| [drawing-agent.com][drawingagent] | 2D drawing/DXF to build123d; 8-angle + cross-section render, Gemini compares render to source drawing, up to 10 auto-iterations. No documented watertight/mass check. *Marketing copy only — no public source* | Medium |
+| drawing-agent.com | 2D drawing/DXF to build123d; 8-angle + cross-section render, Gemini compares render to source drawing, up to 10 auto-iterations. No documented watertight/mass check. *Marketing copy only — no public source. Link removed 2026-12-06: the site refused connections from the CI link check* | Medium |
 | [CADSmith][cadsmith] | Academic. OCCT bbox/volume/solid-validity checks **plus** an independent VLM "judge" for holistic assessment | Medium-high conceptually |
 | [rawwerks/VibeCAD][vibecad] · [mfranzon/render][mfrender] · [mitsuhiko/agent-stuff][mitsuhiko] | build123d/OpenSCAD skills with render-to-PNG visual verification; mitsuhiko's mandates human visual confirmation. None check watertight/volume | Medium |
 | [EdwinjJ1/3d-print-skill][printskill] | manifold3d watertight/normals/volume/degenerate/size checks — **and no render step at all**. The mirror image of the skills above | Low-medium |
@@ -657,7 +657,6 @@ as sufficient. **Effect on the plan:** none.
 [mecagent]: https://mecagent.com
 [agentcad]: https://github.com/jdilla1277/agentcad
 [cadskill]: https://github.com/flowful-ai/cad-skill
-[drawingagent]: https://drawing-agent.com/
 [cadsmith]: https://arxiv.org/abs/2603.26512
 [vibecad]: https://github.com/rawwerks/VibeCAD
 [mfrender]: https://github.com/mfranzon/render
