@@ -102,6 +102,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Documentation
 
+- Plan 005 (#152, owner 2026-12-06): an entry-level graph of the landscape docs, built after
+  THEME. Its approval reverses plan 004's "no graph" note for the graph only. Plan 001's
+  handoff now says that kit PR qte77/qte77#242 merged on 2026-11-26.
 - Plan §5 row **THEME** (owner 2026-11-25): brand tokens and dark mode for `report.html` and
   the Pages index from an unedited committed copy of the brand kit's `eyerest.css`; waits for
   the kit PR. Status colours, the viewer and the render PNGs are unchanged.
