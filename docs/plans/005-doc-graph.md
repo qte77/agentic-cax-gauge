@@ -62,8 +62,8 @@ Issue #152 put the whole build after THEME. Its only reason was restyling, which
 - None open. THEME's kit gate was cleared on 2026-12-06: the owner said to use the latest kit.
   On 2026-12-06 that is version 0.5.0 (`brand/ui-kit/package.json` at `qte77/qte77` `main`
   9601d6c). `brand/ui-kit/eyerest.css` last changed in 9cbdfa6 (2026-11-26, the merge of
-  qte77/qte77#242). It has 296 lines, line 7 reads ` * kit version: 0.5.0
-  (brand/ui-kit/package.json)`, and its SHA-256 is
+  qte77/qte77#242). It has 296 lines, line 7 carries
+  `kit version: 0.5.0 (brand/ui-kit/package.json)`, and its SHA-256 is
   `157e7cacdf718b9a244c37873850ccfc98b38a7819f6991794abf534dc51a744`.
 - Merging is the owner's or the session's call under the owner's standing merge rules. A worker never merges.
 
