@@ -85,9 +85,9 @@ Issue #152 put the whole build after THEME. Its only reason was restyling, which
   works. `markdownlint-cli2` and `lychee` are global binaries.
 - **Expected conflicts:** every PR edits `CHANGELOG.md` (Unreleased → Documentation or Added) and
   a plan table. Keep both sides, newest first.
-- **Link check:** on 2026-12-06, `https://drawing-agent.com/` (`docs/reference/landscape.md`,
-  `landscape-adjacent.md`) failed twice with "Connection failed" on PR #154. No PR in this plan
-  touches it, so don't debug it in a worker. A separate PR, if the owner says so, handles it.
+- **Link check:** on 2026-12-06, `https://drawing-agent.com/` failed twice with "Connection
+  failed" on PR #154. The owner had the link removed the same day (#155). If `lychee` fails on
+  another external link, don't debug it in a worker: report it to the session.
 - **After G1a merges, any PR that edits the landscape docs must run `make graph`**, or the
   committed-JSON test fails. That is intended; say so in CONTRIBUTING.md's docs section in G1a's PR.
 - **No CDN or third-party runtime request**, a plan 001 rule. Vendor everything under `site/` and
