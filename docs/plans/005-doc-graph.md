@@ -1,9 +1,9 @@
 ---
 title: Plan 005 — an entry-level graph of the landscape docs, built by parallel workers
-purpose: Onboard the next session to build #152's graph with subagents in worktrees, alongside plan 001's ORBIT and THEME mechanics, without re-mapping
+purpose: Onboard the next session to build #152's graph with subagents in worktrees, alongside plan 001's ORBIT and THEME, without re-mapping
 created: 2026-12-06
 updated: 2026-12-06
-status: approved — G1a, ORBIT and THEME mechanics are ready; G1b waits on THEME
+status: approved — G1a, ORBIT and THEME are ready (owner 2026-12-06); G1b waits on THEME merging
 ---
 
 # Plan 005: an entry-level graph of the landscape docs
@@ -12,7 +12,9 @@ Tracking issue: [#152](https://github.com/qte77/agentic-cax-gauge/issues/152).
 
 ## Handoff: read this first
 
-**State on 2026-12-06:** the owner approved #152 on 2026-12-06. This plan is the first step #152
+**State on 2026-12-06:** the owner approved #152 on 2026-12-06, and the same day confirmed the
+split and the parallel run below, chose the latest brand kit for THEME, and had the
+`drawing-agent.com` link removed (#155). This plan is the first step #152
 asks for, and nothing is built. The work is split in two:
 
 - **G1a, the data build:** stdlib only, so it doesn't wait on THEME.
@@ -27,7 +29,7 @@ Issue #152 put the whole build after THEME. Its only reason was restyling, which
 1. **Wave 1:** spawn three workers **in one message**, each with `isolation: "worktree"`:
    - **W-G1a:** this plan's row G1a.
    - **W-ORBIT:** plan [001](001-v0.md) §5 row ORBIT.
-   - **W-THEME:** plan 001 row THEME, mechanics only.
+   - **W-THEME:** plan 001 row THEME, everything except regenerating the report directories.
 
    Each brief is in §"Worker briefs", pasted whole. The file ownership in §"Wave 1 file ownership"
    is what makes them safe to run together.
@@ -35,10 +37,11 @@ Issue #152 put the whole build after THEME. Its only reason was restyling, which
 3. **Merge order:**
    - G1a first: it shares no source file with the other two.
    - Then ORBIT, then THEME. Both touch `src/caxgauge/report.py`. Bring THEME up to date with
-     `main` after ORBIT merges, rerun its checks, and check its `report.py` hunks still match the
-     reviewed ones.
-4. **Wave 2, after THEME's CSS copy merges:** spawn W-G1b. THEME's CSS copy needs the owner to
-   pass on the kit version, and the THEME row stays open until then.
+     `main` after ORBIT merges, and check its `report.py` hunks still match the reviewed ones.
+     Then, in THEME's worktree, run `make site` (it regenerates the report directories with both
+     the orbit and the theme), `make release_smoke` and the dark-scheme screenshot, commit, and
+     rerun its checks.
+4. **Wave 2, after THEME merges:** spawn W-G1b.
 5. Strike each row in the PR that ships it: G1a and G1b here, ORBIT and THEME in plan 001. After
    G1b, close #152 and set this file's status to closed.
 
@@ -56,8 +59,12 @@ Issue #152 put the whole build after THEME. Its only reason was restyling, which
 
 **Owner gates:**
 
-- THEME's kit version, before THEME's CSS copy and therefore before G1b. The kit PR
-  qte77/qte77#242 merged on 2026-11-26; what remains is the owner passing on the version.
+- None open. THEME's kit gate was cleared on 2026-12-06: the owner said to use the latest kit.
+  On 2026-12-06 that is version 0.5.0 (`brand/ui-kit/package.json` at `qte77/qte77` `main`
+  9601d6c). `brand/ui-kit/eyerest.css` last changed in 9cbdfa6 (2026-11-26, the merge of
+  qte77/qte77#242). It has 296 lines, line 7 reads ` * kit version: 0.5.0
+  (brand/ui-kit/package.json)`, and its SHA-256 is
+  `157e7cacdf718b9a244c37873850ccfc98b38a7819f6991794abf534dc51a744`.
 - Merging is the owner's or the session's call under the owner's standing merge rules. A worker never merges.
 
 **Commands:**
@@ -207,14 +214,14 @@ It shipped in ai-agents-research#554.
 |---|---|---|
 | W-G1a | `scripts/build_doc_graph.py` (new), `tests/test_doc_graph.py` (new), `site/graph/doc-graph.json` (new), `Makefile` (`graph` target only), `CONTRIBUTING.md` (one line: rerun `make graph` after editing the landscape docs), `CHANGELOG.md`, this plan's G1a row | `src/`, `site/index.html`, `scripts/release_smoke.py`, `docs/reference/` |
 | W-ORBIT | `src/caxgauge/report.py` (body, embed and `write_report` (86), which must also put the viewer and mesh beside the report), `src/caxgauge/cli.py` (calls `write_report` at 97), `src/caxgauge/viewer/`, `src/caxgauge/verify/substrate.py` (only if the copy reuses `VIEWER_DIR` (25)), `tests/test_report.py`, `tests/test_cli.py`, `scripts/release_smoke.py`, `tests/test_release_smoke.py`, `Makefile` (`site` target only), regenerated `site/*/` report dirs, `CHANGELOG.md`, plan 001's ORBIT row | `_STYLE`, `src/caxgauge/brand/`, `tests/test_theme.py`, `site/index.html`, `site/graph/` |
-| W-THEME | `src/caxgauge/report.py` (`_STYLE` and inlining only), `src/caxgauge/brand/` (new: the CSS copy's placeholder and its SHA-256 record; hatchling ships everything under `src/caxgauge`, `pyproject.toml` line 37, so no packaging edit), `tests/test_theme.py` (new), one new scheduled workflow under `.github/workflows/`, `CHANGELOG.md`, plan 001's THEME row (status note only, not struck) | the report body, `write_report`, `cli.py`, the viewer, `tests/test_report.py`, `Makefile`, `site/` (the copy and `make site` wait on the kit version) |
+| W-THEME | `src/caxgauge/report.py` (`_STYLE` and inlining only), `src/caxgauge/brand/` (new: the unedited `eyerest.css` copy and its SHA-256 record; hatchling ships everything under `src/caxgauge`, `pyproject.toml` line 37, so no packaging edit), `tests/test_theme.py` (new), one new scheduled workflow under `.github/workflows/`, `site/index.html`, `site/fonts/` (new: Inter for the Pages site only), `CHANGELOG.md`, plan 001's THEME row; after ORBIT merges, the regenerated `site/*/` report dirs | the report body, `write_report`, `cli.py`, the viewer, `tests/test_report.py`, `Makefile`, `site/graph/` |
 
 ## Remaining work: the only list of what is open
 
 | ID | Item | Gate | Done-when |
 |---|---|---|---|
 | G1a | **Graph data build.** `scripts/build_doc_graph.py`, stdlib only, reads the Entry index and the four landscape files and writes `site/graph/doc-graph.json`. Nodes: one per index row (entry, §, date, rank verbatim) and one per section 3.1–3.8. Edges: entry → its section, plus section → section, weighted by the count of `§3.x` mentions | agent, now | PR merged. Tests, written first, pin: every index row becomes exactly one node; every row's § resolves to one of the 8 sections; the cross-section edge rule on a hand-written fixture; the same bytes from two builds and from shuffled input; the committed JSON equals a fresh build, so the test fails when the docs change and the JSON isn't rebuilt; a shape check of the top-level, node and edge keys. `make graph` rebuilds the JSON. `make validate` passes |
-| G1b | **Graph page.** `site/graph/index.html` draws `doc-graph.json` with vendored vis-network 9.1.6, styled with THEME's tokens and dark mode. Linked from `site/index.html` | agent, after THEME's CSS copy and G1a | PR merged. vis-network sits under `site/graph/vendor/` with its licence header kept. No CDN or third-party URL appears in `site/graph/` (grep), and served from 127.0.0.1 the page has zero `network_failures`. `"graph/index.html": 0` is in `release_smoke` `PAGES` and `make release_smoke` is clean. A dark-scheme screenshot has been checked by eye |
+| G1b | **Graph page.** `site/graph/index.html` draws `doc-graph.json` with vendored vis-network 9.1.6, styled with THEME's tokens and dark mode. Linked from `site/index.html` | agent, after THEME and G1a | PR merged. vis-network sits under `site/graph/vendor/` with its licence header kept. No CDN or third-party URL appears in `site/graph/` (grep), and served from 127.0.0.1 the page has zero `network_failures`. `"graph/index.html": 0` is in `release_smoke` `PAGES` and `make release_smoke` is clean. A dark-scheme screenshot has been checked by eye |
 
 These are defaults that the owner can override in review: the paths, the edge rule, committing the
 JSON, and the G1a/G1b split.
@@ -260,20 +267,24 @@ acceptance test.
 - Don't touch `_STYLE`, which belongs to W-THEME.
 - Strike ORBIT in plan 001's table with "PR pending".
 
-**W-THEME (mechanics only):** prepare row THEME of `docs/plans/001-v0.md` §5. Build only what the
-row says may be prepared before the CSS copy:
+**W-THEME:** build row THEME of `docs/plans/001-v0.md` §5, which is the spec. Its done-when is
+the acceptance test. The owner cleared the kit gate on 2026-12-06 with "use the latest kit":
 
-- the inlining in `report.py` at write time;
-- the test that fails when the committed copy's SHA-256 differs from the recorded one, with
-  a placeholder fixture standing in for the copy until it lands;
-- the scheduled newer-version check, as a workflow. It fails on any exit code it doesn't expect:
-  0 means nothing new, 1 means newer with a non-empty report.
+- Copy `brand/ui-kit/eyerest.css` unedited from `qte77/qte77` `main`. Read it with `gh api
+  repos/qte77/qte77/contents/brand/ui-kit/eyerest.css -H "Accept: application/vnd.github.raw"`.
+  Record the kit version from its `kit version:` line and the commit you copied from.
+- On 2026-12-06 the copy was 0.5.0 with SHA-256 `157e7cac…a744` (§"Owner gates"). If `main` has
+  moved on, take the newer one and say so in your report.
+- Record the copy's SHA-256 beside it, and add a test that fails if the two differ. Inline the
+  copy into `report.py` at write time.
+- Add the scheduled newer-version check as a workflow. It fails on any exit code it doesn't
+  expect: 0 means nothing new, 1 means newer with a non-empty report.
+- The status colours stay this repo's choice. Edit only `_STYLE` and the inlining in `report.py`;
+  the body belongs to W-ORBIT.
+- Ship Inter for the Pages site only, under `site/fonts/`. Don't run `make site`: the session runs
+  it after ORBIT merges (handoff step 3). Strike THEME with "PR pending".
 
-Don't fetch or commit the kit's `eyerest.css`, don't run `make site`, and don't strike the row.
-Add a dated status note to the row instead. Edit only `_STYLE` and the inlining in `report.py`;
-the body belongs to W-ORBIT.
-
-**W-G1b (wave 2, after THEME's CSS copy and G1a merge):** build row G1b of this plan.
+**W-G1b (wave 2, after THEME and G1a merge):** build row G1b of this plan.
 
 - Vendor `vis-network.min.js` 9.1.6 from ai-agents-research's `ui/vendor/` with its header kept.
 - Model the page on `ui/doc-graph.html`, cut down to entry and section nodes.

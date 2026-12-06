@@ -104,7 +104,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 - Plan 005 (#152, owner 2026-12-06): an entry-level graph of the landscape docs. The data
   build (G1a) is ready now and the page (G1b) waits on THEME. The plan has a code, file and
-  source map, and worker briefs for running G1a, ORBIT and THEME's mechanics in parallel
+  source map, and worker briefs for running G1a, ORBIT and THEME in parallel
   worktrees. Its approval reverses plan 004's "no graph" note for the graph only. Plan 001's
   handoff now says that kit PR qte77/qte77#242 merged on 2026-11-26.
 - Plan §5 row **THEME** (owner 2026-11-25): brand tokens and dark mode for `report.html` and
