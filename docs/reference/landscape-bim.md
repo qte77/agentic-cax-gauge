@@ -2,7 +2,7 @@
 title: Landscape — BIM (§3.7)
 purpose: Section 3.7 of landscape.md, split out of it on 2026-11-24 so the hub stays navigable
 created: 2026-11-24
-updated: 2026-11-25
+updated: 2026-12-18
 validated_links: 2026-11-15
 status: reference — dated, not needed to build
 ---
@@ -183,6 +183,11 @@ millimetres plus clash and clearance rules (vendor claims). The page doesn't say
 drawing comparison is computed. The idea is sound for MB: a number per element against a stated
 tolerance, not one overall score. **Effect on the plan:** none.
 
+A [post][movingatomsmep] speaking for Moving Atoms describes a run in which five agents designed the building
+services of an eight-storey office and a sixth reviewed them, in 4.5 hours. The post says all
+371 issues found were resolved. The reviewer is another agent, and the post describes no
+fixed check and no engineer's sign-off, so "all resolved" is the system's word about itself.
+
 **Added 2026-12-18 — [Gradon][gradon]** (Rank: adjacent (low)). An assistant for civil and
 building firms that works inside Revit, AutoCAD, Civil 3D and similar tools; closed, offered
 as a paid pilot. The vendor labels every output as AI-made and requires review by a
@@ -335,6 +340,7 @@ gain the export-log and `failedUploadOptional` points if it activates.
 [constoryc]: https://www.ycombinator.com/companies/constor
 [atlas]: https://arxiv.org/abs/2612.12474
 [movingatoms]: https://movingatoms.ai/
+[movingatomsmep]: https://www.linkedin.com/posts/ahmad-saroya-a05400237_ai-bim-vdc-ugcPost-7535786958099234816-rjhS/
 [gradon]: https://heygradon.com/
 [awesomeaeco]: https://github.com/awesome-aeco/Awesome-AECO
 [archlang]: https://archlang.uk/

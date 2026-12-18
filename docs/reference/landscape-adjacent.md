@@ -114,12 +114,40 @@ fix for the unitless-`8` slip in §3.8 (a bare number that a tool took in the wr
 Nothing here is a Python dependency candidate (C#, §2); it is a design note for any future
 brief or check that takes parameters with units. **Rank: adjacent (low).**
 
+**Update 2026-12-18: the same 21 public repos, and what changed in them.**
+
+- [PicoGK 2.4.0][picogk240] (2026-11-12) confirms the 2.x line is in maintenance, with main
+  work in PicoGK.Core. It adds Linux support, which LEAP71 calls experimental and untested
+  beyond basic smoke tests.
+- PicoGK.Core still says "do not use yet"; its last commit is from 2026-11-13. The Chondrite
+  Store and Compile READMEs still say early development.
+- More quantities now carry their unit or meaning in the type: an `Overhang` type (2.2.0,
+  2026-06-05) and a `Rad` type for angles (2.3.0, 2026-08-05), which broke existing code on
+  purpose.
+
 **Two findings for this project.** (1) `PicoGKUnitTests` asserts measured voxel volumes
 against closed-form values (a sphere's) — the same oracle pattern as our briefs' bounds.
 (2) PicoGK's own volume measurement is wrong for closed hollow bodies:
-[Discussion #118][picogk118] (2026-09-25, unanswered) reports a hollow sphere measured at
-the solid sphere's volume (+14.26 %), while the triangle mesh itself is correct — so a
-representation that is watertight by construction can still report a wrong number.
+[Discussion #118][picogk118] (2026-09-25, still unanswered on 2026-12-18) reports a hollow
+sphere measured at the solid sphere's volume (+14.26 %), while the triangle mesh itself is
+correct — so a representation that is watertight by construction can still report a wrong
+number.
+
+**Added 2026-12-18: #118 was not a one-off.** Users reported four more faults of the same
+kind, where the geometry engine returns a plausible wrong answer without an error:
+
+| Fault | State |
+|---|---|
+| On some Linux systems, the inside test `bIsInside` returned true for every point ([#116][picogk116]) | Fixed 2026-11-11 ([PR #115][picogkpr115]) |
+| ShapeKernel's moment of inertia weighed a shell instead of the solid: +25 % at 5 mm voxels, +57 % at 1 mm ([#117][picogk117]) | Fixed 2026-11-13 ([PR #17][skpr17]) |
+| `voxShell` with two offsets returned a solid with no cavity | Fixed 2026-11-11 ([PR #119][picogkpr119]) |
+| STL import reads the header `UNITS=m` as millimetres, and ignores the scale argument for binary files ([#123][picogk123]) | Scale: fixed in 2.4, says LEAP71. Units: falling back to millimetres is intended, since STL has no standard unit |
+
+Two lessons fit this gauge (our reading). The inertia error grew as the voxels got finer.
+The existing test missed it, says the reporter, because its disc was too thin to tell a shell
+from a solid: a known-answer test needs a shape on which the fault shows. And a part should be measured by something
+other than the tool that made it, from the exported mesh, which is what `caxgauge check`
+does. **Effect on the plan:** none.
 
 **The one finding worth keeping past the "not a build candidate" filter.** PicoGK is
 **voxel-field/signed-distance-field based, not B-Rep** — confirmed by reading the actual
@@ -646,6 +674,14 @@ work, which plan §3.1 calls
 correlated failure, not independent verification. "Every item passing" is a green result read
 as sufficient. **Effect on the plan:** none.
 
+**Solvaix, update 2026-12-18.** A third party's [LinkedIn post][solvaixhouse] credits it with a
+second simulated run, on a larger house: four agents design, a fifth reviews. An automated clash check on
+every commit found 35 clashes and the reviewing agent 22 more, all reported fixed. Our
+reading: better than the run above, because a fixed check and a model now report separately.
+The post mentions no engineer's review and links no model. An eight-storey office run that
+secondary reports credit to Solvaix is claimed in a post that speaks for Moving Atoms
+([§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate)).
+
 **Added 2026-12-18 — leads routed through issue #153: Sculta, HappyCAD, Leo AI.**
 
 **[Sculta][sculta]** (Rank: adjacent (low); GPL-3.0, Rust, repository created 2026-12-02, formerly
@@ -667,6 +703,28 @@ says the Simulation Agent meshes the model and runs a real solver, for structura
 cases, and matches NAFEMS reference values within 0.05%. No report was found, so this is a
 vendor claim. Validating against NAFEMS cases is the right kind of evidence, the known-answer
 test this repo uses for its own checks. A simulation result stays information for a human here.
+
+**Added 2026-12-18 — leads from the owner's screenshots and issue #158: agents and their
+checks.** All ranked adjacent (low), none changes the plan, and every figure is the author's
+own.
+
+- **[USDCraft v2][usdcraft]** (NVIDIA and others, 2026-12-02). An agent writes typed part
+  programs that compile to simulation-ready OpenUSD assets: meshes and joints, no B-rep. A
+  physics simulator, fixed checks and a vision model judge the result. The system also
+  improves itself, and that loop may edit the test program. A rising score then partly
+  measures its own tests, which is why this repo rules out self-critique loops.
+- **[Forgis, control programs for machines][forgis]** (2026-12-14). Claude Code got only the
+  documents for four machines, not the simulator or the tests. All 20 programs passed the
+  company's acceptance tests at the first attempt. Each took under 7 minutes; the specs and
+  tests took 3 days. On a real line, a slipping belt and a flickering sensor then showed what
+  the tests had not covered. No repository was found. Worth keeping: hide the tests from the
+  agent, and count the cost of writing them.
+- **[Factory plan graded by a frozen simulation][duygun]** (Eren Duygun, synthetic plant). The
+  agent predicted a 35% shorter lead time; a simulation fixed before the run measured 31%.
+  The plan and its check were separate, though the post's author built the check.
+- **Molitor's videos** on fragmented engineering tools ([announcement][molitorvid]). Opinion
+  and a design walk-through across several tools; the posts describe no checking method. The
+  videos themselves weren't watched.
 
 [cadassistant]: https://arxiv.org/abs/2412.13810
 [zoo]: https://zoo.dev
@@ -696,6 +754,18 @@ test this repo uses for its own checks. A simulation result stays information fo
 [picogklegacy]: https://github.com/leap71/PicoGK.Legacy
 [picogkcore]: https://github.com/leap71/PicoGK.Core
 [picogk118]: https://github.com/leap71/PicoGK/discussions/118
+[picogk116]: https://github.com/leap71/PicoGK/discussions/116
+[picogk117]: https://github.com/leap71/PicoGK/discussions/117
+[picogk123]: https://github.com/leap71/PicoGK/discussions/123
+[picogkpr115]: https://github.com/leap71/PicoGK/pull/115
+[picogkpr119]: https://github.com/leap71/PicoGK/pull/119
+[skpr17]: https://github.com/leap71/LEAP71_ShapeKernel/pull/17
+[picogk240]: https://github.com/leap71/PicoGK/releases/tag/PicoGK-v2.4.0
+[solvaixhouse]: https://www.linkedin.com/posts/drmiguel22_aiagents-bim-mepengineering-ugcPost-7538159220056219649-9DVh/
+[usdcraft]: https://arxiv.org/abs/2612.03411
+[forgis]: https://www.linkedin.com/posts/martellifederico_we-ran-an-experiment-at-forgis-using-claude-ugcPost-7538032479828553728-uvE5/
+[duygun]: https://www.linkedin.com/posts/eren-duygun_industrialai-manufacturing-operations-ugcPost-7537809678425051136-hIwy/
+[molitorvid]: https://www.linkedin.com/posts/dirk-molitor_20000-followers-thank-you-so-much-ugcPost-7537146517577666560-ahs3/
 [noyron]: https://leap71.com/noyron/
 [steenkencase]: https://engineer-your-idea.com/en/blog/agentic-cad-room-booking-sign/
 [steenkenrun1]: https://engineer-your-idea.com/en/blog/agentic-cad-pi4-housing/

@@ -42,6 +42,8 @@ run-hygiene principles carry over.
 | [CADPrompt, arXiv 2410.05340](https://arxiv.org/abs/2410.05340) | 200 references hand-written by one CAD expert, checked against the target in Blender, mismatches returned to the expert | Point-cloud distance, compile rate; its authors call distance metrics "noisy" |
 | [CADTests, arXiv 2605.07807](https://arxiv.org/abs/2605.07807) (abstract only) | — | Executable tests of the prompt's geometric and topological requirements |
 | [CADGenBench](https://github.com/huggingface/cadgenbench) (Hugging Face, Apache-2.0 code; read 2026-12-18) | Held privately; only the leaderboard reads them | Validity gate, then surface-distance F1 and volume IoU, interface match and topology (Betti numbers) |
+| [Workflow-CAD, arXiv 2611.38444](https://arxiv.org/abs/2611.38444) ([repo][wfcad]; read in part 2026-12-18) | 200 tasks for an agent driving SolidWorks: text to part, three views to part, assembly | Geometry checks on the delivered STEP file with OpenCASCADE |
+| [cad-agent][gyam] (TheGyam, MIT; README read 2026-12-18) | 30 part specs, each with a hand-written reference | One valid solid, bounding box, volume, every hole, minimum wall, then a boolean difference against the reference |
 
 Most CAD benchmarks score shape distance against one reference. This project has no reference
 model. Its oracle is a closed-form bound plus a human looking at the render, which is closer
@@ -66,6 +68,33 @@ external task set for `bench/` if BENCH-3 ever needs one.
 
 Mistral and NVIDIA [say][mistral-nv] they will build benchmarks for agents on CAE and EDA work.
 Read 2026-12-18: announced only, with no release date or licence.
+
+**Added 2026-12-18: three results on agents that pass most checks and still fail.** All
+figures are the authors' own; nothing was re-run here.
+
+- **[Physical-Engineering's Last Exam][ple]** (PLE; Google with Mercor, 85 tasks, [code][plerepo]
+  Apache-2.0). 41 tasks have fixed executable graders; in most, hard constraints gate the
+  quality part of the score. For the best setup on those tasks, a submitted item met 91% of
+  its constraints on average, but only 41.3% of items met every hard one. The other 44 tasks
+  are graded by a model against a rubric; the part we read gives no agreement figure with
+  human graders. The appendices weren't read.
+- **Ten tries at the same part** ([LinkedIn post][locci] by Dirk Molitor on a test by Carlo
+  Locci; no paper or repo found). Two open-weight models wrote build123d scripts for 18 parts
+  over 1,080 runs, against a pass threshold fixed beforehand. A single attempt was right 61 to
+  69% of the time; 83 to 94% of tasks were solved at least once in ten.
+- **cad-agent** (table above). Without help, 41% of first attempts ran without an error but
+  were wrong, and 13% passed. A hand-written guide raised the pass rate within
+  five attempts from 59% to 76% over three runs; lessons the agent wrote for itself brought no measured benefit.
+
+**Our reading:** the first and third support the rule that green is necessary, not
+sufficient. The second says our pilot's three runs per brief and tool are too few to rank
+tools. **Effect on the plan:** none now; it bears on BENCH-3's run count.
+
+**Testing the checker itself.** cad-agent's checker must pass all 30 references and reject 61
+deliberately broken copies, each for the expected reason. Workflow-CAD's README describes the
+same for its graders: each altered reference must fail exactly the items it was altered to
+fail. Our known-bad controls (§3) do this on a smaller scale. Workflow-CAD's code is
+PolyForm Noncommercial and its benchmark data CC BY-NC 4.0, so neither can be reused here.
 
 ## 3. Where this repo stands (2026-11-14)
 
@@ -122,7 +151,9 @@ lint-clean.
 - an infeasible brief (bounds no part can meet) among the controls
 - a gauge-version stamp in each run's provenance, so verdicts aren't compared across gauge
   changes
-- planted-defect parts in the blind sheet
+- planted-defect parts in the blind sheet (§2 has two projects that test their checkers this
+  way)
+- more runs per brief, with the spread reported, before comparing tools (§2)
 - calling the current public briefs a regression fixture, not a held-out set
 
 Not read at source, not cited: the SWE-bench Verified announcement, CAD-Coder,
@@ -132,3 +163,8 @@ left out.
 [cgb-valid]: https://github.com/huggingface/cadgenbench/blob/main/docs/metrics/cad_validity.md
 [cgb-iface]: https://github.com/huggingface/cadgenbench/blob/main/docs/metrics/interface_match.md
 [mistral-nv]: https://mistral.ai/news/mistral-nvidia-ai-for-industrial-engineering/
+[wfcad]: https://github.com/workflowcad/Workflow-CAD
+[gyam]: https://github.com/TheGyam/cad-agent
+[ple]: https://arxiv.org/abs/2610.30537
+[plerepo]: https://github.com/google-research/ple
+[locci]: https://www.linkedin.com/posts/dirk-molitor_if-you-thought-the-biggest-challenge-in-agentic-ugcPost-7538165792748568576-SxL7/
