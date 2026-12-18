@@ -657,7 +657,7 @@ figures are the author's own, and nothing was installed or run. What it doesn't 
 by something other than the tool that made the part. GPL-3.0 also rules out copying code from
 it. **Effect on the plan:** none.
 
-**[HappyCAD][happycad]** (Rank: adjacent (low); closed, by Energent.ai). Designs single parts
+**[HappyCAD][happycad]** (Rank: adjacent (low); closed, © Cambio Corp.). Designs single parts
 and small assemblies and exports STEP, STL, 3MF, drawings and a parts list. The page says it
 checks stress, fit and manufacturability, but gives no method and no pass criteria.
 **Effect on the plan:** none.

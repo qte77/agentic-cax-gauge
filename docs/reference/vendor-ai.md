@@ -86,8 +86,9 @@ approximate; corrected dates below come from first-party sources.
     turns reference images into parametric models. No AI client is named. Availability, tool
     list, permissions and undo aren't stated.
   - The Validation Agent takes a plain-language request and runs the matching **Check-Mate**
-    checks, Siemens' existing rule checks, on parts, assemblies and drawings. DFM Advisor checks
-    milling, drilling and injection molding.
+    checks on parts, assemblies and drawings. The post doesn't explain Check-Mate; we read it
+    as Siemens' fixed rule checker. DFM Advisor checks milling, drilling and injection
+    molding.
   - **Relevance:** fixed rules decide, as in this gauge. But a model picks which rules run,
     while here the bounds are declared up front, so a wrong pick there could leave a fault
     unchecked. The post doesn't say the checks run on what the MCP server generates, and doesn't say
@@ -174,7 +175,8 @@ approximate; corrected dates below come from first-party sources.
 First-party (vendor): Dassault — [CATIA R2026x FD03][d-catia] ✓, [SOLIDWORKS AI
 companions][d-sw] ✓, [DELMIA AI-assisted programming][d-delmia], [Command Intelligence
 community post][d-ci]. Siemens — [NX Summer 2025][s-nx], [CES 2026 copilots][s-ces] ✓,
-[AI BOM agent][s-bom] ✓, [Designcenter 2612][s-2612]. Autodesk — [Fusion Compute MCP][a-compute] ✓, [Fusion MCP][a-mcp],
+[AI BOM agent][s-bom] ✓, [Designcenter 2612][s-2612]. Autodesk —
+[Fusion Compute MCP][a-compute] ✓, [Fusion MCP][a-mcp],
 [Fusion Data MCP][a-data], [Assistant script execute][a-script] ✓, [neural CAD
 announcement][a-neural], [AU 2026 workflows][a-au26]. Ansys — [GeomAI][an-geomai],
 [latent space blog][an-latent], [2025 R2 release][an-r2]. PTC — [Onshape AI Advisor][p-adv],

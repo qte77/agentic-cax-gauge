@@ -129,9 +129,10 @@ cross-check is not wired.
   which would be prediction, not a generative world model — the specific source found for
   this (Buildings 16(4):690) 403'd on direct fetch and did not survive independent
   verification, so treat the clash-prediction sub-claim as unconfirmed rather than cited.
-  **2026-12-18:** still true. World Labs' [Atlas report][atlas] (2026-12-08) describes a model
-  that outputs images, video, depth, point clouds and splats: something to look at, with no
-  metric-accuracy claim and no building elements to check.
+  **2026-12-18:** still true. The abstract of World Labs' [Atlas paper][atlas] (2026-12-08)
+  describes a model that generates new views of a scene one frame at a time. It reports wins
+  on view-synthesis and reconstruction benchmarks, but no accuracy in real-world units and no
+  building elements to check.
 - **LoRA fine-tuning** — proven technique (HF PEFT, [OpenECAD][openecad]/[GeoCAD][geocad]
   above), but no BIM- or CAx-verification-specific LoRA model exists yet. Owning one means
   owning training data, weights, and hosting — the opposite of this project's "works with no
@@ -183,9 +184,10 @@ drawing comparison is computed. The idea is sound for MB: a number per element a
 tolerance, not one overall score. **Effect on the plan:** none.
 
 **Added 2026-12-18 — [Gradon][gradon]** (Rank: adjacent (low)). An assistant for civil and
-building firms that works inside Revit, AutoCAD, Civil 3D and similar tools; closed, paid pilot
-only. The vendor labels every output as AI-made and requires review by a licensed professional.
-It lists clash and code checks without a method. **Effect on the plan:** none.
+building firms that works inside Revit, AutoCAD, Civil 3D and similar tools; closed, offered
+as a paid pilot. The vendor labels every output as AI-made and requires review by a
+licensed professional. It lists clash and code checks without a method.
+**Effect on the plan:** none.
 
 **Added 2026-12-18 — [Awesome-AECO][awesomeaeco]**, a maintained CC0 list of open-source
 building and construction tools. A place to look before the next BIM search; its entries weren't
