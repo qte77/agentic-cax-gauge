@@ -88,8 +88,9 @@ approximate; corrected dates below come from first-party sources.
   - The Validation Agent takes a plain-language request and runs the matching **Check-Mate**
     checks, Siemens' existing rule checks, on parts, assemblies and drawings. DFM Advisor checks
     milling, drilling and injection molding.
-  - **Relevance:** the model picks the checks and fixed rules decide, the same split as this
-    gauge. The post doesn't say the checks run on what the MCP server generates, and doesn't say
+  - **Relevance:** fixed rules decide, as in this gauge. But a model picks which rules run,
+    while here the bounds are declared up front, so a wrong pick there could leave a fault
+    unchecked. The post doesn't say the checks run on what the MCP server generates, and doesn't say
     how a check that could not run is reported.
 
 ## Autodesk

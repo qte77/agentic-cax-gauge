@@ -129,10 +129,10 @@ this baseline.
 
 **Added 2026-12-18: a vendor's own case of a better part making a worse car.** [OpenAI's post
 on Mazda][mazda] (2026-12-09, read at source; simulation results reported by the vendor) has an
-agent loop through geometry in Siemens NX, meshing in HyperMesh and OpenFOAM runs. One front
-panel had a 12.8% lower local pressure deficit than the production part. Mazda's whole-car run
-in STAR-CCM+ then showed total drag going up. The agent met the target it was given, and only a
-check at a wider scope, in a different solver run by the customer, showed the target was wrong.
+agent reshaping a front panel and simulating each version in OpenFOAM. One version had a 12.8%
+lower local pressure deficit than the production part. Mazda's whole-car run in STAR-CCM+ then
+showed total drag going up. The local number improved, and only a check at a wider scope, in a
+different solver run by the customer, showed that the car got worse.
 The page mentions no wind tunnel or crash test and no acceptance step for the agent's designs.
 
 **Surrogates, same date, vendor claims.** OpenAI reports 0.95% average drag error on DrivAerML
