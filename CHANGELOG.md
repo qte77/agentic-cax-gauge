@@ -102,6 +102,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Documentation
 
+- **Plan 005 is ready to run in parallel (owner 2026-12-18).** The handoff now covers worktrees
+  under `/tmp`, tested with `make validate`, `make release_smoke` and `make site`; the guided M3
+  review; and a second wave with the graph page and the upstream watch. The source map is
+  refreshed. Plan 001 gains row WATCH (#150, upstream releases and licences only).
 - **Benchmarking: three papers where passing the visible checks was not enough, 2026-12-18.**
   CADAgentBench, CAE-Bench and PySWBench in `benchmarking.md` §2; four more papers dropped
   with a reason in `landscape.md` §3.0. No plan change.
