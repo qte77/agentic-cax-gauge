@@ -102,6 +102,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Documentation
 
+- `bench/fly/README.md` lists the environment variables `launch.sh` reads (`BENCH_APP`,
+  `BENCH_REGION`, `BENCH_MAX_WAIT`, `BENCH_TMP`), and says that `BENCH_APP` must match
+  `fly.toml` and that no `BENCH_*` variable reaches the Machine.
 - Landscape §3.2: removed the link to `drawing-agent.com` (owner 2026-12-06). The site
   refused connections from the CI link check on 2026-12-06; the entry and its text stay.
 - Plan 005 (#152, owner 2026-12-06): an entry-level graph of the landscape docs. The data

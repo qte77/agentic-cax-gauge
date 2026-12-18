@@ -4,7 +4,7 @@
 #   bench/fly/launch.sh 'bim-*' ifcopenshell 3 && bench/rescore.sh 'bim-*'
 #
 # Needs: `fly auth login` (browser) and the app secret CLAUDE_CODE_OAUTH_TOKEN, set once by
-# the owner (bench/fly/README.md). Env: BENCH_APP (default caxgauge-bench), BENCH_REGION.
+# the owner. Env: BENCH_APP, BENCH_REGION, BENCH_MAX_WAIT, BENCH_TMP (bench/fly/README.md).
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
