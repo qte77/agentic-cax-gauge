@@ -2,7 +2,7 @@
 title: Incumbent CAD vendors' AI features — what shipped, how it is used, what it checks
 purpose: Reference for the vendor AI tools named in the 2026-10-23 "vendor war" timeline; not needed to build
 created: 2026-10-23
-updated: 2026-11-12
+updated: 2026-12-18
 validated_links: 2026-11-12
 status: reference
 ---
@@ -37,8 +37,10 @@ approximate; corrected dates below come from first-party sources.
 4. **No vendor offers an independent check of what the AI made.** The checks on offer are
    human ones: approve the plan before it runs (Autodesk Assistant), confirm the change
    (Siemens AI BOM agent), "engineer review" (Dassault). Ansys GeomAI leaves physics checks
-   to an optional step the user adds. Nothing resembles a deterministic check of the result —
-   the gap this project fills.
+   to an optional step the user adds. Nothing resembled a deterministic check of the result on
+   2026-10-23. **Narrowed 2026-12-18:** Siemens' Designcenter 2612 has an agent that runs its
+   rule checks (see Siemens below). The gap that remains is a check that is independent of the
+   vendor's own tool, works on an exported file and needs no licence.
 5. **Second-party evidence is thin.** Most trade coverage rewrites press releases. The
    useful exceptions are user forum threads, quoted below.
 
@@ -51,6 +53,9 @@ approximate; corrected dates below come from first-party sources.
   assemblies to converting images to meshes, running simulation studies, or troubleshooting
   design errors". SaaS only; not in CATIA V5 (GoEngineer, reseller, 2026-10-01). Dassault's
   own LEO "is a separate product from Leo AI" (the startup, `landscape.md` §3.2).
+- **3DEXPERIENCE over MCP** — the [platform page][d-3dx] (read 2026-12-18) says customers can
+  connect their own AI agents through MCP services, and that critical changes and large data
+  updates need human review before they run. No tool list or availability is stated.
 - **CATIA Command Intelligence** — suggests inputs and next commands inside Part Design and
   Generative Shape Design (3DSwym community post, 2025-11-20). The "30 % design-speed-up"
   figure is attributed to CATIA's CEO by DEVELOP3D (2025-12-16), with no method. Assists only.
@@ -74,6 +79,18 @@ approximate; corrected dates below come from first-party sources.
   said Aug 2026): "a BOM-aware agentic experience that is embedded in PLM. It can understand
   bill of materials (BOM) structures, analyze impact, and execute changes within governed
   workflows", with human confirmation for BOM updates. PLM data, not geometry.
+
+- **Designcenter 2612: MCP server and Validation Agent** — Siemens' [release blog][s-2612]
+  (2026-12-03, read 2026-12-18; vendor claims):
+  - The MCP server connects language models to Designcenter to create and query designs, and
+    turns reference images into parametric models. No AI client is named. Availability, tool
+    list, permissions and undo aren't stated.
+  - The Validation Agent takes a plain-language request and runs the matching **Check-Mate**
+    checks, Siemens' existing rule checks, on parts, assemblies and drawings. DFM Advisor checks
+    milling, drilling and injection molding.
+  - **Relevance:** the model picks the checks and fixed rules decide, the same split as this
+    gauge. The post doesn't say the checks run on what the MCP server generates, and doesn't say
+    how a check that could not run is reported.
 
 ## Autodesk
 
@@ -142,8 +159,9 @@ approximate; corrected dates below come from first-party sources.
 
 ## What this means for this project
 
-- **Nothing here replaces or competes with an independent check** of generated geometry; the
-  vendors put a human in the loop and stop there.
+- **Nothing here replaces an independent check** of generated geometry. Most vendors put a human
+  in the loop and stop there. Siemens (2026-12) comes closest, with an agent that runs rule
+  checks inside its own licensed tool.
 - **Fusion Compute MCP is actionable:** it could add a Fusion track to the benchmark, run
   from a Linux host or a Fly.io machine, scored by `caxgauge check` like the build123d and
   OpenSCAD tracks. Needs a Fusion licence; the beta caps concurrency. Not started — see plan
@@ -155,7 +173,7 @@ approximate; corrected dates below come from first-party sources.
 First-party (vendor): Dassault — [CATIA R2026x FD03][d-catia] ✓, [SOLIDWORKS AI
 companions][d-sw] ✓, [DELMIA AI-assisted programming][d-delmia], [Command Intelligence
 community post][d-ci]. Siemens — [NX Summer 2025][s-nx], [CES 2026 copilots][s-ces] ✓,
-[AI BOM agent][s-bom] ✓. Autodesk — [Fusion Compute MCP][a-compute] ✓, [Fusion MCP][a-mcp],
+[AI BOM agent][s-bom] ✓, [Designcenter 2612][s-2612]. Autodesk — [Fusion Compute MCP][a-compute] ✓, [Fusion MCP][a-mcp],
 [Fusion Data MCP][a-data], [Assistant script execute][a-script] ✓, [neural CAD
 announcement][a-neural], [AU 2026 workflows][a-au26]. Ansys — [GeomAI][an-geomai],
 [latent space blog][an-latent], [2025 R2 release][an-r2]. PTC — [Onshape AI Advisor][p-adv],
@@ -169,9 +187,11 @@ Second-party: [DEVELOP3D on CATIA R2026x][2-d3d], [GoEngineer on AI in CATIA][2-
 [d-sw]: https://blogs.solidworks.com/products/solidworks/meet-the-solidworks-ai-design-companions
 [d-delmia]: https://blog.3ds.com/brands/delmia/how-delmia-machining-delivers-ai-assisted-programming/
 [d-ci]: https://3dswym.3dexperience.3ds.com/post/catia-user-community/command-intelligence-r2026x_vI6xhOylQFywZV_sjCaq3Q
+[d-3dx]: https://www.3ds.com/products/3dexperience
 [s-nx]: https://news.siemens.com/fr-ca/siemens-designcenter-nx-summer-2025/
 [s-ces]: https://news.siemens.com/en-us/siemens-unveils-technologies-to-accelerate-the-industrial-ai-revolution-at-ces-2026/
 [s-bom]: https://blogs.sw.siemens.com/teamcenter/ai-bom-agent-plm-engineering-change/
+[s-2612]: https://blogs.sw.siemens.com/designcenter/designcenter-2612-release-design-without-limits/
 [a-compute]: https://www.autodesk.com/products/fusion-360/blog/fusion-compute-mcp/
 [a-mcp]: https://www.autodesk.com/products/fusion-360/blog/introducing-the-fusion-mcp-opening-fusion-to-ai-powered-workflows/
 [a-data]: https://www.autodesk.com/products/fusion-360/blog/introducing-the-autodesk-fusion-data-mcp-server/

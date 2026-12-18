@@ -102,6 +102,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Documentation
 
+- **Landscape: leads from issues #151, #153, #158 and #159, read at source 2026-12-18.**
+  CADGenBench, the closest published relative of this gauge's checks, in `benchmarking.md`;
+  Siemens' Validation Agent, which narrows the "no vendor checks its AI's output" claim, in
+  `vendor-ai.md`; OpenAI's Mazda case, the PyAnsys and MATLAB MCP servers and two surrogates
+  in `cae.md`; Sculta, HappyCAD, Moving Atoms, Gradon and Awesome-AECO in the landscape.
 - `bench/fly/README.md` lists the environment variables `launch.sh` reads (`BENCH_APP`,
   `BENCH_REGION`, `BENCH_MAX_WAIT`, `BENCH_TMP`), and says that `BENCH_APP` must match
   `fly.toml` and that no `BENCH_*` variable reaches the Machine.

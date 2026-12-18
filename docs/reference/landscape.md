@@ -2,7 +2,7 @@
 title: Landscape — evidence, competitors, backend choice, contribution stance
 purpose: The research behind the design decisions, split out of plan 001 so the plan stays a plan
 created: 2026-07-20
-updated: 2026-11-25
+updated: 2026-12-18
 validated_links: 2026-11-15
 status: reference — dated, not needed to build
 ---
@@ -134,6 +134,8 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 | Agentic AI in Engineering and Manufacturing (MIT-funded interview study) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-23 | adjacent (low) |
 | matchline | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-23 | adjacent (low) as a tool, but it changes a positioning claim |
 | Solvaix | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-23 | adjacent (low) |
+| Sculta (formerly Forma) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
+| HappyCAD | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
 | earthtojake/text-to-cad | [§3.3](#33-earthtojaketext-to-cad--the-largest-adjacent-project) | 2026-07-20 (analysed; figures re-verified 2026-07-25) | not stated |
 | jdilla1277/agentcad (closest on thesis) | [§3.4](#34-jdilla1277agentcad--the-closest-on-thesis) | 2026-07-25 (found by sweep) | not stated |
 | ahujasid/blender-mcp | [§3.5](#35-cad-mcp-servers) | not stated | not stated |
@@ -157,6 +159,9 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 | OmniParser v2 | [§3.6](#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg) | not stated | not stated |
 | Free alternatives to Revit for an agent BIM track (IfcOpenShell, ifc-lite, others) | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-26 | not stated |
 | Constor | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-11-14 | adjacent (low) |
+| Moving Atoms | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-18 | adjacent (low) |
+| Gradon | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-18 | adjacent (low) |
+| Awesome-AECO | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-18 | not stated |
 | ArchLang | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-11-15 | adjacent (low) |
 | IfcOpenShell 0.9.0 + trimesh | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
 | ifcopenshell.validate, IfcClash, IfcTester | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
@@ -258,6 +263,17 @@ this file from an unrelated 2026-10-26 `rhino-mcp` entry, so the lead may be the
 recurring, not new evidence. A Molitor knowledge-graph lead also lacked a URL and could not
 be matched to a specific first-party source — **resolved 2026-11-12:** it is his whitepaper's
 context-management chapter (§3.2, the Molitor entries).
+
+**2026-12-18 — leads routed through issues #151, #153, #158 and #159.** Findings landed in
+§3.2, §3.7, [`benchmarking.md`](benchmarking.md) §2, [`cae.md`](cae.md) §3 and §5, and
+[`vendor-ai.md`](vendor-ai.md). **Dropped:**
+
+- PTC's agent connectors: the release pages weren't read at source, so they aren't cited.
+- Dalus: its page shows prompts to paste, not the Fusion consistency check the lead described.
+- REA: reverse-engineers software, not CAD.
+- Quilter: no first-party source for a language model routing an Altium board for 62 hours.
+- SPREAD AI's engineering model: scored on tickets and data queries, not geometry.
+- The Accenture, Volkswagen and IAV joint venture: an ownership change, nothing to check against.
 
 ### 3.1 Backend decision
 

@@ -2,7 +2,7 @@
 title: Landscape — adjacent projects (§3.2)
 purpose: Section 3.2 of landscape.md, split out of it on 2026-11-24 so the hub stays navigable
 created: 2026-11-24
-updated: 2026-11-25
+updated: 2026-12-18
 validated_links: 2026-11-15
 status: reference — dated, not needed to build
 ---
@@ -646,6 +646,28 @@ work, which plan §3.1 calls
 correlated failure, not independent verification. "Every item passing" is a green result read
 as sufficient. **Effect on the plan:** none.
 
+**Added 2026-12-18 — leads routed through issue #153: Sculta, HappyCAD, Leo AI.**
+
+**[Sculta][sculta]** (Rank: adjacent (low); GPL-3.0, Rust, repository created 2026-12-02, formerly
+"Forma"). A headless modelling engine for agents on a polyhedral mesh kernel, with a CLI and an
+MCP server. It puts generation, measurement and rendering in one binary: clearance between two
+parts, wall thickness, a contact graph, a fixed-rule lint, and a four-view render, with no model
+involved. That is most of this gauge's shape, built into the generator. Its accuracy and speed
+figures are the author's own, and nothing was installed or run. What it doesn't replace: a check
+by something other than the tool that made the part. GPL-3.0 also rules out copying code from
+it. **Effect on the plan:** none.
+
+**[HappyCAD][happycad]** (Rank: adjacent (low); closed, by Energent.ai). Designs single parts
+and small assemblies and exports STEP, STL, 3MF, drawings and a parts list. The page says it
+checks stress, fit and manufacturability, but gives no method and no pass criteria.
+**Effect on the plan:** none.
+
+**Leo AI, update to the table entry above.** Its [home page][leoai], read 2026-12-18, now
+says the Simulation Agent meshes the model and runs a real solver, for structural and thermal
+cases, and matches NAFEMS reference values within 0.05%. No report was found, so this is a
+vendor claim. Validating against NAFEMS cases is the right kind of evidence, the known-answer
+test this repo uses for its own checks. A simulation result stays information for a human here.
+
 [cadassistant]: https://arxiv.org/abs/2412.13810
 [zoo]: https://zoo.dev
 [adam]: https://github.com/Adam-CAD/CADAM
@@ -699,6 +721,8 @@ as sufficient. **Effect on the plan:** none.
 [rhinoai]: https://github.com/mcneel/rhinoai
 [steenkenpost]: https://www.linkedin.com/posts/anton-steenken_ai-cad-demos-are-full-of-sht-sound-familiar-ugcPost-7513887143623319553-qmVG/
 [leoai]: https://www.getleo.ai/
+[sculta]: https://github.com/wrong-nebula/sculta
+[happycad]: https://happycad.ai/
 [leofaq]: https://www.getleo.ai/faq
 [leocheck]: https://www.getleo.ai/blog/solve-engineering-problems-in-seconds-with-96-accuracy
 [trace]: https://buildwithtrace.com/
