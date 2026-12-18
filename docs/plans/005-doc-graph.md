@@ -42,7 +42,7 @@ get reviews and merge. Everything in waves 1 and 2 is approved. **Nothing is bui
    1. G1a, which shares no source file with the others.
    2. ORBIT.
    3. THEME. First merge `main` into its branch and check that its `report.py` hunks still match the
-      reviewed ones. Then, in its worktree, run `make site`, `make release_smoke` and the
+      reviewed ones. Have W-THEME add the dark variants for `_ORBIT_STYLE`. Then, in its worktree, run `make site`, `make release_smoke` and the
       dark-scheme screenshots, and commit. The reviewer checks that delta (the merge and the
       generated files), and the merge is pinned to the new head commit.
 6. **Wave 2:** spawn W-WATCH as soon as one wave 1 worker is done, and W-G1b once G1a and THEME have
@@ -336,7 +336,8 @@ ORBIT, THEME and WATCH have their rows in plan [001](001-v0.md) §5.
 | G1b | **Graph page.** `site/graph/index.html` draws `doc-graph.json` with vendored vis-network 9.1.6, styled with THEME's tokens and dark mode. Linked from `site/index.html` | agent, after THEME and G1a | PR merged. vis-network sits under `site/graph/vendor/` with its licence header kept. No CDN or third-party URL appears in `site/graph/` (grep), and served from 127.0.0.1 the page has zero `network_failures`. `"graph/index.html": 0` is in `release_smoke` `PAGES` and `make release_smoke` is clean. A dark-scheme screenshot has been checked by eye |
 
 These are defaults that the owner can override in review: the paths, the edge rule, committing the
-JSON, and the G1a/G1b split.
+JSON, the G1a/G1b split, ORBIT's opt-in `--orbit` switch, Inter from its own 4.1 release, and the
+second copy of the kit CSS under `site/`.
 
 ## Worker briefs
 
@@ -412,7 +413,8 @@ the acceptance test. The owner cleared the kit gate on 2026-12-06 with "use the 
   On 1 it creates or edits one issue, in the way the trending monitor does, with
   `contents: read` and `issues: write` only. The kit repo is public. Don't run it yourself.
 - The status colours stay this repo's choice. Edit only `_STYLE` and the inlining in `report.py`;
-  the body belongs to W-ORBIT.
+  the body belongs to W-ORBIT. One exception: after ORBIT has merged, the lead session asks you to add
+  dark variants to `_ORBIT_STYLE`.
 - Ship Inter for the Pages site only: copy `web/Inter-Regular.woff2`, `web/Inter-Bold.woff2` and
   `LICENSE.txt` from `/tmp/caxgauge-wt/inter/` (Inter 4.1, SIL OFL) to `site/fonts/`, and write the
   `@font-face` rules in `site/index.html`. Don't use the kit's `fonts.css`: it also names fonts this
@@ -431,7 +433,7 @@ which is the spec. The source map has the pattern files and the five repos.
 - Everything the API returns is untrusted. Accept a tag, name or path only if it matches a strict
   character pattern, otherwise report that source as skipped. Never put a value into a `run:` block
   with `${{ }}`; pass it through `env:`.
-- Don't run the workflow or create an issue or label. The lead session does that after the merge.
+- Don't run the workflow or create an issue. The lead session runs it after the merge.
 - Strike WATCH in plan 001's table with "PR pending".
 
 **W-G1b (wave 2, after THEME and G1a merge):** build row G1b of this plan.
