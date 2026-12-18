@@ -83,12 +83,33 @@ figures are the authors' own; nothing was re-run here.
   over 1,080 runs, against a pass threshold fixed beforehand. A single attempt was right 61 to
   69% of the time; 83 to 94% of tasks were solved at least once in ten.
 - **cad-agent** (table above). Without help, 41% of first attempts ran without an error but
-  were wrong, and 13% passed. A hand-written guide raised the pass rate within
-  five attempts from 59% to 76% over three runs; lessons the agent wrote for itself brought no measured benefit.
+  were wrong, and 13% passed. A hand-written guide raised the pass rate within five attempts
+  from 59% to 76% over three runs; lessons the agent wrote for itself brought no measured
+  benefit.
 
 **Our reading:** the first and third support the rule that green is necessary, not
 sufficient. The second says our pilot's three runs per brief and tool are too few to rank
 tools. **Effect on the plan:** none now; it bears on BENCH-3's run count.
+
+**Added 2026-12-18: three papers where passing the visible checks did not mean passing.** Found
+through [ai-agents-research][aar]; each was read in part (abstract and the first sections).
+Figures are the authors' own.
+
+- **[CADAgentBench][cadagentbench]** (200 public tasks: rebuild a part from drawings, or design
+  one for a load). A rule-based verifier grades the geometry and load checks the agent has not
+  seen. The best agent reaches 75.0% overall. The abstract says design agents "overfit in-loop
+  checks and fail the final judge".
+- **[CAE-Bench][caebench]** (80 tasks: write a solver that must also work on unseen cases). The
+  best model averages 52.49 on the public cases and 42.48 on the held-out ones.
+- **[PySWBench][pyswbench]** (150 SolidWorks parts and 40 edits). From drawings, one model's
+  scripts ran 77.33% of the time and met 33.75% of the requirements. A model does the grading,
+  which this project rules out; the authors report 99.35% and 93.67% accuracy against human
+  labels on two test sets.
+
+**Our reading:** the first two measure what plan §3.1 argues from first principles: an agent
+that can see a check learns to pass that check. They support keeping a held-out brief set
+(BENCH-3, item 6) and not showing an agent the bounds it is graded on. **Effect on the plan:**
+none.
 
 **Testing the checker itself.** cad-agent's checker must pass all 30 references and reject 61
 deliberately broken copies, each for the expected reason. Workflow-CAD's README describes the
@@ -167,4 +188,8 @@ left out.
 [gyam]: https://github.com/TheGyam/cad-agent
 [ple]: https://arxiv.org/abs/2610.30537
 [plerepo]: https://github.com/google-research/ple
+[aar]: https://github.com/qte77/ai-agents-research
+[cadagentbench]: https://arxiv.org/abs/2612.06015
+[caebench]: https://arxiv.org/abs/2611.21273
+[pyswbench]: https://arxiv.org/abs/2611.40526
 [locci]: https://www.linkedin.com/posts/dirk-molitor_if-you-thought-the-biggest-challenge-in-agentic-ugcPost-7538165792748568576-SxL7/
