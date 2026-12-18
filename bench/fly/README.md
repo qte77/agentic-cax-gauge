@@ -35,6 +35,16 @@ CAXGAUGE_POLYFETCH_DIR=../polyfetch-scrape bench/rescore.sh   # add the render l
 `BENCH_FETCH_WAIT` (3600 s) so nothing is left running. Spend caps are `bench/run.sh`'s
 (`BENCH_RUN_USD`, `BENCH_TOTAL_USD`), counted per round.
 
+`launch.sh` reads these from your shell. It doesn't pass any `BENCH_*` variable on to the
+Machine: `remote.sh` sets its own (preflight only, scratch in `/tmp`), and the rest are `bench/run.sh`'s defaults.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `BENCH_APP` | `caxgauge-bench` | Fly app the Machine runs in and pulls the image from. The image is pushed to the `app` in `fly.toml`, so change both together |
+| `BENCH_REGION` | `fra` | Region the Machine starts in |
+| `BENCH_MAX_WAIT` | `14400` | Seconds to wait for the round before giving up and destroying the Machine |
+| `BENCH_TMP` | `/tmp/claude-1000` | Local scratch root for the fetched results |
+
 ## Residual risk
 
 `remote.sh` sets `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` and aborts unless a probe command can
