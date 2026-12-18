@@ -290,6 +290,17 @@ re-read on the same day. This settles the leads of issue #158. **Dropped:**
 - Onyx, an agent for hardware-in-the-loop experiments: robotics, outside this scope. Its rule
   that a separate program scores each run matches ours.
 
+**2026-12-18, third pass — papers already in the ai-agents-research knowledge base.** Three
+landed in [`benchmarking.md`](benchmarking.md) §2. **Dropped:**
+
+- [IFC-MCQ](https://arxiv.org/abs/2610.30533): tests whether a model can look facts up in an
+  IFC file, not whether the building is right.
+- [A study of CAE simulation agents](https://arxiv.org/abs/2609.03718): compares agent setups
+  on existing benchmarks. The point that matters here, that a run can execute and still be
+  physically wrong, is already in [`cae.md`](cae.md).
+- [Design-to-Plan](https://arxiv.org/abs/2608.24039): manufacturing process planning.
+- [PLCBench](https://arxiv.org/abs/2608.26882): attacks on industrial controllers.
+
 ### 3.1 Backend decision
 
 | Tool | Verdict | Why |

@@ -102,6 +102,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Documentation
 
+- **Benchmarking: three papers where passing the visible checks was not enough, 2026-12-18.**
+  CADAgentBench, CAE-Bench and PySWBench in `benchmarking.md` §2; four more papers dropped
+  with a reason in `landscape.md` §3.0. No plan change.
 - **Landscape: the owner's screenshot inbox and the LEAP71 account, 2026-12-18.**
   `benchmarking.md` gains Physical-Engineering's Last Exam, a repeat-run test of CAD agents,
   and two projects that test their checkers with broken parts. The LEAP71 entry gains four
