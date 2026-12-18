@@ -73,7 +73,7 @@ Read 2026-12-18: announced only, with no release date or licence.
 figures are the authors' own; nothing was re-run here.
 
 - **[Physical-Engineering's Last Exam][ple]** (PLE; Google with Mercor, 85 tasks, [code][plerepo]
-  Apache-2.0). 41 tasks have fixed executable graders, in which hard constraints gate the
+  Apache-2.0). 41 tasks have fixed executable graders; in most, hard constraints gate the
   quality part of the score. For the best setup on those tasks, a submitted item met 91% of
   its constraints on average, but only 41.3% of items met every hard one. The other 44 tasks
   are graded by a model against a rubric; the part we read gives no agreement figure with
@@ -83,8 +83,8 @@ figures are the authors' own; nothing was re-run here.
   over 1,080 runs, against a pass threshold fixed beforehand. A single attempt was right 61 to
   69% of the time; 83 to 94% of tasks were solved at least once in ten.
 - **cad-agent** (table above). Without help, 41% of first attempts ran without an error but
-  were wrong, and 13% passed. A hand-written guide raised the pass rate from 59% to 76% over
-  three runs; lessons the agent wrote for itself brought no measured benefit.
+  were wrong, and 13% passed. A hand-written guide raised the pass rate within
+  five attempts from 59% to 76% over three runs; lessons the agent wrote for itself brought no measured benefit.
 
 **Our reading:** the first and third support the rule that green is necessary, not
 sufficient. The second says our pilot's three runs per brief and tool are too few to rank

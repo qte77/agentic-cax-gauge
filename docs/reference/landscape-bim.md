@@ -183,7 +183,7 @@ millimetres plus clash and clearance rules (vendor claims). The page doesn't say
 drawing comparison is computed. The idea is sound for MB: a number per element against a stated
 tolerance, not one overall score. **Effect on the plan:** none.
 
-Moving Atoms also [posted][movingatomsmep] a run in which five agents designed the building
+A [post][movingatomsmep] speaking for Moving Atoms describes a run in which five agents designed the building
 services of an eight-storey office and a sixth reviewed them, in 4.5 hours. The post says all
 371 issues found were resolved. The reviewer is another agent, and the post describes no
 fixed check and no engineer's sign-off, so "all resolved" is the system's word about itself.

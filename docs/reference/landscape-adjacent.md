@@ -138,14 +138,14 @@ kind, where the geometry engine returns a plausible wrong answer without an erro
 
 | Fault | State |
 |---|---|
-| The inside test `bIsInside` returned true for every point ([#116][picogk116]) | Fixed 2026-11-11 ([PR #115][picogkpr115]) |
+| On some Linux systems, the inside test `bIsInside` returned true for every point ([#116][picogk116]) | Fixed 2026-11-11 ([PR #115][picogkpr115]) |
 | ShapeKernel's moment of inertia weighed a shell instead of the solid: +25 % at 5 mm voxels, +57 % at 1 mm ([#117][picogk117]) | Fixed 2026-11-13 ([PR #17][skpr17]) |
 | `voxShell` with two offsets returned a solid with no cavity | Fixed 2026-11-11 ([PR #119][picogkpr119]) |
 | STL import reads the header `UNITS=m` as millimetres, and ignores the scale argument for binary files ([#123][picogk123]) | Scale: fixed in 2.4, says LEAP71. Units: falling back to millimetres is intended, since STL has no standard unit |
 
-Two lessons fit this gauge. The inertia error grew as the voxels got finer, and the existing
-test missed it because its disc was too thin to tell a shell from a solid: a known-answer
-test needs a shape on which the fault shows. And a part should be measured by something
+Two lessons fit this gauge (our reading). The inertia error grew as the voxels got finer.
+The existing test missed it, says the reporter, because its disc was too thin to tell a shell
+from a solid: a known-answer test needs a shape on which the fault shows. And a part should be measured by something
 other than the tool that made it, from the exported mesh, which is what `caxgauge check`
 does. **Effect on the plan:** none.
 
@@ -674,12 +674,12 @@ work, which plan §3.1 calls
 correlated failure, not independent verification. "Every item passing" is a green result read
 as sufficient. **Effect on the plan:** none.
 
-**Solvaix, update 2026-12-18.** A [LinkedIn post][solvaixhouse] (2026-12-14) credits it with a
-second simulated house run: four agents design, a fifth reviews. An automated clash check on
-every commit found 35 clashes and the reviewing agent 22 more, all reported fixed. That is an
-improvement on the run above, because a fixed check and a model now report separately. The
-post mentions no engineer's review and links no model. An eight-storey office run that news
-sites credit to Solvaix is claimed by Moving Atoms itself
+**Solvaix, update 2026-12-18.** A third party's [LinkedIn post][solvaixhouse] credits it with a
+second simulated run, on a larger house: four agents design, a fifth reviews. An automated clash check on
+every commit found 35 clashes and the reviewing agent 22 more, all reported fixed. Our
+reading: better than the run above, because a fixed check and a model now report separately.
+The post mentions no engineer's review and links no model. An eight-storey office run that
+secondary reports credit to Solvaix is claimed in a post that speaks for Moving Atoms
 ([§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate)).
 
 **Added 2026-12-18 — leads routed through issue #153: Sculta, HappyCAD, Leo AI.**
