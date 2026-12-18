@@ -17,14 +17,19 @@ Tracking issues: [#152](https://github.com/qte77/agentic-cax-gauge/issues/152) (
 You are the lead session. Workers build, each in its own worktree; you create the worktrees, push,
 get reviews and merge. Everything in waves 1 and 2 is approved. **Nothing is built yet.**
 
+**Paused 2026-12-18 by the owner.** No worker was started, no wave 1 branch or worktree exists, and the
+M3 review has no answers yet. Nothing under `/tmp` is needed: the commands below rebuild it.
+
 **Owner decisions, 2026-12-18** (the chosen answers, word for word):
 
 | Item | Answer | What it means |
 |---|---|---|
-| Wave 1 | "Start in /tmp" | Worktrees and Python environments go under `/tmp`. Delete nothing to make room |
-| M3 review (#17) | "Guide me" | Show one part at a time and write down the answers. Never suggest a verdict |
+| Wave 1 | "Start in /tmp", then "New session" | The session that reads this runs it. Worktrees and Python environments go under `/tmp`. Delete nothing to make room |
+| M3 review (#17) | "Guide me", then "M3 review now" | Comes before the blind labels (#97). Start at `dpette_multi_cradle`. Show one part at a time and write down the answers. Never suggest a verdict |
 | Fly round | "Wait for labels" | No spending and no setup until the 30 pilot runs are labelled (#97) |
 | #150 | "Upstream only" | Row WATCH, no AI model. The paper watch is **not** approved |
+| Mesh hash | "Add after wave 1" | Row HASH in plan [001](001-v0.md) §5 |
+| ISA/IEC 62443 | "One low entry later" | Once qte77/ai-agents-research has merged its doc on industrial security standards, add one "adjacent (low)" landscape line that links to it. Never load the standards' text: ISA's page prohibits its use in AI tools |
 
 **Do this, in order:**
 
@@ -36,7 +41,7 @@ get reviews and merge. Everything in waves 1 and 2 is approved. **Nothing is bui
 3. **Spawn W-G1a, W-ORBIT and W-THEME in one message**, so they run at the same time. Use fresh
    `general-purpose` agents, **without `isolation: "worktree"`** (the reason is in that section).
    §"Worker briefs" says how to build each prompt.
-4. **While they run, offer the owner the M3 review**, as §"The M3 review, guided" describes. It
+4. **While they run, start the M3 review with the owner**, as §"The M3 review, guided" describes. It
    shares no file with any worker.
 5. **Take each finished worker through §"The loop for each PR"**, in this merge order:
    1. G1a, which shares no source file with the others.
