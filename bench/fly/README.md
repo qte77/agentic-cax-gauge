@@ -36,7 +36,7 @@ CAXGAUGE_POLYFETCH_DIR=../polyfetch-scrape bench/rescore.sh   # add the render l
 (`BENCH_RUN_USD`, `BENCH_TOTAL_USD`), counted per round.
 
 `launch.sh` reads these from your shell. It doesn't pass any `BENCH_*` variable on to the
-Machine, so a round there runs with the defaults of `remote.sh` and `bench/run.sh`.
+Machine: `remote.sh` sets its own (preflight only, scratch in `/tmp`), and the rest are `bench/run.sh`'s defaults.
 
 | Variable | Default | Meaning |
 |---|---|---|
