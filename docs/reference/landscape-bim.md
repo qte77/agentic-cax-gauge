@@ -129,6 +129,10 @@ cross-check is not wired.
   which would be prediction, not a generative world model — the specific source found for
   this (Buildings 16(4):690) 403'd on direct fetch and did not survive independent
   verification, so treat the clash-prediction sub-claim as unconfirmed rather than cited.
+  **2026-12-18:** still true. The abstract of World Labs' [Atlas paper][atlas] (2026-12-08)
+  describes a model that generates new views of a scene one frame at a time. It reports wins
+  on view-synthesis and reconstruction benchmarks, but no accuracy in real-world units and no
+  building elements to check.
 - **LoRA fine-tuning** — proven technique (HF PEFT, [OpenECAD][openecad]/[GeoCAD][geocad]
   above), but no BIM- or CAx-verification-specific LoRA model exists yet. Owning one means
   owning training data, weights, and hosting — the opposite of this project's "works with no
@@ -171,6 +175,23 @@ the user reviewing the quantities against the plans; no accuracy figure is publi
 LinkedIn page wasn't readable, so it isn't cited. **Effect on the plan:** none. One company
 is no trend, but it prompts a question for MB's data gate (§5): does the BIM user we'd ask
 have IFC files at all, or only PDFs?
+
+**Added 2026-12-18 — [Moving Atoms][movingatoms]** (Rank: adjacent (low)). A closed commercial
+service that turns laser scans into Revit, IFC4 and DWG models. It reports deviation per element
+against a tolerance the customer sets, and lists a scan-against-drawings comparison in
+millimetres plus clash and clearance rules (vendor claims). The page doesn't say how the
+drawing comparison is computed. The idea is sound for MB: a number per element against a stated
+tolerance, not one overall score. **Effect on the plan:** none.
+
+**Added 2026-12-18 — [Gradon][gradon]** (Rank: adjacent (low)). An assistant for civil and
+building firms that works inside Revit, AutoCAD, Civil 3D and similar tools; closed, offered
+as a paid pilot. The vendor labels every output as AI-made and requires review by a
+licensed professional. It lists clash and code checks without a method.
+**Effect on the plan:** none.
+
+**Added 2026-12-18 — [Awesome-AECO][awesomeaeco]**, a maintained CC0 list of open-source
+building and construction tools. A place to look before the next BIM search; its entries weren't
+reviewed.
 
 **Added 2026-11-15 — [ArchLang][archlang]** (Rank: adjacent (low); [repo][archlanggh], MIT,
 TypeScript, single maintainer, release v1.62.0 on 2026-11-15). It's a text DSL for 2D floor
@@ -312,6 +333,10 @@ gain the export-log and `failedUploadOptional` points if it activates.
 [geocad]: https://arxiv.org/pdf/2506.10337
 [constor]: https://constor.ai/landing/en
 [constoryc]: https://www.ycombinator.com/companies/constor
+[atlas]: https://arxiv.org/abs/2612.12474
+[movingatoms]: https://movingatoms.ai/
+[gradon]: https://heygradon.com/
+[awesomeaeco]: https://github.com/awesome-aeco/Awesome-AECO
 [archlang]: https://archlang.uk/
 [archlanggh]: https://github.com/ChanMeng666/archlang
 [archlangguide]: https://archlang.uk/guide

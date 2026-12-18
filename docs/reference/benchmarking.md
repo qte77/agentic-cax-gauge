@@ -2,7 +2,7 @@
 title: Benchmark practice — what the literature and RDI ask of a benchmark, and where ours stands
 purpose: Evidence behind plan §5 BENCH-3 and the 2026-11-13 re-gating of the benchmark rows; not needed to build
 created: 2026-11-13
-updated: 2026-11-15
+updated: 2026-12-18
 validated_links: 2026-11-15
 status: reference
 ---
@@ -41,10 +41,31 @@ run-hygiene principles carry over.
 | [CAD-Recode, arXiv 2412.14042](https://arxiv.org/abs/2412.14042) | 1M procedurally generated sequences, checked for validity by a geometry kernel | Chamfer distance, IoU, invalidity ratio |
 | [CADPrompt, arXiv 2410.05340](https://arxiv.org/abs/2410.05340) | 200 references hand-written by one CAD expert, checked against the target in Blender, mismatches returned to the expert | Point-cloud distance, compile rate; its authors call distance metrics "noisy" |
 | [CADTests, arXiv 2605.07807](https://arxiv.org/abs/2605.07807) (abstract only) | — | Executable tests of the prompt's geometric and topological requirements |
+| [CADGenBench](https://github.com/huggingface/cadgenbench) (Hugging Face, Apache-2.0 code; read 2026-12-18) | Held privately; only the leaderboard reads them | Validity gate, then surface-distance F1 and volume IoU, interface match and topology (Betti numbers) |
 
 Most CAD benchmarks score shape distance against one reference. This project has no reference
 model. Its oracle is a closed-form bound plus a human looking at the render, which is closer
 to CADTests' requirement checks.
+
+**Added 2026-12-18: CADGenBench is the closest published relative of this gauge's checks.** It
+covers two tasks, drawing to part and edit a STEP file, and takes one STEP file per sample from
+any tool. Two of its choices match ours, reached independently:
+
+- **[Validity][cgb-valid] is a gate, not a score.** A part that isn't a well-formed, watertight
+  solid scores zero whatever else it gets right. Sliver faces and loose tolerances are flagged
+  and never gate.
+- **[Interfaces][cgb-iface] are checked from both sides.** Regions that must be empty (a bolt
+  hole) or solid (a boss) are compared together with a thin shell of the opposite material, so
+  oversize and undersize both lose points. That is this repo's two-sided window rule. A group of
+  mating features scores as its worst feature.
+
+The difference is the oracle: it compares with a hidden reference part, and this project has
+none. Rows publish as unvalidated until a maintainer reviews the method. Not checked: the
+dataset's licence and its sample count. **Effect on the plan:** none now. It is a candidate
+external task set for `bench/` if BENCH-3 ever needs one.
+
+Mistral and NVIDIA [say][mistral-nv] they will build benchmarks for agents on CAE and EDA work.
+Read 2026-12-18: announced only, with no release date or licence.
 
 ## 3. Where this repo stands (2026-11-14)
 
@@ -107,3 +128,7 @@ lint-clean.
 Not read at source, not cited: the SWE-bench Verified announcement, CAD-Coder,
 CAD-Assistant. An anonymous unpublished submission seen during the search is deliberately
 left out.
+
+[cgb-valid]: https://github.com/huggingface/cadgenbench/blob/main/docs/metrics/cad_validity.md
+[cgb-iface]: https://github.com/huggingface/cadgenbench/blob/main/docs/metrics/interface_match.md
+[mistral-nv]: https://mistral.ai/news/mistral-nvidia-ai-for-industrial-engineering/

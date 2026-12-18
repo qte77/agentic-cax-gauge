@@ -2,7 +2,7 @@
 title: CAE outlook — feasibility, trust boundary, and why the seam stays empty
 purpose: The owed CAE research, so the deferred verify/sim.py seam rests on evidence rather than assumption
 created: 2026-07-25
-updated: 2026-09-10
+updated: 2026-12-18
 validated_links: 2026-09-10
 status: reference — research complete, no CAE work authorised
 ---
@@ -127,6 +127,21 @@ how many self-correction turns are allowed, and *not one* claims unsupervised pr
 reliability. Several explicitly disclaim it. Treat any future "agentic CAE" claim against
 this baseline.
 
+**Added 2026-12-18: a vendor's own case of a better part making a worse car.** [OpenAI's post
+on Mazda][mazda] (2026-12-09, read at source; simulation results reported by the vendor) has an
+agent reshaping a front panel and simulating each version in OpenFOAM. One version had a 12.8%
+lower local pressure deficit than the production part. Mazda's whole-car run in STAR-CCM+ then
+showed total drag going up. The local number improved, and only a check at a wider scope, in a
+different solver run by the customer, showed that the car got worse.
+The page mentions no wind tunnel or crash test and no acceptance step for the agent's designs.
+
+**Surrogates, same date, vendor claims.** OpenAI reports 0.95% average drag error on DrivAerML
+with 400 training cars. [Mistral's crash model][mistralcrash], trained on about 40,000 vehicle
+crash runs, reports about 0.7% error on one occupant-load measure and 5.65% on peak
+deceleration, for full-frontal crashes only. Mistral says conventional simulation, testing and
+engineering sign-off stay the basis for certification. Both fit §1: a surrogate informs, it
+never gates.
+
 ## 4. Guardrails practitioners actually use
 
 Named, citable practice — useful if honest CAE-shaped checks are ever built:
@@ -148,7 +163,8 @@ built, that is an unsolved area, not an oversight in this sweep.
 
 ## 5. Agent-facing simulation tooling
 
-Thin and immature — none is a dependency candidate.
+Thin and immature in mid-2026, and still no dependency candidate. The December 2026 rows come
+from the solver vendors themselves, but need their licensed products.
 
 | Project | State |
 |---|---|
@@ -156,6 +172,8 @@ Thin and immature — none is a dependency candidate.
 | [openfoam-mcp-server][ofmcp] | ~75% operational by its own notes; OpenFOAM 12 integration incomplete; framed as education, not production |
 | [CFD-copilot][cfdcopilot] | Peer-reviewed; MCP used to separate LLM reasoning from tool execution |
 | Marketplace "CFD/FEA skills" (mcpmarket, SkillsMP, skills.rest) | **UNVERIFIED** whether these execute a solver or are prompt scaffolding — a fetch was rate-limited before confirmation |
+| [PyAnsys MCP servers][pyfluentmcp] (read 2026-12-18) | Apache-2.0, from Ansys: nine product servers (Fluent, Mechanical, AEDT, MAPDL, CFX and others) on a shared base. Only PyFluent's README was read: 20 tools, solver changes only through validated tools, Python only in a sandbox, and a mesh-quality tool. Live sessions need a licensed Fluent |
+| [MATLAB MCP server][matlabmcp] (v0.17.0, 2026-12-10) | From MathWorks: runs code and test files, static code analysis. The licence allows use only with MathWorks products, so this project can't adopt it |
 
 Method note, consistent with [`landscape.md`](landscape.md) §3.0: marketplace listings
 surfaced FEA/CFD tools that arXiv and GitHub searches did not. Search them every time.
@@ -185,6 +203,10 @@ leaderboard, not a CI-viable tool, and doesn't change §2's reliability verdict.
   rate-limited.
 - **TO-Master / TopOptAgents / SIMP-controller** benchmark sizes and success rates.
 
+[mazda]: https://openai.com/index/mazda-openai-automotive-design-astra/
+[mistralcrash]: https://mistral.ai/news/mistral-crash-dynamics/
+[pyfluentmcp]: https://github.com/ansys/pyfluent-mcp
+[matlabmcp]: https://github.com/matlab/matlab-mcp-server
 [vv20]: https://www.osti.gov/servlets/purl/1368927
 [mms]: https://inis.iaea.org/records/2z3a8-jfr18
 [gci]: https://cfd.university/blog/how-to-manage-uncertainty-in-cfd-the-grid-convergence-index/
