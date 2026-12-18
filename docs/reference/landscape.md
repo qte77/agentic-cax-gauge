@@ -296,8 +296,8 @@ landed in [`benchmarking.md`](benchmarking.md) §2. **Dropped:**
 - [IFC-MCQ](https://arxiv.org/abs/2610.30533): tests whether a model can look facts up in an
   IFC file, not whether the building is right.
 - [A study of CAE simulation agents](https://arxiv.org/abs/2609.03718): compares agent setups
-  on existing benchmarks. Its own caveat, that a run that executes is not necessarily
-  physically correct, is already covered in [`cae.md`](cae.md).
+  on existing benchmarks. The point that matters here, that a run can execute and still be
+  physically wrong, is already in [`cae.md`](cae.md).
 - [Design-to-Plan](https://arxiv.org/abs/2608.24039): manufacturing process planning.
 - [PLCBench](https://arxiv.org/abs/2608.26882): attacks on industrial controllers.
 

@@ -102,7 +102,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Documentation
 
-- **Benchmarking: three papers on agents that pass the checks they can see, 2026-12-18.**
+- **Benchmarking: three papers where passing the visible checks was not enough, 2026-12-18.**
   CADAgentBench, CAE-Bench and PySWBench in `benchmarking.md` §2; four more papers dropped
   with a reason in `landscape.md` §3.0. No plan change.
 - **Landscape: the owner's screenshot inbox and the LEAP71 account, 2026-12-18.**

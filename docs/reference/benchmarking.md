@@ -99,17 +99,20 @@ Figures are the authors' own.
   one for a load). A rule-based verifier grades the geometry and load checks the agent has not
   seen. The best agent reaches 75.0% overall. The abstract says design agents "overfit in-loop
   checks and fail the final judge".
-- **[CAE-Bench][caebench]** (80 tasks: write a solver that must also work on unseen cases). The
-  best model averages 52.49 on the public cases and 42.48 on the held-out ones.
-- **[PySWBench][pyswbench]** (150 SolidWorks parts and 40 edits). From drawings, one model's
-  scripts ran 77.33% of the time and met 33.75% of the requirements. A model does the grading,
-  which this project rules out; the authors report 99.35% and 93.67% accuracy against human
-  labels on two test sets.
+- **[CAE-Bench][caebench]** (80 tasks: write a solver that must also work on unseen cases). On
+  the tasks whose physical inputs vary, the top-scoring model averages 52.49 on the public
+  cases and 42.48 on the held-out ones.
+- **[PySWBench][pyswbench]** (150 SolidWorks parts and 40 edits). From drawings,
+  DeepSeek-V4.1-Flash's scripts executed for 77.33% of the parts but met only 33.75% of the
+  requirements. An agent built on that same model does the grading, and this project rules
+  out a model as judge; the authors report 99.35% and 93.67% accuracy against human labels on
+  two test sets.
 
-**Our reading:** the first two measure what plan §3.1 argues from first principles: an agent
-that can see a check learns to pass that check. They support keeping a held-out brief set
-(BENCH-3, item 6) and not showing an agent the bounds it is graded on. **Effect on the plan:**
-none.
+**Our reading:** CADAgentBench's design tasks show the concern behind plan §3.1 in practice:
+agents tune a part to the checks they can see. CAE-Bench shows something related but
+different, solvers that carry over poorly to new inputs. Both fit the held-out brief set
+already planned (BENCH-3, item 6). `bench/run.sh` already leaves a brief's bounds out of the
+prompt. **Effect on the plan:** none.
 
 **Testing the checker itself.** cad-agent's checker must pass all 30 references and reject 61
 deliberately broken copies, each for the expected reason. Workflow-CAD's README describes the
