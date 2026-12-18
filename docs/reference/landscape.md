@@ -108,7 +108,7 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 | CADmium | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
 | OpenECAD | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
 | GeoCAD | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
-| LEAP71 (PicoGK) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-09-19 (corrected 2026-11-11) | not stated (its "Our reading" note says adjacent (low)) |
+| LEAP71 (PicoGK) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-09-19 (updated 2026-12-18) | adjacent (low) |
 | Steenken case study, ABS housing (with his LinkedIn post) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-10-09 | not stated |
 | Steenken's earlier run, Pi 4 housing in Fusion | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-10-11 | not stated |
 | SolidCraft | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-10-19 | not stated |
@@ -133,9 +133,13 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 | SOMA | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-23 | adjacent (low) |
 | Agentic AI in Engineering and Manufacturing (MIT-funded interview study) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-23 | adjacent (low) |
 | matchline | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-23 | adjacent (low) as a tool, but it changes a positioning claim |
-| Solvaix | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-23 | adjacent (low) |
+| Solvaix | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-23 (updated 2026-12-18) | adjacent (low) |
 | Sculta (formerly Forma) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
 | HappyCAD | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
+| USDCraft v2 | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
+| Forgis, control programs written by Claude Code (LinkedIn) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
+| Duygun, factory plan graded by a frozen simulation (LinkedIn) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
+| Molitor's videos on fragmented engineering tools | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
 | earthtojake/text-to-cad | [§3.3](#33-earthtojaketext-to-cad--the-largest-adjacent-project) | 2026-07-20 (analysed; figures re-verified 2026-07-25) | not stated |
 | jdilla1277/agentcad (closest on thesis) | [§3.4](#34-jdilla1277agentcad--the-closest-on-thesis) | 2026-07-25 (found by sweep) | not stated |
 | ahujasid/blender-mcp | [§3.5](#35-cad-mcp-servers) | not stated | not stated |
@@ -274,6 +278,17 @@ context-management chapter (§3.2, the Molitor entries).
 - Quilter: no first-party source for a language model routing an Altium board for 62 hours.
 - SPREAD AI's engineering model: scored on tickets and data queries, not geometry.
 - The Accenture, Volkswagen and IAV joint venture: an ownership change, nothing to check against.
+
+**2026-12-18, second pass — the owner's screenshot inbox (2026-09-21 to 2026-12-16).** Most
+leads were already recorded here. New findings landed in §3.2, §3.5, §3.7,
+[`benchmarking.md`](benchmarking.md) §2 and [`cae.md`](cae.md) §3, with the LEAP71 account
+re-read on the same day. This settles the leads of issue #158. **Dropped:**
+
+- A GPT-6.3 Astra demo rebuilding a CNC machine from one image: one post, no check described,
+  and no first-party page found for the workflow.
+- A second Duygun post, 30 agents for 30 plant tasks: plant operations, not geometry.
+- Onyx, an agent for hardware-in-the-loop experiments: robotics, outside this scope. Its rule
+  that a separate program scores each run matches ours.
 
 ### 3.1 Backend decision
 
@@ -418,6 +433,11 @@ iterative refinement, execution stays inside Fusion. No verification/validation 
 described in either announcement — generation and editing only. First-party status makes this
 the most significant CAD-MCP entry in this table, but it doesn't change the verdict: it's the
 same generation-only shape as everything else here.
+
+**Added 2026-12-18:** Siemens now has a first-party MCP server too, in Designcenter 2612
+([`vendor-ai.md`](vendor-ai.md), Siemens). One practitioner's [count][bdioui] (2026-12-12,
+96 engineering tools, not checked by us) lists 34 with an official server and 28 with
+community servers only.
 
 The same sweep found **8+ independent community Fusion-MCP servers**, all generation/
 control-only (e.g. [frankhommers/autodesk-fusion-mcp][fusionmcp1],
@@ -622,6 +642,7 @@ and stated in the PR.
 [onshapemcp]: https://github.com/hedless/onshape-mcp
 [build123dmcp]: https://github.com/pzfreo/build123d-mcp
 [cadmcp]: https://github.com/daobataotie/CAD-MCP
+[bdioui]: https://www.linkedin.com/posts/hanenbdioui_mcp-modelcontextprotocol-aiinengineering-ugcPost-7537495555036487681-h3Un/
 [ccu]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 [cua]: https://openai.com/index/computer-using-agent/
 [uitars2]: https://arxiv.org/abs/2509.02544

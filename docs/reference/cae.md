@@ -139,8 +139,9 @@ The page mentions no wind tunnel or crash test and no acceptance step for the ag
 with 400 training cars. [Mistral's crash model][mistralcrash], trained on about 40,000 vehicle
 crash runs, reports about 0.7% error on one occupant-load measure and 5.65% on peak
 deceleration, for full-frontal crashes only. Mistral says conventional simulation, testing and
-engineering sign-off stay the basis for certification. Both fit §1: a surrogate informs, it
-never gates.
+engineering sign-off stay the basis for certification. Its [paper][mistralcrashpaper] measures
+those errors against solver output; we found no comparison with a physical crash test. Both
+fit §1: a surrogate informs, it never gates.
 
 ## 4. Guardrails practitioners actually use
 
@@ -205,6 +206,7 @@ leaderboard, not a CI-viable tool, and doesn't change §2's reliability verdict.
 
 [mazda]: https://openai.com/index/mazda-openai-automotive-design-astra/
 [mistralcrash]: https://mistral.ai/news/mistral-crash-dynamics/
+[mistralcrashpaper]: https://arxiv.org/abs/2612.04257
 [pyfluentmcp]: https://github.com/ansys/pyfluent-mcp
 [matlabmcp]: https://github.com/matlab/matlab-mcp-server
 [vv20]: https://www.osti.gov/servlets/purl/1368927

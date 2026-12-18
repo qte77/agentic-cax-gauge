@@ -102,6 +102,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Documentation
 
+- **Landscape: the owner's screenshot inbox and the LEAP71 account, 2026-12-18.**
+  `benchmarking.md` gains Physical-Engineering's Last Exam, a repeat-run test of CAD agents,
+  and two projects that test their checkers with broken parts. The LEAP71 entry gains four
+  more faults in LEAP71's own measuring, shell and import code. Also new:
+  USDCraft v2, the Forgis and Duygun posts, and updates on Solvaix, Moving Atoms, Siemens'
+  MCP server and Mistral's crash model. Settles the leads of #158.
+- `CONTRIBUTING.md` documents the `--seed` flag of `bench/blind.py make`; plan 001 no longer
+  lists the removed `CLAUDE.md`.
 - **Landscape: leads from issues #151, #153, #158 and #159, read at source 2026-12-18.**
   CADGenBench, the closest published relative of this gauge's checks, in `benchmarking.md`;
   Siemens' Validation Agent, which narrows the "no vendor checks its AI's output" claim, in
