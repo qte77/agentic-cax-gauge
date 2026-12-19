@@ -9,7 +9,7 @@ endif
 .PHONY: \
 	setup_uv setup setup_cad \
 	autofix lint type test test_cov test_browser test_ifc check_complexity validate audit check_docs check_links \
-	site release_smoke \
+	site graph release_smoke \
 	help
 .DEFAULT_GOAL := help
 
@@ -134,6 +134,11 @@ site: ## Regenerate site/ sample reports (needs CAXGAUGE_POLYFETCH_DIR + the so1
 	expect 1 tests/fixtures/feature_absorbed_buggy.stl --envelope 41,41,14 --volume-band 8540,8720 --source $$fixtures --out site/boss-buggy
 	expect 0 $(SO101)/hardware/stl/so101/pipette_mount_so101.stl --source $(SO101)/src/hardware/cad/so101/pipette_mount.py --out site/so101-pipette-mount
 	echo "site: regenerated site/ (index.html is hand-written; commit both)"
+
+# Rerun after editing docs/reference/landscape*.md: tests/test_doc_graph.py fails when the
+# committed JSON differs from a fresh build.
+graph: ## Rebuild site/graph/doc-graph.json from the landscape docs (stdlib only)
+	uv run python scripts/build_doc_graph.py
 
 
 # MARK: RELEASE
