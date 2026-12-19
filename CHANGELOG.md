@@ -16,7 +16,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   block of its body, read only from an issue the workflow filed), and fails on any exit code
   other than 0 (nothing new) and 1 (news). IfcOpenShell's tag is chosen by the prefix
   `ifcopenshell-python-`. A value with unexpected characters skips that source with a
-  `::warning::` and keeps its old state; no AI model. Nothing has run yet.
+  `::warning::` and keeps its old state; a removed licence file and a repo that is gone (404)
+  are news, not skips; releases that are drafts or prereleases are never chosen, and
+  redirects away from `api.github.com` are refused. No AI model. Nothing has run yet.
 
 - **The IFC extractor and its `bench/run.sh` wiring (plan §5 BENCH-MEP, PR B).**
   `bench/ifc_facts.py` measures an IFC model into the facts `bench/ifc_checks.py` decides, in
