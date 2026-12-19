@@ -8,6 +8,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **A weekly upstream release watch (plan §5 WATCH, #150).** `scripts/upstream_watch.py`
+  (stdlib only) reads the newest release tag, the licence field, the licence file's path and
+  git SHA, the archived flag and the canonical name of build123d, OCP, CadQuery, trimesh and
+  IfcOpenShell, and compares them with the last run. `.github/workflows/upstream-watch.yml`
+  runs it Mondays 09:23 UTC and on `workflow_dispatch`, keeps one issue (state in a hidden
+  block of its body, read only from an issue the workflow filed), and fails on any exit code
+  other than 0 (nothing new) and 1 (news). IfcOpenShell's tag is chosen by the prefix
+  `ifcopenshell-python-`. A value with unexpected characters skips that source with a
+  `::warning::` and keeps its old state; no AI model. Nothing has run yet.
+
 - **The IFC extractor and its `bench/run.sh` wiring (plan §5 BENCH-MEP, PR B).**
   `bench/ifc_facts.py` measures an IFC model into the facts `bench/ifc_checks.py` decides, in
   millimetres whatever the file's unit: elements with their systems and body centres, ports,
