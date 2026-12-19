@@ -44,3 +44,12 @@ def test_each_orbit_mesh_ships_with_its_report(report: Path) -> None:
     assert mesh.is_file(), f"{mesh.relative_to(ROOT)} is missing"
     assert _tracked(mesh), f"git does not track {mesh.relative_to(ROOT)}, so Pages never gets it"
     assert _tracked(report.parent / "viewer" / "index.html")
+
+
+@pytest.mark.parametrize("report", _orbit_reports(), ids=lambda p: p.parent.name)
+def test_each_published_viewer_is_the_packaged_one(report: Path) -> None:
+    """A sample's committed viewer is what `caxgauge check --orbit` copies today."""
+    packaged = ROOT / "src" / "caxgauge" / "viewer" / "index.html"
+    assert (report.parent / "viewer" / "index.html").read_bytes() == packaged.read_bytes(), (
+        f"{report.parent.name}: re-copy src/caxgauge/viewer/index.html"
+    )
