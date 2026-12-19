@@ -196,7 +196,9 @@ def test_orbit_embeds_a_labelled_aid_and_changes_neither_verdict_nor_json(tmp_pa
     section = html[html.index('<section class="orbit"') :].split("</section>")[0]
     assert "viewer/index.html?mesh=../mesh.stl&amp;orbit=1" in section
     assert "aid" in section.lower()
-    assert "file://" in section.lower() or "file:" in section  # says what file:// shows
+    assert "scroll beside the view" in section
+    assert 'loading="lazy"' in section
+    assert "file://" in section  # says what a file:// open shows
     for forbidden in ("Verdict", "watertight", "PASS", "FAIL", "verified"):
         assert forbidden not in section
     assert html.index("part-iso.png") < html.index('<section class="orbit"')  # PNGs come first

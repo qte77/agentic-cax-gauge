@@ -17,7 +17,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   needs HTTP: from `file://` the report says it shows the four views only. Its CSS is
   `_ORBIT_STYLE`. `make site` passes `--orbit`; `release_smoke` now requires one drawn orbit
   on the so101 report and counts an orbit frame as a tap target. It draws in Chromium on 7
-  presets (`make release_smoke`); drag and zoom are not covered by a test.
+  presets (`make release_smoke`), on the so101 sample only (the other three are not smoked);
+  drag, zoom and touch scrolling are not covered by a test.
 - **The IFC extractor and its `bench/run.sh` wiring (plan §5 BENCH-MEP, PR B).**
   `bench/ifc_facts.py` measures an IFC model into the facts `bench/ifc_checks.py` decides, in
   millimetres whatever the file's unit: elements with their systems and body centres, ports,
