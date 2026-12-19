@@ -70,6 +70,7 @@ MATRIX: tuple[Cell, ...] = (
 PAGES: dict[str, int] = {
     "index.html": 0,
     "so101-pipette-mount/report.html": 4,
+    "graph/index.html": 0,
 }
 
 # Pages built with `caxgauge check --orbit` (`make site`): each must carry one orbit embed.
