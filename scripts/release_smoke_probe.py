@@ -98,7 +98,7 @@ def _load(cell: dict[str, Any], page: str, config: dict[str, Any]) -> dict[str, 
             result["orbits"] = session.page.evaluate(_ORBITS)
             result["graph"] = session.page.evaluate(_GRAPH)
             session.page.screenshot(path=shot, full_page=True)
-            if result["graph"] is not None:
+            if result["graph"] and result["graph"]["label_px"] is not None:
                 # A real wheel zoom out, which must not shrink the labels.
                 session.page.hover("#net")
                 for _ in range(5):

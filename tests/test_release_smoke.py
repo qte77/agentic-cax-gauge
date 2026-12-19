@@ -389,6 +389,24 @@ def test_graph_labels_that_ignore_the_zoom_are_found_on_the_real_page(tmp_path: 
 
 
 @pytest.mark.browser
+def test_the_graph_text_list_is_complete_without_the_graph_library(tmp_path: Path):
+    """No canvas labels without vis-network, but no node missing from the list."""
+    graph = tmp_path / "site" / "graph"
+    shutil.copytree(
+        Path(__file__).resolve().parent.parent / "site" / "graph",
+        graph,
+        ignore=shutil.ignore_patterns("vendor"),
+    )
+
+    findings = smoke.run(
+        graph.parent, tmp_path / "shots", matrix=(DESKTOP,), pages={"graph/index.html": 0}
+    )
+
+    assert any("graph label is None" in f for f in findings)
+    assert not any("text list" in f for f in findings)
+
+
+@pytest.mark.browser
 def test_real_site_and_forced_failures(tmp_path: Path):
     """The committed `site/` has no findings; each detector fires on a forced-bad page.
 
