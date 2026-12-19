@@ -27,7 +27,7 @@ from caxgauge.verify.types import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-PROBE = ROOT / "scripts" / "orbit_theme_probe.py"
+PROBE = ROOT / "tests" / "orbit_theme_probe.py"
 FIXTURE = ROOT / "tests" / "fixtures" / "good.stl"
 SHOTS = os.environ.get("CAXGAUGE_ORBIT_SHOTS")
 
