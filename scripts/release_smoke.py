@@ -124,6 +124,9 @@ def _check_graph(graph: Mapping[str, Any]) -> list[str]:
         px = graph.get(key)
         if not isinstance(px, int | float) or px < GRAPH_LABEL_MIN_PX:
             found.append(f"graph label{when} is {px!r} screen px, under {GRAPH_LABEL_MIN_PX}")
+    if not graph.get("listed"):
+        found.append("graph text list is empty")
+    found += [f"graph text list lacks node {n!r}" for n in graph.get("missing") or ()]
     legend = [str(t).strip() for t in graph.get("legend") or ()]
     if not legend:
         found.append("graph legend is empty")

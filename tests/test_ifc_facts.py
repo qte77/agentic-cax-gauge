@@ -39,6 +39,7 @@ import ifcopenshell.guid  # noqa: E402
 import ifcopenshell.util.unit  # noqa: E402
 import numpy as np  # noqa: E402
 
+# isort: split
 import ifc_facts  # noqa: E402
 from ifc_checks import FAIL, PASS, SKIP, classify, parse_bounds, read_front_matter  # noqa: E402
 from test_ifc_checks import VERIFIED_SYSTEMS  # noqa: E402

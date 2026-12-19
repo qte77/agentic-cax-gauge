@@ -175,9 +175,19 @@ def test_a_too_small_orbit_frame_on_a_phone_is_a_tap_target_finding(tmp_path: Pa
 
 
 def _graph(
-    label_px: float | None, legend: list[str], zoomed_px: float | None = 14.0
+    label_px: float | None,
+    legend: list[str],
+    zoomed_px: float | None = 14.0,
+    listed: int = 123,
+    missing: list[str] | None = None,
 ) -> dict[str, object]:
-    return {"label_px": label_px, "zoomed_label_px": zoomed_px, "legend": legend}
+    return {
+        "label_px": label_px,
+        "zoomed_label_px": zoomed_px,
+        "legend": legend,
+        "listed": listed,
+        "missing": missing or [],
+    }
 
 
 _NAMED = ["3.1 Backend decision", "3.2 Adjacent projects"]
@@ -215,6 +225,19 @@ def test_a_graph_with_an_empty_legend_is_a_finding(tmp_path: Path):
         _clean(tmp_path), _cell(DESKTOP, "index.html", tmp_path, graph=_graph(14.0, []))
     )
     assert any("legend" in f for f in _findings(cells))
+
+
+def test_a_graph_node_missing_from_the_text_list_is_a_finding(tmp_path: Path):
+    graph = _graph(14.0, _NAMED, missing=["entry:Foo", "3.4"])
+    cells = _replace(_clean(tmp_path), _cell(PHONE, "index.html", tmp_path, graph=graph))
+    found = _findings(cells)
+    assert any("text list" in f and "entry:Foo" in f and "iPhone 13" in f for f in found)
+
+
+def test_an_empty_graph_text_list_is_a_finding(tmp_path: Path):
+    graph = _graph(14.0, _NAMED, listed=0)
+    cells = _replace(_clean(tmp_path), _cell(DESKTOP, "index.html", tmp_path, graph=graph))
+    assert any("text list is empty" in f for f in _findings(cells))
 
 
 def test_a_matrix_cell_missing_from_the_output_is_a_finding(tmp_path: Path):
@@ -363,6 +386,24 @@ def test_graph_labels_that_ignore_the_zoom_are_found_on_the_real_page(tmp_path: 
     )
 
     assert any("graph label zoomed out" in f for f in findings)
+
+
+@pytest.mark.browser
+def test_the_graph_text_list_is_complete_without_the_graph_library(tmp_path: Path):
+    """No canvas labels without vis-network, but no node missing from the list."""
+    graph = tmp_path / "site" / "graph"
+    shutil.copytree(
+        Path(__file__).resolve().parent.parent / "site" / "graph",
+        graph,
+        ignore=shutil.ignore_patterns("vendor"),
+    )
+
+    findings = smoke.run(
+        graph.parent, tmp_path / "shots", matrix=(DESKTOP,), pages={"graph/index.html": 0}
+    )
+
+    assert any("graph label is None" in f for f in findings)
+    assert not any("text list" in f for f in findings)
 
 
 @pytest.mark.browser

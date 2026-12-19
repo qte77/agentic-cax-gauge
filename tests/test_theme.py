@@ -59,17 +59,21 @@ def _contrast(a: str, b: str) -> float:
     return (hi + 0.05) / (lo + 0.05)
 
 
-# -- the kit copies --
+# -- the kit copy --
 
 
-def test_kit_copies_match_the_recorded_sha256():
-    rec = _record()["sha256"]
-    assert _sha(BRAND / "eyerest.css") == rec
-    assert _sha(SITE / "eyerest.css") == rec
+def test_kit_copy_matches_the_recorded_sha256():
+    assert _sha(BRAND / "eyerest.css") == _record()["sha256"]
 
 
-def test_kit_copies_are_byte_identical_and_name_their_version():
-    assert (BRAND / "eyerest.css").read_bytes() == (SITE / "eyerest.css").read_bytes()
+def test_the_site_links_the_packaged_kit_instead_of_copying_it():
+    """The Pages upload action packs with `tar --dereference`: a link ships as a file."""
+    css = SITE / "eyerest.css"
+    assert css.is_symlink()
+    assert css.resolve() == (BRAND / "eyerest.css").resolve()
+
+
+def test_kit_copy_names_its_version():
     css = (BRAND / "eyerest.css").read_text(encoding="utf-8")
     assert bkc.parse_version(css) == tuple(int(p) for p in _record()["kit_version"].split("."))
 

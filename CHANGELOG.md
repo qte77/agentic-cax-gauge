@@ -8,6 +8,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **The landscape graph page has a text list (owner 2026-12-19).** Below the canvas, every
+  section and entry sits in a plain HTML list grouped by section, with the sections each one
+  mentions, built from the same `doc-graph.json`, for screen readers and phones. `make
+  release_smoke` fails when a node of the JSON is missing from the list.
 - **The landscape graph page is readable (owner 2026-12-19).** Section labels on the canvas
   keep a 14 px size on screen at any zoom and viewport (they were about 6 px after the first fit),
   now showing the section number; the legend names each section next to its number, taken from
@@ -334,6 +338,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Changed
 
+- **One copy of the brand stylesheet (CodeFactor).** `site/eyerest.css` is now a symlink to
+  `src/caxgauge/brand/eyerest.css` instead of a byte-identical second copy; the Pages upload
+  packs it as a regular file. Taking a newer kit means replacing one file. Two IFC test files
+  also mark their `scripts/` imports with `# isort: split`, as the other tests do.
 - `AGENTS.md` is the only agent instruction file: the `CLAUDE.md` file that imported it is removed. Claude Code
   loads `AGENTS.md` by itself from 2.1.277 on, and from 2.1.281 on in sessions with telemetry off
 - `.claude/settings.json` sets `CLAUDE_CODE_AUTO_COMPACT_WINDOW` to `200000` instead of `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` `50`: the percentage applies to the auto-compact window, so with a 200K window set at user level the pair compacted at about 100K ([env vars](https://code.claude.com/docs/en/env-vars)).
