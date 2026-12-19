@@ -66,7 +66,8 @@ def build_report(
     `source` is the part's design script, shown beside the renders so the human can compare
     intent with result. It informs the review only: it is never a check and never gates.
     """
-    # Read once. A file identity only: it says nothing about whether the part is right.
+    # Hashed after preflight and render read the same path: a file identity only, it says nothing
+    # about whether the part is right.
     mesh_sha256 = hashlib.sha256(mesh.read_bytes()).hexdigest() if mesh.is_file() else None
     checks = (
         *preflight.checks,
