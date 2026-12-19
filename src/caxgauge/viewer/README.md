@@ -79,8 +79,9 @@ part and a 5 m part both fill the frame — and for `iso` as well as the axis-al
 
 - One `renderer.render(scene, camera)` call after load; no animation loop, no
   `requestAnimationFrame`, no time- or random-based state.
-- Fixed background colour (`#e8e8e8`; orbit mode alone swaps to `#1c1a14` in a dark theme), fixed lighting (ambient + two directional lights, fixed
-  positions), fixed canvas size via `w`/`h`.
+- Fixed background colour (`#e8e8e8`; orbit mode alone swaps to `#1c1a14` in a dark theme),
+  fixed lighting (ambient + two directional lights, fixed positions), fixed canvas size via
+  `w`/`h`.
 - Feature edges drawn in near-black (`EdgesGeometry`, 30° threshold): faces sharing a normal
   shade identically, so without lines a boss on a plate vanishes from `top`. The threshold
   keeps real feature edges and drops the facet seams of tessellated curves.
