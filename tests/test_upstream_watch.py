@@ -41,7 +41,30 @@ def _http_error(code: int) -> urllib.error.HTTPError:
     return urllib.error.HTTPError("https://api.github.com/x", code, "m", None, io.BytesIO())  # type: ignore[arg-type]
 
 
-def _api(repo_over: dict[str, dict[str, Any]] | None = None) -> Callable[[str], object]:  # noqa: C901
+def _failure(o: dict[str, Any], tail: str) -> None:
+    """Raise what the override `o` asks for on this endpoint, else return."""
+    if "raise" in o:
+        raise OSError("boom")
+    if "incomplete" in o:
+        raise http.client.IncompleteRead(b"x")
+    if tail == "" and "gone" in o:
+        raise _http_error(404)
+    if tail == "" and "http" in o:
+        raise _http_error(o["http"])
+    if tail == "license" and o.get("no_license"):
+        raise _http_error(404)
+
+
+def _releases(o: dict[str, Any], path: str) -> object:
+    if "bad_releases" in o:
+        return {"message": "not a list"}
+    default = [[{"tag_name": o.get("tag", "ifcopenshell-python-0.9.0"), "draft": False}]]
+    pages = o.get("pages", default)
+    page = int(path.split("&page=")[1])
+    return pages[page - 1] if page <= len(pages) else []
+
+
+def _api(repo_over: dict[str, dict[str, Any]] | None = None) -> Callable[[str], object]:
     """A fake GitHub API: every repo is healthy unless overridden per repo and key."""
     over = repo_over or {}
 
@@ -49,15 +72,8 @@ def _api(repo_over: dict[str, dict[str, Any]] | None = None) -> Callable[[str], 
         parts = path.split("?")[0].strip("/").split("/")
         name = f"{parts[1]}/{parts[2]}"
         o = over.get(name, {})
-        if "raise" in o:
-            raise OSError("boom")
-        if "incomplete" in o:
-            raise http.client.IncompleteRead(b"x")
         tail = parts[3] if len(parts) > 3 else ""
-        if tail == "" and "gone" in o:
-            raise _http_error(404)
-        if tail == "" and "http" in o:
-            raise _http_error(o["http"])
+        _failure(o, tail)
         if tail == "":
             return {
                 "full_name": o.get("name", name),
@@ -65,21 +81,11 @@ def _api(repo_over: dict[str, dict[str, Any]] | None = None) -> Callable[[str], 
                 "license": None if o.get("no_license") else {"spdx_id": o.get("license", "MIT")},
             }
         if tail == "license":
-            if o.get("no_license"):
-                raise _http_error(404)
-            return {
-                "path": o.get("license_path", "LICENSE"),
-                "sha": o.get("license_sha", "a" * 40),
-            }
+            return {"path": o.get("license_path", "LICENSE"), "sha": o.get("license_sha", "a" * 40)}
         if path.startswith(f"/repos/{name}/releases/latest"):
             return {"tag_name": o.get("tag", "v1.0.0")}
         assert tail == "releases", path
-        if "bad_releases" in o:
-            return {"message": "not a list"}
-        default = [[{"tag_name": o.get("tag", "ifcopenshell-python-0.9.0"), "draft": False}]]
-        pages = o.get("pages", default)
-        page = int(path.split("&page=")[1])
-        return pages[page - 1] if page <= len(pages) else []
+        return _releases(o, path)
 
     return get
 
@@ -99,7 +105,9 @@ def test_snapshot_reads_the_five_values() -> None:
 
 
 def test_ifcopenshell_tag_is_chosen_by_its_prefix_across_pages() -> None:
-    rel = lambda t, **k: {"tag_name": t, "draft": False, **k}  # noqa: E731
+    def rel(t: str) -> dict[str, object]:
+        return {"tag_name": t, "draft": False}
+
     pages = [
         [rel("bonsai-0.8.9"), rel("ifcsverchok-0.9.1.261104")],
         [rel("ifcopenshell-python-0.9.0post1"), rel("ifcopenshell-python-0.9.0")],
