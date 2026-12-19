@@ -62,7 +62,10 @@ scene as the presets (Z-up, orthographic, edge lines); drag rotates about the bb
 double-click resets. The frustum is sized from the bounding sphere so the part fits from any
 angle. It renders when the user acts, not in a loop, and sets the same `data-state`. Touch
 drags rotate the part rather than scroll the page, so the embed's frame is height-limited to
-leave room to scroll past it.
+leave room to scroll past it. The canvas wears the page's theme: `html[data-theme]` on the
+embedding page if it is readable (same origin), else `prefers-color-scheme`, and it follows a
+change while the page is open. Without `orbit=1` the page stays light, so the render gate's
+pixels do not depend on the system scheme.
 
 ## Framing
 
@@ -76,8 +79,9 @@ part and a 5 m part both fill the frame — and for `iso` as well as the axis-al
 
 - One `renderer.render(scene, camera)` call after load; no animation loop, no
   `requestAnimationFrame`, no time- or random-based state.
-- Fixed background colour (`#e8e8e8`), fixed lighting (ambient + two directional lights, fixed
-  positions), fixed canvas size via `w`/`h`.
+- Fixed background colour (`#e8e8e8`; orbit mode alone swaps to `#1c1a14` in a dark theme),
+  fixed lighting (ambient + two directional lights, fixed positions), fixed canvas size via
+  `w`/`h`.
 - Feature edges drawn in near-black (`EdgesGeometry`, 30° threshold): faces sharing a normal
   shade identically, so without lines a boss on a plate vanishes from `top`. The threshold
   keeps real feature edges and drops the facet seams of tessellated curves.

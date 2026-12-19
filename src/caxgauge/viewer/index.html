@@ -33,6 +33,12 @@
     white-space: pre;
   }
   #label[hidden] { display: none; }
+  /* Orbit mode only (the render gate's pages never set data-scheme, so they stay light and
+     deterministic): follow the page's theme; the canvas colour is set in script. #1c1a14 is the
+     brand kit's dark --bg, so the canvas blends into the report. */
+  html[data-scheme="dark"] { color-scheme: dark; }
+  html[data-scheme="dark"], html[data-scheme="dark"] body { background: #1c1a14; }
+  html[data-scheme="dark"] #label { color: #d8d0b8; background: rgba(36, 32, 24, 0.8); }
   /* Orbit mode: one finger drags the camera instead of scrolling the page. */
   body[data-orbit] canvas { touch-action: none; cursor: grab; }
 </style>
@@ -86,6 +92,7 @@ import { STLLoader } from 'three/addons/loaders/STLLoader.js';
  */
 
 const BACKGROUND_COLOR = 0xe8e8e8;
+const BACKGROUND_COLOR_DARK = 0x1c1a14;
 const DEFAULT_WIDTH = 800;
 const DEFAULT_HEIGHT = 600;
 // Headroom so the part does not touch the frame edge.
@@ -268,6 +275,42 @@ function buildScene(geometry) {
   return scene;
 }
 
+/**
+ * The theme an orbit page should wear, by the report's own mechanism (brand/eyerest.css):
+ * `html[data-theme="light"|"dark"]` on the embedding page wins, else `prefers-color-scheme`.
+ * The parent is read only when same-origin; across origins (or on file://) it throws and the
+ * system scheme decides.
+ */
+function pageTheme() {
+  try {
+    const attr = window.parent.document.documentElement.getAttribute('data-theme');
+    if (attr === 'light' || attr === 'dark') return attr;
+  } catch {
+    // cross-origin parent: fall through to the system scheme
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+/** Wear the page's theme now, and again whenever it or the system scheme changes. */
+function followTheme(scene, redraw) {
+  const apply = () => {
+    const dark = pageTheme() === 'dark';
+    document.documentElement.dataset.scheme = dark ? 'dark' : 'light';
+    scene.background = new THREE.Color(dark ? BACKGROUND_COLOR_DARK : BACKGROUND_COLOR);
+    redraw();
+  };
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', apply);
+  try {
+    new MutationObserver(apply).observe(window.parent.document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  } catch {
+    // no readable parent, so no toggle to follow
+  }
+  apply();
+}
+
 function showLabel(viewName, bbox) {
   const size = new THREE.Vector3();
   bbox.getSize(size);
@@ -401,6 +444,7 @@ function startOrbit(renderer, scene, bbox, preset) {
     draw();
   });
 
+  followTheme(scene, draw); // before the first render, so the first frame already wears it
   place();
   renderer.render(scene, camera);
 }
