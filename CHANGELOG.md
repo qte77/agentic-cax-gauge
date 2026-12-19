@@ -34,7 +34,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   `ifcopenshell-python-`. A value with unexpected characters skips that source with a
   `::warning::` and keeps its old state; a removed licence file and a repo that is gone (404)
   are news, not skips; releases that are drafts or prereleases are never chosen, and
-  redirects away from `api.github.com` are refused. No AI model. Nothing has run yet.
+  redirects away from `api.github.com` are refused. No AI model. Two manual runs on
+  2026-12-19: the first filed issue #173 with the baseline, the second found nothing new.
 - **Graph data build (plan 005 row G1a).** `make graph` runs `scripts/build_doc_graph.py`, which reads the landscape docs' Entry index and writes `site/graph/doc-graph.json`: one node per index row (section, date and rank verbatim) and per section 3.1-3.8, entry-to-section edges, and section-to-section edges weighted by the count of `§3.x` mentions outside table rows. A test fails when the committed JSON differs from a fresh build, so rerun `make graph` after editing the landscape docs.
 - **Brand tokens and dark mode (plan §5 THEME).** `report.html` inlines the brand kit's
   `eyerest.css` (qte77/qte77 `brand/ui-kit`, kit version 0.5.0, last changed in `9cbdfa6`),
