@@ -3,7 +3,7 @@ title: Plan 005 — doc graph, ORBIT, THEME and the upstream watch, built by par
 purpose: Onboard the next session to run five approved rows with subagents in parallel worktrees under /tmp, and the owner's M3 review beside them, without re-mapping
 created: 2026-12-06
 updated: 2026-12-19
-status: closed — all five rows merged 2026-12-19; open: the M3 review (#17) and the orbit meshes (#176)
+status: closed — all five rows merged 2026-12-19; the orbit meshes merged in #176; open: the M3 review (#17)
 ---
 
 # Plan 005: doc graph, ORBIT, THEME and the upstream watch, in parallel
@@ -19,7 +19,7 @@ get reviews and merge. Everything in waves 1 and 2 is approved.
 
 **Resumed 2026-12-19.** The owner answered "Yes, lead here", so the session that wrote this plan leads it. Wave 1
 started that day, with branches `feat/graph-data`, `feat/report-orbit` and `feat/report-theme`. The
-remaining-work tables show what has shipped: G1a (#169), ORBIT (#171), THEME (#170), WATCH (#172) and G1b (#175) merged on 2026-12-19, and #152 is closed. The published orbits have no mesh to load (the live `good-box/mesh.stl` returned 404 on 2026-12-19), because `.gitignore` kept `site/*/mesh.stl` out of git; #176 commits the four meshes and waits on the owner. The M3 review has one answer: `dpette_multi_cradle` "yes", no defects; its two view questions are still open. If `/tmp` was wiped,
+remaining-work tables show what has shipped: G1a (#169), ORBIT (#171), THEME (#170), WATCH (#172) and G1b (#175) merged on 2026-12-19, and #152 is closed. The published orbits have no mesh to load (the live `good-box/mesh.stl` returned 404 on 2026-12-19), because `.gitignore` kept `site/*/mesh.stl` out of git; #176 committed the four meshes and merged on 2026-12-19 (`22c911f`), after which the live `good-box/mesh.stl` returned 200. The M3 review has its first source file, `cad/dpette/dpette_cradle.py`, in `bench/m3-review.csv` (2026-12-19). `dpette_multi_cradle`: the owner changed the earlier "yes, no defects" to "not checked"; both views would help. `dpette_single_cradle`: "unsure", needing the source, a section view, an intent view and the brief, with no defect seen; both views would help. On both the needs and the views the owner added: "make them optional/invisible by default, not mandatory". The lead had shown only the report link for these two parts, not the design-source summary this section asks for. `dpette_cam_arm`: "unsure", with the same four needs ("keep above optional/invisible") and no defect seen; both views would help. For `dpette_handle` the owner answered "use vlm and optional polyfetch to check yourself", then "As lead check", with the scope "All remaining". So the lead checked `dpette_handle` and the twelve parts after it, and recorded the results in `bench/m3-lead-check.md`. These checks are advisory, not the owner's verdicts, and stay out of the rubric's counts. Their CSV answer columns stay empty for the owner (`pipette_mount` keeps its 2026-11-11 owner entry). Next, the owner reviews that list and gives their own verdicts; the rubric's decision rule runs after that. If `/tmp` was wiped,
 the commands below rebuild the worktrees, and the pushed branches keep the work.
 
 **Owner decisions, 2026-12-18** (the chosen answers, word for word):
