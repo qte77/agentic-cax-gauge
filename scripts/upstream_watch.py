@@ -23,9 +23,8 @@ import urllib.request
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
-from http.client import HTTPMessage
 from pathlib import Path
-from typing import IO, Any, cast
+from typing import Any, cast
 
 API = "https://api.github.com"
 STATE_PREFIX = "<!-- upstream-watch-state: "
@@ -298,10 +297,10 @@ class _SameHostRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(
         self,
         req: urllib.request.Request,
-        fp: IO[bytes],
+        fp: Any,  # noqa: ANN401
         code: int,
         msg: str,
-        headers: HTTPMessage,
+        headers: Any,  # noqa: ANN401
         newurl: str,
     ) -> urllib.request.Request | None:
         if not newurl.startswith(f"{API}/"):
@@ -312,7 +311,7 @@ class _SameHostRedirect(urllib.request.HTTPRedirectHandler):
 def news_comment(report: str) -> str:
     """The comment for a run with news: its date line and the News section, no state."""
     lines = report.splitlines()
-    out = [ln for ln in lines[:1]]
+    out = lines[:1]
     if "## News" in lines:
         for ln in lines[lines.index("## News") + 1 :]:
             if ln.startswith("## "):
@@ -325,8 +324,8 @@ def _http_get(token: str) -> Get:
     opener = urllib.request.build_opener(_SameHostRedirect)
 
     def get(path: str) -> object:
-        req = urllib.request.Request(
-            f"https://api.github.com{path}",
+        req = urllib.request.Request(  # noqa: S310 - API is a fixed https URL
+            f"{API}{path}",
             headers={
                 "Authorization": f"Bearer {token}",
                 "Accept": "application/vnd.github+json",
