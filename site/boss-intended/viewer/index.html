@@ -294,9 +294,14 @@ function startOrbit(renderer, scene, bbox, preset) {
   bbox.getCenter(center);
   const radius = bbox.min.distanceTo(bbox.max) / 2 || 1;
   const distance = radius * 4;
+  // Clamped like a drag: view=top starts at pitch pi/2, where lookAt with up=Z is degenerate.
   const home = {
     azimuth: Math.atan2(preset.dir.y, preset.dir.x),
-    pitch: Math.asin(THREE.MathUtils.clamp(preset.dir.z, -1, 1)),
+    pitch: THREE.MathUtils.clamp(
+      Math.asin(THREE.MathUtils.clamp(preset.dir.z, -1, 1)),
+      -ORBIT_PITCH_LIMIT,
+      ORBIT_PITCH_LIMIT,
+    ),
   };
   let { azimuth, pitch } = home;
   let zoom = 1;
