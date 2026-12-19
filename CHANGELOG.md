@@ -8,6 +8,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **`caxgauge check --orbit`: an interactive orbit in the report (plan §5 ORBIT).** Copies the
+  packaged viewer and the mesh beside `report.html` and embeds the viewer in an `<iframe>`,
+  labelled as an aid; it shows no verdict and no check results, and the four PNGs, the verdict
+  and `report.json` are unchanged. Off by default, because the viewer is 2.1 MB. The viewer
+  gets an `?orbit=1` mode (drag to rotate about Z, wheel or pinch to zoom, double-click to
+  reset; own pointer code, no extra vendored file; renders on interaction only). The embed
+  needs HTTP: from `file://` the report says it shows the four views only. Its CSS is
+  `_ORBIT_STYLE`. `make site` passes `--orbit`; `release_smoke` now requires one drawn orbit
+  on the so101 report and counts an orbit frame as a tap target. Not yet run in a browser.
 - **The IFC extractor and its `bench/run.sh` wiring (plan §5 BENCH-MEP, PR B).**
   `bench/ifc_facts.py` measures an IFC model into the facts `bench/ifc_checks.py` decides, in
   millimetres whatever the file's unit: elements with their systems and body centres, ports,
