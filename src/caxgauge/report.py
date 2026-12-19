@@ -159,7 +159,7 @@ td, th { border: 1px solid var(--border); padding: 4px 8px; text-align: left;
 
 def _style_block() -> str:
     """The unedited brand kit, then this report's own rules, so one file stands alone."""
-    return _BRAND_CSS.read_text() + _STYLE
+    return _BRAND_CSS.read_text(encoding="utf-8") + _STYLE
 
 
 def _source_html(source: Path | None) -> str:

@@ -10,7 +10,10 @@ from pathlib import Path
 
 import pytest
 
+# isort: split
 import brand_kit_check as bkc
+
+# isort: split
 from caxgauge import report as report_mod
 from caxgauge.report import build_report, write_report
 from caxgauge.verify.types import (
@@ -122,16 +125,43 @@ def test_written_report_inlines_the_kit_in_one_file(tmp_path: Path):
 # -- the Pages index --
 
 
+_EXTERNAL = re.compile(r"https?://|//[A-Za-z0-9.-]+|@import", re.I)
+_ALLOWED_LINKS = {
+    "https://github.com/qte77/so101-biolab-automation",
+    "https://github.com/qte77/agentic-cax-gauge",
+}
+
+
 def test_index_links_the_kit_copy_and_ships_inter_only():
-    page = (SITE / "index.html").read_text()
+    page = (SITE / "index.html").read_text(encoding="utf-8")
     assert 'href="eyerest.css"' in page
     assert "@font-face" in page
     assert "fonts/Inter-Regular.woff2" in page
     assert "fonts/Inter-Bold.woff2" in page
     assert "fonts.css" not in page
-    assert not re.search(r"(?:src|href)=\"https?://(?!github\.com)", page)
+    style = re.search(r"<style>(.*?)</style>", page, re.S)
+    assert style
+    assert not _EXTERNAL.search(re.sub(r"/\*.*?\*/", "", style.group(1), flags=re.S))
+    # Outside <a href>, the page loads nothing from another host, in any quoting.
+    loads = re.sub(r"<a\s[^>]*>", "", page)
+    loads = re.sub(r"<style>.*?</style>", "", loads, flags=re.S)
+    assert not _EXTERNAL.search(loads.replace("<!doctype html>", ""))
+    hrefs = set(re.findall(r"<a\s[^>]*?href=[\"']?(https?://[^\"' >]+)", page))
+    assert hrefs == _ALLOWED_LINKS
     for name in ("Inter-Regular.woff2", "Inter-Bold.woff2", "LICENSE.txt"):
         assert (SITE / "fonts" / name).is_file()
+
+
+def _forced_dark_chip_vars(css: str) -> dict[str, str]:
+    block = re.search(r':root\[data-theme="dark"\]\s*\{(.*?)\}', css, re.S)
+    assert block, "forced-dark block not found"
+    return dict(re.findall(r"(--status-[a-z-]+):\s*(#[0-9a-fA-F]{6})", block.group(1)))
+
+
+def test_forced_dark_chips_equal_the_media_query_dark_chips():
+    page = (SITE / "index.html").read_text(encoding="utf-8")
+    for css in (report_mod._STYLE, page):
+        assert _forced_dark_chip_vars(css) == _chip_vars(css, True)
 
 
 def test_index_status_chips_match_the_report_in_both_schemes():
@@ -155,27 +185,39 @@ _REC = {
 
 
 def test_check_reports_nothing_when_version_and_bytes_match():
-    assert bkc.compare(_REC, _CSS.format(v="0.5.0"), "b" * 40) == ""
+    assert bkc.compare(_REC, (_CSS.format(v="0.5.0")).encode(), "b" * 40) == ""
 
 
 def test_check_reports_a_newer_version():
-    out = bkc.compare(_REC, _CSS.format(v="0.6.0"), "b" * 40)
+    out = bkc.compare(_REC, (_CSS.format(v="0.6.0")).encode(), "b" * 40)
     assert "0.6.0" in out
     assert "0.5.0" in out
     assert "b" * 40 in out
 
 
 def test_check_reports_changed_bytes_at_the_same_version():
-    out = bkc.compare(_REC, _CSS.format(v="0.5.0") + "/* x */\n", "b" * 40)
+    out = bkc.compare(_REC, (_CSS.format(v="0.5.0") + "/* x */\n").encode(), "b" * 40)
     assert out
     assert "same version" in out
 
 
 def test_check_rejects_an_older_or_unreadable_kit():
     with pytest.raises(ValueError, match="older"):
-        bkc.compare(_REC, _CSS.format(v="0.4.9"), "b" * 40)
+        bkc.compare(_REC, (_CSS.format(v="0.4.9")).encode(), "b" * 40)
     with pytest.raises(ValueError, match="kit version"):
-        bkc.compare(_REC, ":root {}", "b" * 40)
+        bkc.compare(_REC, b":root {}", "b" * 40)
+
+
+def test_check_rejects_a_recorded_version_that_is_not_three_numeric_parts():
+    for bad in ("0.5", "0.5.0.1", "v0.5.0", "0.5.x"):
+        with pytest.raises(ValueError, match="recorded kit_version"):
+            bkc.compare({**_REC, "kit_version": bad}, _CSS.format(v="0.5.0").encode(), "b" * 40)
+
+
+def test_digest_is_of_the_raw_bytes_not_of_decoded_text():
+    crlf = _CSS.format(v="0.5.0").replace("\n", "\r\n").encode()
+    out = bkc.compare(_REC, crlf, "b" * 40)
+    assert hashlib.sha256(crlf).hexdigest() in out
 
 
 def test_main_exit_codes_and_report(tmp_path: Path):
@@ -185,7 +227,7 @@ def test_main_exit_codes_and_report(tmp_path: Path):
     rep = tmp_path / "report.md"
 
     def run(text: str) -> int:
-        css.write_text(text)
+        css.write_bytes(text.encode())
         return bkc.main(
             [
                 "--recorded",
