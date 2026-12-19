@@ -6,8 +6,8 @@ and never decides: the test does.
 
 Config: `{"report": url of a report with an orbit embed, "viewer": url of the viewer in
 render-gate mode (no `orbit=1`), "shots": directory for screenshots}`. Prints one JSON object
-`{"cases": {name: [r, g, b] or null}}`: the canvas corner pixel (the background; the part
-sits in the middle).
+`{"cases": {name: [r, g, b] or an error text}}`: the canvas corner pixel (the background;
+the part sits in the middle).
 """
 
 import json
@@ -21,10 +21,13 @@ from polyfetch_scrape import render_session
 # `readPixels` on the viewer's own context (preserveDrawingBuffer is on). Row 0 is the bottom
 # edge; the corner is background either way.
 _CORNER = """async (inFrame) => {
-  const doc = inFrame ? document.querySelector("iframe").contentDocument : document;
-  for (let i = 0; i < 100 && !(doc.body && doc.body.getAttribute("data-state")); i++) {
+  // Looked up on every try: the frame holds an empty document until it has navigated.
+  const find = () => inFrame ? document.querySelector("iframe").contentDocument : document;
+  const ready = (d) => d && d.body && d.body.getAttribute("data-state");
+  for (let i = 0; i < 100 && !ready(find()); i++) {
     await new Promise((r) => setTimeout(r, 100));
   }
+  const doc = find();
   const gl = doc.querySelector("canvas").getContext("webgl2")
     || doc.querySelector("canvas").getContext("webgl");
   const px = new Uint8Array(4);
@@ -42,11 +45,11 @@ def _settle() -> None:
     time.sleep(0.5)  # two animation frames and a render, with room to spare
 
 
-def _read(evaluate: Callable[..., Any], in_frame: bool) -> list[int] | None:
+def _read(evaluate: Callable[..., Any], in_frame: bool) -> list[int] | str:
     try:
         return evaluate(_CORNER, in_frame)
-    except Exception:  # a case that cannot be measured is a null, which the test fails on
-        return None
+    except Exception as exc:  # reported per case, which the test fails on
+        return f"{type(exc).__name__}: {exc}"
 
 
 def _report_cases(url: str, scheme: str, shots: str) -> dict[str, Any]:

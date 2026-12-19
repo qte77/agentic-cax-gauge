@@ -47,8 +47,9 @@ EXPECTED = {
 }
 
 
-def _tone(rgb: list[int] | None) -> str:
-    assert rgb is not None, "the canvas could not be read"
+def _tone(rgb: list[int] | str | None) -> str:
+    if not isinstance(rgb, list):
+        return f"not read: {rgb}"
     return DARK if sum(rgb) / 3 < 100 else LIGHT if sum(rgb) / 3 > 180 else f"mid {rgb}"
 
 
