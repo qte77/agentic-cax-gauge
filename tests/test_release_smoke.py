@@ -6,6 +6,7 @@ Chromium. `test_real_site_and_forced_failures` drives real Chromium (marked `bro
 """
 
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -360,3 +361,12 @@ def test_the_vendored_vis_network_keeps_its_licence_header():
     assert "@version 9.1.6" in head
     assert "Apache 2.0 License" in head
     assert "MIT License" in head
+
+
+def test_each_graph_section_has_its_own_colour_in_both_schemes():
+    page = (_GRAPH / "index.html").read_text(encoding="utf-8")
+    light, dark = page.split("@media (prefers-color-scheme: dark)")
+    for scheme in (light, dark):
+        values = re.findall(r"--sec-[0-7]:\s*(#[0-9a-f]{6})", scheme)
+        assert len(values) == 8
+        assert len(set(values)) == 8

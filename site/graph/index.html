@@ -11,6 +11,17 @@
                src: url("../fonts/Inter-Regular.woff2") format("woff2"); }
   @font-face { font-family: "Inter"; font-weight: 700; font-style: normal; font-display: swap;
                src: url("../fonts/Inter-Bold.woff2") format("woff2"); }
+  /* One colour per section 3.1-3.8, no blue (the brand rule); the kit has too few distinct tokens. */
+  :root {
+    --sec-0: #2f6b2f;
+    --sec-1: #b8960b;
+    --sec-2: #b03a2e;
+    --sec-3: #a23b8c;
+    --sec-4: #1f7a6d;
+    --sec-5: #d2601a;
+    --sec-6: #6b5b4b;
+    --sec-7: #7a3e9d;
+  }
   body { font: 15px/1.55 Inter, system-ui, sans-serif; margin: 0 auto; padding: 16px;
          max-width: 1100px; color: var(--text); background: var(--bg); }
   a { color: var(--link); }
@@ -36,6 +47,16 @@
   #error { color: var(--data-negative); font-weight: 700; }
   p.small { font-size: 13px; color: var(--text-muted); }
   @media (prefers-color-scheme: dark) {
+    :root {
+      --sec-0: #7fbf5f;
+      --sec-1: #e0c040;
+      --sec-2: #e8664f;
+      --sec-3: #e06ac0;
+      --sec-4: #4cc0aa;
+      --sec-5: #f09a40;
+      --sec-6: #b0a090;
+      --sec-7: #b88ae0;
+    }
     .panel { box-shadow: var(--shadow-card); }
   }
 </style>
@@ -65,8 +86,6 @@ Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
   var netEl = document.getElementById("net");
   var legendEl = document.getElementById("legend");
   var detailEl = document.getElementById("detail");
-  var TOKENS = ["--data-positive", "--data-caution", "--data-negative", "--data-alt",
-                "--primary", "--link", "--text-muted", "--text"];
 
   function fail(msg) {
     errorEl.textContent = msg;
@@ -94,7 +113,7 @@ Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
 
     function colour(section) {
       var i = sections.indexOf(section);
-      return css(TOKENS[(i < 0 ? 0 : i) % TOKENS.length]);
+      return css("--sec-" + ((i < 0 ? 0 : i) % 8));
     }
     function build() {
       var ink = css("--text");
@@ -116,7 +135,7 @@ Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
         edges.add({
           id: i, from: e.source, to: e.target, dashes: mention,
           width: mention ? 1 + Math.min(e.weight, 4) : 1,
-          color: { color: css(mention ? "--primary" : "--border"), opacity: mention ? 0.9 : 0.6 }
+          color: { color: css(mention ? "--primary" : "--text-muted"), opacity: mention ? 0.95 : 0.35 }
         });
       });
     }
