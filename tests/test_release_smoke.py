@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 
+# isort: split
 import release_smoke as smoke
 from caxgauge.verify.substrate import POLYFETCH_ENV
 
