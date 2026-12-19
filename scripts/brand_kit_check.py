@@ -31,14 +31,26 @@ def parse_version(css: str) -> tuple[int, int, int]:
     return major, minor, patch
 
 
-def compare(recorded: dict[str, str], css: str, commit: str) -> str:
-    """Return a Markdown report when the kit is newer or changed, else an empty string."""
-    old = tuple(int(p) for p in recorded["kit_version"].split("."))
-    new = parse_version(css)
+def _recorded_version(text: str) -> tuple[int, int, int]:
+    """The recorded `kit_version`: exactly three numeric parts, else ValueError."""
+    found = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", text)
+    if not found:
+        raise ValueError(f"recorded kit_version {text!r} is not X.Y.Z")
+    major, minor, patch = (int(g) for g in found.groups())
+    return major, minor, patch
+
+
+def compare(recorded: dict[str, str], kit: bytes, commit: str) -> str:
+    """Return a Markdown report when the kit is newer or changed, else an empty string.
+
+    `kit` is the file's raw bytes, so the digest equals `sha256sum` of the file.
+    """
+    old = _recorded_version(recorded["kit_version"])
+    new = parse_version(kit.decode("utf-8"))
     if new < old:
         raise ValueError(f"kit version {new} is older than the recorded {old}")
     new_text = ".".join(str(p) for p in new)
-    digest = hashlib.sha256(css.encode()).hexdigest()
+    digest = hashlib.sha256(kit).hexdigest()
     if new == old and digest == recorded["sha256"]:
         return ""
     what = (
@@ -69,10 +81,10 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--report", type=Path, required=True, help="where to write the report")
     args = ap.parse_args(argv)
     try:
-        recorded = json.loads(args.recorded.read_text())
-        css = args.kit_css.read_text()
-        out = compare(recorded, css, args.kit_commit)
-    except (OSError, ValueError, KeyError) as err:
+        recorded = json.loads(args.recorded.read_text(encoding="utf-8"))
+        kit = args.kit_css.read_bytes()
+        out = compare(recorded, kit, args.kit_commit)
+    except (OSError, ValueError, KeyError) as err:  # UnicodeDecodeError is a ValueError
         print(f"brand_kit_check: {err}", file=sys.stderr)
         return 2
     if not out:
