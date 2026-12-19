@@ -8,6 +8,23 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **Brand tokens and dark mode (plan §5 THEME).** `report.html` inlines the brand kit's
+  `eyerest.css` (qte77/qte77 `brand/ui-kit`, kit version 0.5.0, last changed in `9cbdfa6`),
+  copied unedited into `src/caxgauge/brand/` with its SHA-256 recorded in `kit.json`; a byte-
+  identical second copy, `site/eyerest.css`, is linked by `site/index.html`. A test fails if
+  either copy's SHA-256 differs from the record. `report.py`'s `_STYLE` and the index now read
+  background, text, border and link colours from the kit's tokens and follow
+  `prefers-color-scheme`. The status chips (`fail`, `review`, `preflight-only`) stay this
+  repo's colours, each with its own text colour and a dark variant; a test pins each pair at
+  4.5:1 or better in both schemes. The Pages index ships Inter 4.1 (SIL OFL) from
+  `site/fonts/` with `@font-face` rules; `report.html` keeps the system font, so the wheel
+  gains the kit CSS only. No third-party request on load. The reports under `site/m3/` and
+  `site/bench/` keep the light style, since `make site` does not rebuild them. New weekly
+  workflow `brand-kit-check.yml` (cron `41 9 * * 1`, `contents: read` and `issues: write`),
+  logic in `scripts/brand_kit_check.py`: exit 0 nothing new, 1 newer version or changed bytes
+  with a report (one `brand-kit` issue, edited in place while open), anything else fails the
+  run. It has not run yet. Dark-scheme screenshots are not taken yet; green tests do not show
+  that the dark pages look right.
 - **The IFC extractor and its `bench/run.sh` wiring (plan §5 BENCH-MEP, PR B).**
   `bench/ifc_facts.py` measures an IFC model into the facts `bench/ifc_checks.py` decides, in
   millimetres whatever the file's unit: elements with their systems and body centres, ports,
