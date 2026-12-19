@@ -111,21 +111,55 @@ def _as_json(report: Report, out_dir: Path) -> dict[str, object]:
     }
 
 
+_BRAND_CSS = Path(__file__).parent / "brand" / "eyerest.css"
+
+# Status chips are this repo's colours, not the kit's (verification-honesty: the colour that
+# says "fail" or "review" is not a brand decision). Each chip names its own text colour.
 _STYLE = """
-body { font: 14px/1.5 system-ui, sans-serif; margin: 16px; color: #1d1d1f; background: #fafafa; }
+:root {
+  --status-fail-bg: #fde2e1; --status-fail-fg: #5c1a17;
+  --status-review-bg: #fff4d6; --status-review-fg: #4a3500;
+  --status-preflight-only-bg: #e8e8ed; --status-preflight-only-fg: #2a2a30;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --status-fail-bg: #4a1f1c; --status-fail-fg: #fbd5d2;
+    --status-review-bg: #4a3a10; --status-review-fg: #fbe9b0;
+    --status-preflight-only-bg: #34343c; --status-preflight-only-fg: #e4e4ea;
+  }
+}
+:root[data-theme="dark"] {
+  --status-fail-bg: #4a1f1c; --status-fail-fg: #fbd5d2;
+  --status-review-bg: #4a3a10; --status-review-fg: #fbe9b0;
+  --status-preflight-only-bg: #34343c; --status-preflight-only-fg: #e4e4ea;
+}
+body { font: 14px/1.5 system-ui, sans-serif; margin: 16px; color: var(--text);
+       background: var(--bg); }
+a { color: var(--link); }
 h1 { overflow-wrap: anywhere; }
 .verdict { font-size: 20px; font-weight: 600; padding: 8px 12px; border-radius: 4px; }
-.fail { background: #fde2e1; } .review { background: #fff4d6; }
-.preflight-only { background: #e8e8ed; }
-.label, .norender { padding: 8px 12px; border-left: 4px solid #b26b00; background: #fff; }
-.norender { border-color: #c0392b; font-weight: 600; }
+.fail { background: var(--status-fail-bg); color: var(--status-fail-fg); }
+.review { background: var(--status-review-bg); color: var(--status-review-fg); }
+.preflight-only { background: var(--status-preflight-only-bg);
+                  color: var(--status-preflight-only-fg); }
+.label, .norender { padding: 8px 12px; border-left: 4px solid var(--data-caution);
+                    background: var(--surface); }
+.norender { border-color: var(--data-negative); font-weight: 600; }
 .checks { overflow-x: auto; }
 table { border-collapse: collapse; margin: 12px 0; }
-td, th { border: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+td, th { border: 1px solid var(--border); padding: 4px 8px; text-align: left;
+         vertical-align: top; }
 .views { display: flex; flex-wrap: wrap; gap: 12px; }
-.views figure { margin: 0; } .views img { max-width: 400px; width: 100%; border: 1px solid #ccc; }
-.source pre { overflow-x: auto; padding: 8px 12px; background: #fff; border: 1px solid #ddd; }
+.views figure { margin: 0; }
+.views img { max-width: 400px; width: 100%; border: 1px solid var(--border); }
+.source pre { overflow-x: auto; padding: 8px 12px; background: var(--surface);
+              border: 1px solid var(--border); }
 """
+
+
+def _style_block() -> str:
+    """The unedited brand kit, then this report's own rules, so one file stands alone."""
+    return _BRAND_CSS.read_text() + _STYLE
 
 
 def _source_html(source: Path | None) -> str:
@@ -162,7 +196,8 @@ def _as_html(report: Report, out_dir: Path) -> str:
     return (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f"<title>caxgauge: {esc(report.mesh.name)}</title><style>{_STYLE}</style></head><body>"
+        f"<title>caxgauge: {esc(report.mesh.name)}</title>"
+        f"<style>{_style_block()}</style></head><body>"
         f"<h1>{esc(report.mesh.name)}</h1>"
         f'<p class="verdict {report.verdict}">Verdict: {report.verdict}</p>'
         f'<p class="label">{esc(NECESSARY_NOT_SUFFICIENT)}</p>{norender}'
