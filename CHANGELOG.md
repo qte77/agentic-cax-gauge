@@ -338,7 +338,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   the live reports had nothing to load; the local smoke passed only because `make site` had
   just written the meshes. `site/*/mesh.stl` is now an exception and the four meshes are
   committed (byte copies of `make site`'s inputs, about 170 KB). `tests/test_site_orbit.py`
-  fails when a report embeds an orbit whose mesh is missing or ignored by git.
+  fails when a report embeds an orbit whose mesh is missing or not committed.
 
 ## [0.3.0] - 2026-11-13
 

@@ -20,11 +20,13 @@ def _orbit_reports() -> list[Path]:
     return sorted(p for p in SITE.glob("*/report.html") if _MESH_REF.search(p.read_text("utf-8")))
 
 
-def _ignored(path: Path) -> bool:
+def _tracked(path: Path) -> bool:
+    """Whether git tracks `path`: Pages gets only what is committed."""
     git = shutil.which("git")
-    assert git, "git is needed to ask whether a site file is ignored"
+    assert git, "git is needed to ask whether a site file is committed"
     rc = subprocess.run(
-        [git, "-C", str(ROOT), "check-ignore", "-q", str(path.relative_to(ROOT))],
+        [git, "-C", str(ROOT), "ls-files", "--error-unmatch", str(path.relative_to(ROOT))],
+        capture_output=True,
         check=False,
     ).returncode
     return rc == 0
@@ -40,5 +42,5 @@ def test_each_orbit_mesh_ships_with_its_report(report: Path) -> None:
     assert ref is not None
     mesh = (report.parent / "viewer" / ref.group(1)).resolve()
     assert mesh.is_file(), f"{mesh.relative_to(ROOT)} is missing"
-    assert not _ignored(mesh), f"git ignores {mesh.relative_to(ROOT)}, so Pages never gets it"
-    assert not _ignored(report.parent / "viewer" / "index.html")
+    assert _tracked(mesh), f"git does not track {mesh.relative_to(ROOT)}, so Pages never gets it"
+    assert _tracked(report.parent / "viewer" / "index.html")
