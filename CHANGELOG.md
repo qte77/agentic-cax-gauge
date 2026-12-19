@@ -8,6 +8,18 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **A weekly upstream release watch (plan §5 WATCH, #150).** `scripts/upstream_watch.py`
+  (stdlib only) reads the newest release tag, the licence field, the licence file's path and
+  git SHA, the archived flag and the canonical name of build123d, OCP, CadQuery, trimesh and
+  IfcOpenShell, and compares them with the last run. `.github/workflows/upstream-watch.yml`
+  runs it Mondays 09:23 UTC and on `workflow_dispatch`, keeps one issue (state in a hidden
+  block of its body, read only from an issue the workflow filed), and fails on any exit code
+  other than 0 (nothing new) and 1 (news). IfcOpenShell's tag is chosen by the prefix
+  `ifcopenshell-python-`. A value with unexpected characters skips that source with a
+  `::warning::` and keeps its old state; a removed licence file and a repo that is gone (404)
+  are news, not skips; releases that are drafts or prereleases are never chosen, and
+  redirects away from `api.github.com` are refused. No AI model. Nothing has run yet.
+
 - **Graph data build (plan 005 row G1a).** `make graph` runs `scripts/build_doc_graph.py`, which reads the landscape docs' Entry index and writes `site/graph/doc-graph.json`: one node per index row (section, date and rank verbatim) and per section 3.1-3.8, entry-to-section edges, and section-to-section edges weighted by the count of `§3.x` mentions outside table rows. A test fails when the committed JSON differs from a fresh build, so rerun `make graph` after editing the landscape docs.
 
 - **The IFC extractor and its `bench/run.sh` wiring (plan §5 BENCH-MEP, PR B).**
