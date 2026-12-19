@@ -331,6 +331,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 - Claude Code `.claude/settings.json` sets `BASH_MAX_OUTPUT_LENGTH` to `15000` and
   `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` to `50` ([docs](https://code.claude.com/docs/en/env-vars))
 
+### Fixed
+
+- **The published orbits had no mesh (ORBIT, #171).** `.gitignore`'s `*.stl` kept each sample
+  report's `mesh.stl` out of git, and Pages deploys the committed `site/` only, so the orbit on
+  the live reports had nothing to load; the local smoke passed only because `make site` had
+  just written the meshes. `site/*/mesh.stl` is now an exception and the four meshes are
+  committed (byte copies of `make site`'s inputs, about 170 KB). `tests/test_site_orbit.py`
+  fails when a report embeds an orbit whose mesh is missing or ignored by git.
+
 ## [0.3.0] - 2026-11-13
 
 **M2 closed (#16):** the owner's review of the so101 pipette mount report — all checks green,
