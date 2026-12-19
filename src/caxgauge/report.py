@@ -10,11 +10,13 @@ render, so there is nothing for a human to decide on). There is no `pass` and ne
 import html
 import json
 import os
+import shutil
 from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
+from caxgauge.verify.substrate import VIEWER_DIR
 from caxgauge.verify.types import (
     NECESSARY_NOT_SUFFICIENT,
     BrowserResult,
@@ -83,14 +85,27 @@ def build_report(
     )
 
 
-def write_report(report: Report, out_dir: Path) -> tuple[Path, Path]:
-    """Write `report.json` and `report.html` into `out_dir`; return both paths."""
+def write_report(report: Report, out_dir: Path, *, orbit: bool = False) -> tuple[Path, Path]:
+    """Write `report.json` and `report.html` into `out_dir`; return both paths.
+
+    With `orbit`, also copy the packaged viewer (2.1 MB) to `out_dir/viewer/` and the mesh to
+    `out_dir/mesh.stl`, and embed the interactive orbit in the HTML. The JSON never changes.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     json_path = out_dir / "report.json"
     html_path = out_dir / "report.html"
     json_path.write_text(json.dumps(_as_json(report, out_dir), indent=2) + "\n")
-    html_path.write_text(_as_html(report, out_dir))
+    if orbit:
+        _copy_orbit_assets(report.mesh, out_dir)
+    html_path.write_text(_as_html(report, out_dir, orbit=orbit))
     return json_path, html_path
+
+
+def _copy_orbit_assets(mesh: Path, out_dir: Path) -> None:
+    shutil.copytree(VIEWER_DIR, out_dir / "viewer", dirs_exist_ok=True)
+    target = out_dir / "mesh.stl"
+    if not (target.exists() and target.samefile(mesh)):
+        shutil.copyfile(mesh, target)
 
 
 def _rel(path: Path, out_dir: Path) -> str:
@@ -128,6 +143,37 @@ td, th { border: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-al
 """
 
 
+# Light scheme only; THEME adds the dark variant once ORBIT has merged.
+_ORBIT_STYLE = """
+.orbit { margin: 16px 0; }
+.orbit iframe { display: block; width: 100%; max-width: 800px; height: 60vh; min-height: 280px;
+  max-height: 480px; border: 1px solid #ccc; background: #e8e8e8; }
+.orbit iframe:not([src]) { display: none; }
+"""
+
+# `file://` has no HTTP, so the viewer's fetch() of the mesh cannot work there: only the PNGs.
+_ORBIT_SCRIPT = (
+    "(function(){var s=document.currentScript.parentNode,f=s.querySelector('iframe'),"
+    "n=s.querySelector('.orbit-note');"
+    "if(/^https?:$/.test(location.protocol)){f.src=f.getAttribute('data-src');n.hidden=true;}})();"
+)
+
+
+def _orbit_html() -> str:
+    """The orbit embed: an aid beside the renders, with no verdict and no check results."""
+    return (
+        '<section class="orbit"><h2>Interactive orbit (an aid)</h2>'
+        "<p>An aid for looking around the part: drag to rotate, scroll or pinch to zoom, "
+        "double-click to reset. It is not a check and shows no verdict; the four views above "
+        "are what a human decides from.</p>"
+        '<iframe title="Interactive orbit of the part" '
+        'data-src="viewer/index.html?mesh=mesh.stl&amp;orbit=1"></iframe>'
+        '<p class="orbit-note">The orbit needs this page served over HTTP with JavaScript on. '
+        "Opened from a file (file://), this report shows the four views only.</p>"
+        f"<script>{_ORBIT_SCRIPT}</script></section>"
+    )
+
+
 def _source_html(source: Path | None) -> str:
     """The design script as inert, escaped text — compare it with the renders by eye."""
     if source is None:
@@ -141,7 +187,7 @@ def _source_html(source: Path | None) -> str:
     )
 
 
-def _as_html(report: Report, out_dir: Path) -> str:
+def _as_html(report: Report, out_dir: Path, *, orbit: bool = False) -> str:
     esc = html.escape
     rows = "".join(
         f"<tr><td>{esc(c.name)}</td><td>{esc(c.status.value.upper())}</td>"
@@ -162,11 +208,13 @@ def _as_html(report: Report, out_dir: Path) -> str:
     return (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f"<title>caxgauge: {esc(report.mesh.name)}</title><style>{_STYLE}</style></head><body>"
+        f"<title>caxgauge: {esc(report.mesh.name)}</title>"
+        f"<style>{_STYLE}{_ORBIT_STYLE if orbit else ''}</style></head><body>"
         f"<h1>{esc(report.mesh.name)}</h1>"
         f'<p class="verdict {report.verdict}">Verdict: {report.verdict}</p>'
         f'<p class="label">{esc(NECESSARY_NOT_SUFFICIENT)}</p>{norender}'
-        f'<div class="views">{views}</div>{_source_html(report.source)}'
+        f'<div class="views">{views}</div>{_orbit_html() if orbit else ""}'
+        f"{_source_html(report.source)}"
         f'<div class="checks"><table><tr><th>Check</th><th>Status</th><th>Detail</th></tr>'
         f"{rows}</table></div>"
         "</body></html>\n"
