@@ -8,6 +8,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **The upstream watch comments its news (WATCH, owner 2026-12-19).** A run with news still
+  rewrites the report issue's body, which holds the state, and now also posts one comment
+  with that run's news (`--comment`), which reaches the issue's subscribers and keeps a history. A
+  run without news posts nothing. A newly filed issue gets no comment, its body being the
+  news. No comment has been seen in a live run yet.
+
 - **The checked mesh's SHA-256 in the report (plan 001 HASH).** `report.json` has
   `mesh_sha256` and `report.html` shows it beside the mesh name, labelled as file identity, not a
   correctness claim. It is `null` ("not available") when the mesh path is not a file.

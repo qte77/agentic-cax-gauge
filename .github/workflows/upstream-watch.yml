@@ -7,7 +7,8 @@ name: upstream-watch
 # carries the report; the values the next run compares with sit in a hidden block of its
 # body, read only from an issue this workflow filed. No AI model, no state file, nothing
 # is updated automatically. Exit codes of scripts/upstream_watch.py: 0 nothing new,
-# 1 news with a report, anything else fails this job.
+# 1 news with a report, anything else fails this job. News also posts one comment on the
+# open report issue.
 
 on:
   schedule:
@@ -62,7 +63,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set +e
-          python3 scripts/upstream_watch.py --prev-body /tmp/prev-body.md --report /tmp/report.md
+          python3 scripts/upstream_watch.py --prev-body /tmp/prev-body.md --report /tmp/report.md --comment /tmp/comment.md
           code=$?
           set -e
           case "$code" in
@@ -89,4 +90,19 @@ jobs:
             echo "Updated issue #$PREV_NUM"
           else
             gh issue create --title "Upstream release watch (weekly)" --label upstream-watch --body-file /tmp/report.md
+          fi
+
+      # The body edit above runs first and advances the state, so a failed comment is not
+      # retried next week and the job goes red.
+      - name: Comment the news on the issue
+        if: steps.watch.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREV_NUM: ${{ steps.prev.outputs.num }}
+          PREV_STATE: ${{ steps.prev.outputs.state }}
+        run: |
+          set -euo pipefail
+          # A new issue's body already holds the news, so only an open issue gets a comment.
+          if [ -n "$PREV_NUM" ] && [ "$PREV_STATE" = "OPEN" ]; then
+            gh issue comment "$PREV_NUM" --body-file /tmp/comment.md
           fi
