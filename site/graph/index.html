@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>caxgauge landscape graph</title>
+<link rel="stylesheet" href="../eyerest.css">
+<style>
+  /* Inter ships with this site only (SIL OFL, ../fonts/LICENSE.txt); no third-party request. */
+  @font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap;
+               src: url("../fonts/Inter-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 700; font-style: normal; font-display: swap;
+               src: url("../fonts/Inter-Bold.woff2") format("woff2"); }
+  body { font: 15px/1.55 Inter, system-ui, sans-serif; margin: 0 auto; padding: 16px;
+         max-width: 1100px; color: var(--text); background: var(--bg); }
+  a { color: var(--link); }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  .label { padding: 8px 12px; border-left: 4px solid var(--data-caution); background: var(--surface); }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+           padding: 8px 12px; margin: 10px 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  /* The checkbox is invisible but covers its whole label, so the tap target is the label (44px tall). */
+  .legend label { position: relative; display: inline-flex; align-items: center; gap: 6px;
+                  min-height: 44px; padding: 0 8px; cursor: pointer; }
+  .legend input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+                  opacity: 0; cursor: pointer; }
+  .legend input:not(:checked) + .swatch { opacity: 0.25; }
+  .legend input:focus-visible + .swatch { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .swatch { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--text); }
+  #net { width: 100%; height: 70vh; min-height: 360px; background: var(--bg);
+         border: 1px solid var(--border); border-radius: 6px; }
+  #detail { min-height: 4.5em; }
+  #detail dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; }
+  #detail dt { color: var(--text-muted); }
+  #detail dd { margin: 0; overflow-wrap: anywhere; }
+  #error { color: var(--data-negative); font-weight: 700; }
+  p.small { font-size: 13px; color: var(--text-muted); }
+  @media (prefers-color-scheme: dark) {
+    .panel { box-shadow: var(--shadow-card); }
+  }
+</style>
+</head>
+<body>
+<h1>caxgauge landscape graph</h1>
+<p>The landscape entries (small dots) grouped by their section of
+<code>docs/reference/landscape.md</code> and its sibling files (large dots), with a line where one
+section's text mentions another. Click a dot for its details; drag to move, scroll or pinch to
+zoom.</p>
+<p class="label">A map of what the research notes cover, nothing more: it says nothing about
+whether any tool or part is right.</p>
+<p id="error" role="alert" hidden></p>
+<div class="panel legend" id="legend" role="group" aria-label="Show sections"></div>
+<div id="net" role="img" aria-label="Graph of landscape sections and entries"></div>
+<div class="panel" id="detail" aria-live="polite">Select a dot.</div>
+<noscript><p class="label">The graph needs JavaScript. The data is in
+<a href="doc-graph.json">doc-graph.json</a>.</p></noscript>
+<p class="small">Built from the Entry index by <code>scripts/build_doc_graph.py</code>; data in
+<a href="doc-graph.json">doc-graph.json</a>. <a href="../index.html">Back to the sample reports</a>.
+Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
+<script src="vendor/vis-network.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var errorEl = document.getElementById("error");
+  var netEl = document.getElementById("net");
+  var legendEl = document.getElementById("legend");
+  var detailEl = document.getElementById("detail");
+  var TOKENS = ["--data-positive", "--data-caution", "--data-negative", "--data-alt",
+                "--primary", "--link", "--text-muted", "--text"];
+
+  function fail(msg) {
+    errorEl.textContent = msg;
+    errorEl.hidden = false;
+  }
+  function css(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  fetch("doc-graph.json").then(function (r) {
+    if (!r.ok) { throw new Error("doc-graph.json: HTTP " + r.status); }
+    return r.json();
+  }).then(draw).catch(function (e) {
+    fail("Could not load the graph data (" + e.message +
+         "). It needs HTTP, not file://; the data is in doc-graph.json.");
+  });
+
+  function draw(graph) {
+    if (typeof vis === "undefined") { fail("The graph library did not load."); return; }
+    var sections = graph.nodes.filter(function (n) { return n.kind === "section"; })
+      .map(function (n) { return n.section; }).sort();
+    var hidden = {};
+    var nodes = new vis.DataSet();
+    var edges = new vis.DataSet();
+
+    function colour(section) {
+      var i = sections.indexOf(section);
+      return css(TOKENS[(i < 0 ? 0 : i) % TOKENS.length]);
+    }
+    function build() {
+      var ink = css("--text");
+      nodes.clear();
+      edges.clear();
+      graph.nodes.forEach(function (n) {
+        var isSection = n.kind === "section";
+        nodes.add({
+          id: n.id, label: isSection ? n.label : "", hidden: !!hidden[n.section],
+          shape: "dot", size: isSection ? 22 : 7,
+          color: { background: colour(n.section), border: ink,
+                   highlight: { background: colour(n.section), border: ink } },
+          font: { color: ink, size: 14, face: "Inter, system-ui, sans-serif" },
+          borderWidth: isSection ? 2 : 1
+        });
+      });
+      graph.edges.forEach(function (e, i) {
+        var mention = e.kind === "mentions";
+        edges.add({
+          id: i, from: e.source, to: e.target, dashes: mention,
+          width: mention ? 1 + Math.min(e.weight, 4) : 1,
+          color: { color: css(mention ? "--primary" : "--border"), opacity: mention ? 0.9 : 0.6 }
+        });
+      });
+    }
+    build();
+
+    var network = new vis.Network(netEl, { nodes: nodes, edges: edges }, {
+      physics: { solver: "forceAtlas2Based", stabilization: { iterations: 150 } },
+      interaction: { hover: false, tooltipDelay: 0 },
+      edges: { smooth: false }
+    });
+
+    sections.forEach(function (s) {
+      var l = document.createElement("label");
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = true;
+      cb.addEventListener("change", function () {
+        hidden[s] = !cb.checked;
+        nodes.update(graph.nodes.filter(function (n) { return n.section === s; })
+          .map(function (n) { return { id: n.id, hidden: !cb.checked }; }));
+      });
+      var sw = document.createElement("span");
+      sw.className = "swatch"; sw.style.background = colour(s);
+      l.appendChild(cb); l.appendChild(sw);
+      l.appendChild(document.createTextNode(" " + s));
+      legendEl.appendChild(l);
+    });
+
+    var byId = {};
+    graph.nodes.forEach(function (n) { byId[n.id] = n; });
+    network.on("click", function (p) {
+      var n = p.nodes.length ? byId[p.nodes[0]] : null;
+      detailEl.textContent = "";
+      if (!n) { detailEl.textContent = "Select a dot."; return; }
+      var dl = document.createElement("dl");
+      [["Name", n.label], ["Kind", n.kind], ["Section", n.section], ["Rank", n.rank],
+       ["Date", n.date], ["File", n.file]].forEach(function (kv) {
+        if (kv[1] === undefined || kv[1] === null || kv[1] === "") { return; }
+        var dt = document.createElement("dt"), dd = document.createElement("dd");
+        dt.textContent = kv[0]; dd.textContent = String(kv[1]);
+        dl.appendChild(dt); dl.appendChild(dd);
+      });
+      detailEl.appendChild(dl);
+    });
+
+    // Repaint with the other scheme's colours when the system theme flips.
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var repaint = function () {
+      build();
+      Array.prototype.forEach.call(legendEl.querySelectorAll(".swatch"), function (sw, i) {
+        sw.style.background = colour(sections[i]);
+      });
+    };
+    if (mq.addEventListener) { mq.addEventListener("change", repaint); }
+  }
+})();
+</script>
+</body>
+</html>
