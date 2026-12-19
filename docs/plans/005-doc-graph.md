@@ -2,8 +2,8 @@
 title: Plan 005 — doc graph, ORBIT, THEME and the upstream watch, built by parallel workers
 purpose: Onboard the next session to run five approved rows with subagents in parallel worktrees under /tmp, and the owner's M3 review beside them, without re-mapping
 created: 2026-12-06
-updated: 2026-12-18
-status: approved and ready — wave 1 (G1a, ORBIT, THEME) can start; nothing is built yet
+updated: 2026-12-19
+status: in progress — wave 1 (G1a, ORBIT, THEME) started 2026-12-19
 ---
 
 # Plan 005: doc graph, ORBIT, THEME and the upstream watch, in parallel
@@ -15,10 +15,12 @@ Tracking issues: [#152](https://github.com/qte77/agentic-cax-gauge/issues/152) (
 ## Handoff: read this first
 
 You are the lead session. Workers build, each in its own worktree; you create the worktrees, push,
-get reviews and merge. Everything in waves 1 and 2 is approved. **Nothing is built yet.**
+get reviews and merge. Everything in waves 1 and 2 is approved.
 
-**Paused 2026-12-18 by the owner.** No worker was started, no wave 1 branch or worktree exists, and the
-M3 review has no answers yet. Nothing under `/tmp` is needed: the commands below rebuild it.
+**Resumed 2026-12-19.** The owner answered "Yes, lead here", so the session that wrote this plan leads it. Wave 1
+started that day, with branches `feat/graph-data`, `feat/report-orbit` and `feat/report-theme`. The
+remaining-work tables show what has shipped. The M3 review has no answers yet. If `/tmp` was wiped,
+the commands below rebuild the worktrees, and the pushed branches keep the work.
 
 **Owner decisions, 2026-12-18** (the chosen answers, word for word):
 
@@ -337,7 +339,7 @@ ORBIT, THEME and WATCH have their rows in plan [001](001-v0.md) §5.
 
 | ID | Item | Gate | Done-when |
 |---|---|---|---|
-| G1a | **Graph data build.** `scripts/build_doc_graph.py`, stdlib only, reads the Entry index and the four landscape files and writes `site/graph/doc-graph.json`. Nodes: one per index row (entry, §, date, rank verbatim) and one per section 3.1–3.8. Edges: entry → its section, plus section → section, weighted by the count of `§3.x` mentions | agent, now | PR merged. Tests, written first, pin: every index row becomes exactly one node; every row's § resolves to one of the 8 sections; the cross-section edge rule on a hand-written fixture; the same bytes from two builds and from shuffled input; the committed JSON equals a fresh build, so the test fails when the docs change and the JSON isn't rebuilt; a shape check of the top-level, node and edge keys. `make graph` rebuilds the JSON. `make validate` passes |
+| ~~G1a~~ | ~~**Graph data build.** `scripts/build_doc_graph.py`, stdlib only, reads the Entry index and the four landscape files and writes `site/graph/doc-graph.json`. Nodes: one per index row (entry, §, date, rank verbatim) and one per section 3.1–3.8. Edges: entry → its section, plus section → section, weighted by the count of `§3.x` mentions~~ | **PR pending** | PR merged. Tests, written first, pin: every index row becomes exactly one node; every row's § resolves to one of the 8 sections; the cross-section edge rule on a hand-written fixture; the same bytes from two builds and from shuffled input; the committed JSON equals a fresh build, so the test fails when the docs change and the JSON isn't rebuilt; a shape check of the top-level, node and edge keys. `make graph` rebuilds the JSON. `make validate` passes |
 | G1b | **Graph page.** `site/graph/index.html` draws `doc-graph.json` with vendored vis-network 9.1.6, styled with THEME's tokens and dark mode. Linked from `site/index.html` | agent, after THEME and G1a | PR merged. vis-network sits under `site/graph/vendor/` with its licence header kept. No CDN or third-party URL appears in `site/graph/` (grep), and served from 127.0.0.1 the page has zero `network_failures`. `"graph/index.html": 0` is in `release_smoke` `PAGES` and `make release_smoke` is clean. A dark-scheme screenshot has been checked by eye |
 
 These are defaults that the owner can override in review: the paths, the edge rule, committing the
