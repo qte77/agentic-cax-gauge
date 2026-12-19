@@ -46,8 +46,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   workflow `brand-kit-check.yml` (cron `41 9 * * 1`, `contents: read` and `issues: write`),
   logic in `scripts/brand_kit_check.py`: exit 0 nothing new, 1 newer version or changed bytes
   with a report (one `brand-kit` issue, edited in place while open), anything else fails the
-  run. It has not run yet. Dark-scheme screenshots are not taken yet; green tests do not show
-  that the dark pages look right.
+  run. It has not run yet. After ORBIT merged (#171), the orbit embed's `_ORBIT_STYLE` reads the
+  kit's `--border` and `--surface` tokens, so it follows both dark mechanisms; the viewer inside
+  the iframe and the four render PNGs stay light, since they are not CSS. `make site`
+  regenerated the four `report.html` files under `site/` (no PNG or `report.json` changed);
+  `make release_smoke` found nothing on 14 page loads, which is necessary, not sufficient.
+  Dark and light screenshots of one report and the index, on desktop and a phone preset, were
+  taken for the owner to look at by eye; no one has judged them yet, and the Pages site is not
+  deployed.
 - **The IFC extractor and its `bench/run.sh` wiring (plan §5 BENCH-MEP, PR B).**
   `bench/ifc_facts.py` measures an IFC model into the facts `bench/ifc_checks.py` decides, in
   millimetres whatever the file's unit: elements with their systems and body centres, ports,
