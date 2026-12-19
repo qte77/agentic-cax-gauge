@@ -23,8 +23,9 @@ import urllib.request
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
+from http.client import HTTPMessage
 from pathlib import Path
-from typing import Any, cast
+from typing import IO, Any, cast
 
 API = "https://api.github.com"
 STATE_PREFIX = "<!-- upstream-watch-state: "
@@ -297,10 +298,10 @@ class _SameHostRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(
         self,
         req: urllib.request.Request,
-        fp: Any,  # noqa: ANN401
+        fp: IO[bytes],
         code: int,
         msg: str,
-        headers: Any,  # noqa: ANN401
+        headers: HTTPMessage,
         newurl: str,
     ) -> urllib.request.Request | None:
         if not newurl.startswith(f"{API}/"):
@@ -308,12 +309,24 @@ class _SameHostRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+def news_comment(report: str) -> str:
+    """The comment for a run with news: its date line and the News section, no state."""
+    lines = report.splitlines()
+    out = [ln for ln in lines[:1]]
+    if "## News" in lines:
+        for ln in lines[lines.index("## News") + 1 :]:
+            if ln.startswith("## "):
+                break
+            out.append(ln)
+    return "\n".join(out).strip() + "\n"
+
+
 def _http_get(token: str) -> Get:
     opener = urllib.request.build_opener(_SameHostRedirect)
 
     def get(path: str) -> object:
-        req = urllib.request.Request(  # noqa: S310 - API is a fixed https URL
-            f"{API}{path}",
+        req = urllib.request.Request(
+            f"https://api.github.com{path}",
             headers={
                 "Authorization": f"Bearer {token}",
                 "Accept": "application/vnd.github+json",
@@ -334,6 +347,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--prev-body", type=Path, required=True, help="previous issue body (may be empty)"
     )
     parser.add_argument("--report", type=Path, required=True, help="where to write the report")
+    parser.add_argument(
+        "--comment", type=Path, help="where to write the comment for a run with news"
+    )
     args = parser.parse_args(argv)
     token = os.environ.get("GH_TOKEN", "")
     if not token:
@@ -345,6 +361,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"::warning::{w}" if code != 2 else f"::error::{w}")
     if report:
         args.report.write_text(report, encoding="utf-8")
+    if args.comment is not None:
+        args.comment.unlink(missing_ok=True)  # never leave last run's comment behind
+        if code == 1:
+            args.comment.write_text(news_comment(report), encoding="utf-8")
     print(f"exit={code} skipped={len([w for w in warnings if 'skipped' in w])}")
     return code
 

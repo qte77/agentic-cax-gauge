@@ -422,3 +422,61 @@ def test_all_sources_failing_prints_errors_and_exits_2(
     assert code == 2
     assert "::error::" in out
     assert "::warning::" not in out
+
+
+# --- the comment on news ----------------------------------------------------------------------
+
+WORKFLOW = Path(__file__).parent.parent / ".github" / "workflows" / "upstream-watch.yml"
+
+
+def _main_with(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, api: object, prev: str) -> int:
+    monkeypatch.setenv("GH_TOKEN", "t")
+    monkeypatch.setattr(uw, "_http_get", lambda token: api)
+    (tmp_path / "prev.md").write_text(prev)
+    return uw.main(
+        [
+            "--prev-body",
+            str(tmp_path / "prev.md"),
+            "--report",
+            str(tmp_path / "report.md"),
+            "--comment",
+            str(tmp_path / "comment.md"),
+        ]
+    )
+
+
+def test_a_run_with_news_writes_one_comment_holding_that_news(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    body = _healthy_body()
+    api = _api({"mikedh/trimesh": {"tag": "v9.9.9"}})
+    assert _main_with(tmp_path, monkeypatch, api, body) == 1
+    comment = (tmp_path / "comment.md").read_text()
+    assert "mikedh/trimesh" in comment
+    assert "v9.9.9" in comment
+    assert "upstream-watch-state" not in comment  # the state stays in the body
+    assert "CadQuery/OCP" not in comment  # only this run's news, not the whole table
+
+
+def test_a_run_without_news_writes_no_comment_and_clears_a_stale_one(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / "comment.md").write_text("stale")
+    assert _main_with(tmp_path, monkeypatch, _api(), _healthy_body()) == 0
+    assert not (tmp_path / "comment.md").exists()
+
+
+def test_a_failed_run_writes_no_comment(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    api = _api({r: {"raise": 1} for r in REPOS})
+    assert _main_with(tmp_path, monkeypatch, api, _healthy_body()) == 2
+    assert not (tmp_path / "comment.md").exists()
+
+
+def test_workflow_posts_one_comment_only_on_news() -> None:
+    text = WORKFLOW.read_text()
+    assert text.count("gh issue comment") == 1
+    step = text[text.index("- name: Comment") :]
+    assert "if: steps.watch.outputs.code == '1'" in step.split("run:")[0]
+    assert "--body-file /tmp/comment.md" in step
+    assert "issues: write" in text
+    assert text.count("write") == 1  # no other write permission
