@@ -1,0 +1,92 @@
+---
+name: upstream-watch
+
+# Weekly watch on the CAD and BIM tools this repo uses (plan 001 row WATCH, issue #150):
+# newest release tag, licence field, licence file path and git SHA, archived flag and
+# canonical repo name for build123d, OCP, CadQuery, trimesh and IfcOpenShell. One issue
+# carries the report; the values the next run compares with sit in a hidden block of its
+# body, read only from an issue this workflow filed. No AI model, no state file, nothing
+# is updated automatically. Exit codes of scripts/upstream_watch.py: 0 nothing new,
+# 1 news with a report, anything else fails this job.
+
+on:
+  schedule:
+    - cron: '23 9 * * 1'  # Mon 09:23 UTC (the THEME kit check takes 41 9 * * 1)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upstream-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Compare upstream values + issue upsert
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read previous state from the newest upstream-watch issue
+        id: prev
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh label create upstream-watch --color 5319E7 \
+            --description "Weekly upstream release watch" --force
+          # Only issues this workflow filed count, so a hand-labelled issue can't
+          # replace the stored baseline or have its body overwritten.
+          latest="$(gh issue list --state all --label upstream-watch --author app/github-actions \
+            --limit 20 --json number,state,title \
+            --jq '[.[] | select(.title == "Upstream release watch (weekly)")][0] // empty | "\(.number) \(.state)"')"
+          num="" ; state=""
+          if [ -n "$latest" ]; then read -r num state <<< "$latest"; fi
+          if [ -n "$num" ]; then
+            gh issue view "$num" --json body --jq .body > /tmp/prev-body.md
+          else
+            : > /tmp/prev-body.md
+          fi
+          echo "num=$num" >> "$GITHUB_OUTPUT"
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+
+      - name: Run the watch
+        id: watch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python3 scripts/upstream_watch.py --prev-body /tmp/prev-body.md --report /tmp/report.md
+          code=$?
+          set -e
+          case "$code" in
+            0|1) ;;
+            *) echo "::error::upstream_watch exited with code $code"; exit "$code" ;;
+          esac
+          if [ ! -s /tmp/report.md ]; then
+            echo "::error::upstream_watch exited $code but wrote no report"
+            exit 1
+          fi
+          grep -v '^<!-- upstream-watch-state:' /tmp/report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Upsert upstream-watch issue
+        if: steps.watch.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREV_NUM: ${{ steps.prev.outputs.num }}
+          PREV_STATE: ${{ steps.prev.outputs.state }}
+        run: |
+          set -euo pipefail
+          if [ -n "$PREV_NUM" ] && [ "$PREV_STATE" = "OPEN" ]; then
+            gh issue edit "$PREV_NUM" --body-file /tmp/report.md
+            echo "Updated issue #$PREV_NUM"
+          else
+            gh issue create --title "Upstream release watch (weekly)" --label upstream-watch --body-file /tmp/report.md
+          fi
