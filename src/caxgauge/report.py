@@ -180,10 +180,15 @@ _ORBIT_STYLE = """
 """
 
 
-def _style_block(orbit: bool = False) -> str:
-    """The unedited brand kit, then this report's own rules, so one file stands alone."""
-    css = _BRAND_CSS.read_text(encoding="utf-8") + _STYLE
-    return css + _ORBIT_STYLE if orbit else css
+def _style_elements(orbit: bool = False) -> str:
+    """The unedited brand kit in its own `<style>`, then this report's rules in a second one.
+
+    Two elements keep the kit byte-identical to the vendored file, keep the cascade order, and
+    keep each stylesheet free of a repeated selector (the kit and `_STYLE` both set `:root`).
+    """
+    kit = _BRAND_CSS.read_text(encoding="utf-8")
+    own = _STYLE + _ORBIT_STYLE if orbit else _STYLE
+    return f"<style>{kit}</style><style>{own}</style>"
 
 
 # `file://` has no HTTP, so the viewer's fetch() of the mesh cannot work there: only the PNGs.
@@ -244,7 +249,7 @@ def _as_html(report: Report, out_dir: Path, *, orbit: bool = False) -> str:
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f"<title>caxgauge: {esc(report.mesh.name)}</title>"
-        f"<style>{_style_block(orbit)}</style></head><body>"
+        f"{_style_elements(orbit)}</head><body>"
         f"<h1>{esc(report.mesh.name)}</h1>"
         f'<p class="verdict {report.verdict}">Verdict: {report.verdict}</p>'
         f'<p class="label">{esc(NECESSARY_NOT_SUFFICIENT)}</p>{norender}'

@@ -79,7 +79,7 @@ def test_kit_copies_are_byte_identical_and_name_their_version():
 
 def test_report_style_inlines_the_kit_unedited():
     kit = (BRAND / "eyerest.css").read_text(encoding="utf-8")
-    assert kit in report_mod._style_block()
+    assert kit in report_mod._style_elements()
 
 
 def test_report_style_has_no_hard_coded_colour_outside_status_chips():
@@ -106,7 +106,7 @@ def test_status_chips_set_their_own_text_colour():
 
 
 def test_style_block_has_dark_scheme_and_no_external_request():
-    css = report_mod._style_block()
+    css = report_mod._style_elements()
     assert "prefers-color-scheme: dark" in css
     assert not re.search(r"https?://|@import|url\(", re.sub(r"/\*.*?\*/", "", css, flags=re.S))
 
@@ -263,5 +263,69 @@ def test_orbit_style_uses_kit_tokens_so_it_follows_both_dark_mechanisms():
 
 
 def test_orbit_style_is_inlined_only_with_the_orbit_switch():
-    assert report_mod._ORBIT_STYLE not in report_mod._style_block()
-    assert report_mod._ORBIT_STYLE in report_mod._style_block(orbit=True)
+    assert report_mod._ORBIT_STYLE not in report_mod._style_elements()
+    assert report_mod._ORBIT_STYLE in report_mod._style_elements(orbit=True)
+
+
+# -- one stylesheet per <style> element (CodeFactor's stylelint flags a repeated selector) --
+
+
+def _top_level_selectors(css: str) -> list[str]:
+    """Selectors of the rules outside any at-rule, in order."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    found: list[str] = []
+    depth = 0
+    start = 0
+    for i, ch in enumerate(css):
+        if ch == "{":
+            if depth == 0:
+                head = " ".join(css[start:i].split())
+                if not head.startswith("@"):
+                    found.append(head)
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                start = i + 1
+    return found
+
+
+def _repeats(page: str) -> list[str]:
+    out: list[str] = []
+    for style in re.findall(r"<style>(.*?)</style>", page, re.S):
+        sels = _top_level_selectors(style)
+        out += [s for s in sels if sels.count(s) > 1]
+    return out
+
+
+def _generated_report(tmp_path: Path, orbit: bool) -> str:
+    preflight = PreflightResult(checks=(CheckResult(name="bbox", status=Status.PASS, detail="ok"),))
+    browser = BrowserResult(status=Status.SKIP, detail="polyfetch unavailable")
+    render = RenderResult(status=Status.SKIP, detail="no render", requested_views=("iso",))
+    mesh = tmp_path / "part.stl"
+    mesh.write_bytes(b"solid x\nendsolid x\n")
+    out = tmp_path / "out"
+    report = build_report(mesh, preflight, browser, render)
+    _, html_path = write_report(report, out, orbit=orbit)
+    return html_path.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("orbit", [False, True])
+def test_no_selector_repeats_within_one_style_element(tmp_path: Path, orbit: bool):
+    assert _repeats(_generated_report(tmp_path, orbit)) == []
+
+
+def test_the_kit_is_its_own_style_element_and_comes_first(tmp_path: Path):
+    page = _generated_report(tmp_path, orbit=True)
+    kit = (BRAND / "eyerest.css").read_text(encoding="utf-8")
+    styles = re.findall(r"<style>(.*?)</style>", page, re.S)
+    assert styles[0] == kit
+    assert report_mod._ORBIT_STYLE in styles[1]
+
+
+def test_the_repeat_finder_catches_a_repeat():
+    assert _repeats("<style>:root{a:b} body{c:d} :root{e:f}</style>") == [":root", ":root"]
+
+
+def test_index_style_has_no_repeated_selector():
+    assert _repeats((SITE / "index.html").read_text(encoding="utf-8")) == []
