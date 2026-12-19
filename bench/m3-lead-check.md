@@ -52,10 +52,16 @@ triangles, bounding box 80 x 38 x 60 mm, matching the report.
 The reports skip the bbox check (no envelope was given), so each mesh's
 bounding box was compared with the one printed on its renders instead.
 Volumes were checked by arithmetic on the source's own parameters, or on a
-0.1 mm voxel grid. The lead's scratch scripts are not committed. Parts 5 to 16
-were drafted by three helper agents. The lead re-ran the mesh probe on all
-twelve parts: body counts, through-hole counts and volumes match. Where a
-helper opened only some renders, its section says so.
+0.1 mm voxel grid. The lead's scratch scripts are not committed. The sections
+for the twelve parts after `dpette_handle` in `bench/m3-review.csv` were drafted by
+helper agents. The lead re-ran the mesh probe on all twelve: body counts,
+through-hole counts and volumes match. Where a helper opened only some
+renders, its section says so.
+
+"Nothing unexplained" or "no feature missing" below means only that the
+renders, the probe and the arithmetic agree with the source text. It does not
+mean the part is fit for its job: whether the source's design works was not
+assessed.
 
 ## dpette_ejector_lever
 
@@ -115,7 +121,7 @@ Source cad/labware/plate_holder.py, `build_plate_holder`; 2028 triangles; bbox [
 
 - Mesh matches report (2028 triangles) and the source's own arithmetic: outer 132.76 x 90.48 (inner 128.76 x 86.48 + 2 x 2.0 wall), wall height 14.35 x 0.6 = 8.61, top z = 3.0 + 8.61 = 11.61.
 - Five bodies: one tray plus four free-standing pins (bodies 1-4, each bbox 3 x 3 x 5 mm, z 3.0 to 8.0, volume 35.3 each). Pin centres at (+-59.38, +-38.24), as the source computes (inner/2 - 5.0).
-- The pins float. The source cuts the pocket as a 2.0 mm deep box under z = 3.0 (z 1.0 to 3.0), so the floor inside the walls is at z = 1.0. The pins start at z = 3.0 (BASE_THICKNESS), 2.0 mm above that floor. They touch nothing: they sit 3.5 mm inside the wall faces and 2 mm above the floor. The probe's separate bodies confirm it. In the iso render the pins show as short posts standing in the corners with no visible contact; the front render shows only the tray silhouette.
+- The pins float. The source cuts the pocket as a 2.0 mm deep box under z = 3.0 (z 1.0 to 3.0), so the floor inside the walls is at z = 1.0. The pins start at z = 3.0 (BASE_THICKNESS), 2.0 mm above that floor. They touch nothing: they sit 3.5 mm inside the wall faces and 2 mm above the floor. The probe's separate bodies confirm it. In the iso render the pins look like short posts standing in the corners: the render does not show the gap, which comes from the probe and the source arithmetic; the front render shows only the tray silhouette.
 - Volume: base ring + floor 132.76 x 90.48 x 3 - 128.76 x 86.48 x 2 = 13766.04; walls (132.76 x 90.48 - 128.76 x 86.48) x 8.61 = 7550.63; sum 21316.67 vs probe body 0 = 21316.7. Pins 4 x pi x 1.5^2 x 5 = 35.34 each vs 35.3. So tray = base, pocket and walls to 0.1 mm³; no other feature in the tray.
 - Source features all present (pocket, walls, four pins). Nothing in the renders that the source does not explain. The tray has no through-holes (Euler 2 for every body).
 - Source docstring says "alignment pins"; the pins are detached from the tray as built. Cause not determined beyond the z arithmetic above (pin base z = 3.0 vs floor z = 1.0).
@@ -149,11 +155,11 @@ Source cad/so101/pipette_mount.py, `build_pipette_mount`; 2300 triangles; bbox [
 - Mesh matches report (2300 triangles) and source: plate 36 x 36 x 5 centred at z = 0 (z -2.5 to 2.5); clamp OD 28.6 (20 + 0.6 + 8), bore dia 20.6, 45 mm long, z 2.5 to 47.5.
 - One body, Euler 2, no through-holes. The bore is cut from the clamp only, not from the plate, so it is blind: the plate closes its bottom. The top view shows the plate as a solid square seen through the bore.
 - Split: 2.0 mm gap (|x| < 1), full length and across Y, so the ring is two halves. Top and iso renders show it at both sides of the ring. The halves touch each other nowhere; each joins the part only at the top face of the plate (z = 2.5).
-- Volume arithmetic (numerical grid, lc_pm_calc.py): plate 6480; ring pi(14.3^2 - 10.3^2) x 45 = 13910.8; split strip removes 15.98 mm² x 45 = 719.1; screw notches ~33.8; result ~19637.9 vs probe 19631.2 (0.03 % apart, within what a faceted mesh of the cylinders would give). Consistent with plate + split ring + screw notches and nothing else.
+- Volume arithmetic (numerical grid): plate 6480; ring pi(14.3^2 - 10.3^2) x 45 = 13910.8; split strip removes 15.98 mm² x 45 = 719.1; screw notches ~33.8; result ~19637.9 vs probe 19631.2 (0.03 % apart, within what a faceted mesh of the cylinders would give). Consistent with plate + split ring + screw notches and nothing else.
 - Ejector cutout: box 12 (x) x 8 (y) x 18 (z), z 29.5 to 47.5, corner radius from the axis sqrt(6^2 + 4^2) = 7.2 mm, inside the 10.3 mm bore radius. The box lies entirely in the bore, so it removes nothing from the clamp. Not visible in any render. Matches the volume arithmetic above (not needed to reach 19631).
 - Screw holes: two 3.2 mm cylinders at z = 13.75 and 31.75, axis along Y (Rot(90,0,0)), at x = 0. The axis lies parallel to and inside the split plane x = 0. The holes leave only shallow notches (|x| 1 to 1.6) in the faces of the split, visible in the iso render as small notches on the left split edge. No through-holes in the probe. A screw along Y in the split plane cannot pull the two halves together across the gap.
 - Plate: no source operation cuts it, so no mounting holes. The docstring says it "attaches to the tool cone male base"; no bolt holes, tool-cone features or lugs exist in mesh or renders.
-- Owner's recorded row (m3-review.csv, 2026-11-11): (1) ejector cutout removes nothing, (2) clamp screws run along Y parallel to the x = 0 split so cannot tighten it, (3) halves joined only by the plate, (4) plate has no bolt holes. All four coincide with my independent observations above (items 1, 2 and 3 coincide on arithmetic/geometry; item 4 on the source having no plate cut). One addition of mine: the bore is blind because the plate is not cut. Cause of the defects not determined.
+- Owner's recorded row (m3-review.csv, 2026-11-11): (1) ejector cutout removes nothing, (2) clamp screws run along Y parallel to the x = 0 split so cannot tighten it, (3) halves joined only by the plate, (4) plate has no bolt holes. The lead check read that row first; its observations above are consistent with the owner's four items (items 1, 2 and 3 coincide on arithmetic/geometry; item 4 on the source having no plate cut). One addition of mine: the bore is blind because the plate is not cut. Cause of the defects not determined.
 
 ## Tool changer: shared constants
 
@@ -165,7 +171,7 @@ DOWEL 3.0 dia x 8, offset 10; MAGNET 5.0 dia x 3, offset 12; wrist M3 holes 3.2 
 
 Source tool_changer.py, build_male_cone() (exported via export_all line 134); 3918 triangles (report and probe agree); bbox [-18, -17.99, -12.5] to [18, 17.99, 15.5] = 36 x 36 x 28 mm, matches the render header.
 
-- Mesh is byte-identical to tool_cone_pipette.stl (`cmp`). The source builds one male cone and exports it under five names (pipette, gripper, hook, male), so nothing tool-specific is in this mesh.
+- Mesh is byte-identical to tool_cone_pipette.stl (byte comparison). The source builds one male cone and exports it under four names (pipette, gripper, hook, male), so nothing tool-specific is in this mesh.
 - One body, Euler -2, so 2 through-holes by the probe's formula. The source has no through-hole in the male cone. See the pocket bullet.
 - Frustum: radii 12.355 - 0.3 = 12.055 at z -7.5 and 14.7 at z +7.5. Base plate R18 x 5 at z -12.5..-7.5. Both are visible in front, iso, right and top. The z range -12.5..15.5 matches the base underside and the pin tops (7.5 + 8).
 - Two dowel pins, 2.8 dia (1.4 radius) x 8 at x = +/-10, rising from the cone top (z 7.5 to 15.5): visible in iso and front.
