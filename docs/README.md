@@ -20,7 +20,6 @@ Development workflow lives in [`../CONTRIBUTING.md`](../CONTRIBUTING.md), agent 
 | [`reference/benchmarking.md`](reference/benchmarking.md) | Reference | What the literature (ABC, BetterBench, construct-validity review, LiveCodeBench, CAD benchmarks) and Berkeley RDI ask of a benchmark, and where `bench/` stands; the evidence behind BENCH-3 and the 2026-11-13 re-gating |
 | [`reference/cae.md`](reference/cae.md) | Reference | The owed CAE research. Read §1 before touching `verify/sim.py` — it disproved the plan's own reason for reserving that seam. Not needed to build v0 |
 | [`reference/rendering-libraries.md`](reference/rendering-libraries.md) | Reference | The browser libraries the orbit viewer (three.js) and docs graph (vis-network) ship, pinned versions, licences, latest releases read 2026-12-19, and the alternatives weighed. Not needed to build |
-| [`reference/rendering-libraries.md`](reference/rendering-libraries.md) | Reference | The browser libraries the orbit viewer (three.js) and docs graph (vis-network) ship, pinned versions, licences, latest releases read 2026-12-19, and the alternatives weighed. Not needed to build |
 
 ## Start here
 

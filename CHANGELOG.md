@@ -9,7 +9,6 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 ### Added
 
 - **Rendering-libraries reference (docs).** `docs/reference/rendering-libraries.md` records what the orbit viewer and the docs graph ship (three.js r186, vis-network 9.1.6), licences and latest releases read 2026-12-19, and why the alternatives were kept or dropped.
-- **Rendering-libraries reference (docs).** `docs/reference/rendering-libraries.md` records what the orbit viewer and the docs graph ship (three.js r186, vis-network 9.1.6), licences and latest releases read 2026-12-19, and why the alternatives were kept or dropped.
 - **The upstream watch comments its news (WATCH, owner 2026-12-19).** A run with news still
   rewrites the report issue's body, which holds the state, and now also posts one comment
   with that run's news (`--comment`), which reaches the issue's subscribers and keeps a history. A

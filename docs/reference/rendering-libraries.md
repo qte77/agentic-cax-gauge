@@ -52,7 +52,7 @@ This is the project's own assessment, not a benchmark.
 - **D3.** Would mean writing the layout ourselves.
 - **A 3D force graph (3d-force-graph).** Dropped: nodes occlude each other, and it reads
   poorly on a phone at this size.
-- **Section view: not built, pending the M3 decision (#17).** If one is built, the route is
+- **Section view: not built.** Plan 001 row VIEWS decides it from the M3 review (#17). If one is built, the route is
   three.js clipping planes. The vendored r186 source contains `clippingPlanes` and
   `localClippingEnabled`, which is what was checked. The current API docs were not read.
 
