@@ -7,6 +7,7 @@ Chromium. `test_real_site_and_forced_failures` drives real Chromium (marked `bro
 
 import json
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -174,9 +175,19 @@ def test_a_too_small_orbit_frame_on_a_phone_is_a_tap_target_finding(tmp_path: Pa
 
 
 def _graph(
-    label_px: float | None, legend: list[str], listed: int = 123, missing: list[str] | None = None
+    label_px: float | None,
+    legend: list[str],
+    zoomed_px: float | None = 14.0,
+    listed: int = 123,
+    missing: list[str] | None = None,
 ) -> dict[str, object]:
-    return {"label_px": label_px, "legend": legend, "listed": listed, "missing": missing or []}
+    return {
+        "label_px": label_px,
+        "zoomed_label_px": zoomed_px,
+        "legend": legend,
+        "listed": listed,
+        "missing": missing or [],
+    }
 
 
 _NAMED = ["3.1 Backend decision", "3.2 Adjacent projects"]
@@ -195,6 +206,12 @@ def test_graph_labels_under_the_minimum_size_are_a_finding(tmp_path: Path, px: f
     )
     found = _findings(cells)
     assert any("graph label" in f and "iPhone 13" in f for f in found)
+
+
+def test_graph_labels_that_shrink_when_zoomed_out_are_a_finding(tmp_path: Path):
+    graph = _graph(14.0, _NAMED, zoomed_px=8.3)
+    cells = _replace(_clean(tmp_path), _cell(PHONE, "index.html", tmp_path, graph=graph))
+    assert any("zoomed out" in f and "8.3" in f for f in _findings(cells))
 
 
 def test_a_graph_legend_with_only_section_numbers_is_a_finding(tmp_path: Path):
@@ -351,6 +368,24 @@ _BAD_PAGE = """<!doctype html><html><head><meta charset="utf-8">
 <p><button style="width:30px;height:20px">x</button></p>
 <p>A sentence with <a href="#">an inline link</a> in it.</p>
 </body></html>"""
+
+
+@pytest.mark.browser
+def test_graph_labels_that_ignore_the_zoom_are_found_on_the_real_page(tmp_path: Path):
+    """The real graph page with its zoom handler cut out is a finding."""
+    graph = tmp_path / "site" / "graph"
+    shutil.copytree(Path(__file__).resolve().parent.parent / "site" / "graph", graph)
+    page = graph / "index.html"
+    html = page.read_text()
+    handler = 'network.on("zoom", relabel);'
+    assert html.count(handler) == 1
+    page.write_text(html.replace(handler, ""))
+
+    findings = smoke.run(
+        graph.parent, tmp_path / "shots", matrix=(DESKTOP,), pages={"graph/index.html": 0}
+    )
+
+    assert any("graph label zoomed out" in f for f in findings)
 
 
 @pytest.mark.browser
