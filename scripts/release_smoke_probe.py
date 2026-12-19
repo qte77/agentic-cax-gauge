@@ -9,7 +9,7 @@ Patchright's isolated world shares with the page; page-script globals are never 
 
 Prints one JSON object: `{"cells": [{"cell", "page", "error", "console_errors",
 "page_errors", "network_failures", "scroll_width", "client_width", "images", "targets",
-"screenshot"}, ...]}`.
+"orbits", "screenshot"}, ...]}`.
 """
 
 import json
@@ -25,7 +25,7 @@ _MEASURE = """() => {
   const de = document.documentElement;
   const besideText = (n) => n && n.nodeType === Node.TEXT_NODE && n.textContent.trim() !== "";
   const targets = [...document.querySelectorAll(
-    "a[href], button, input, select, textarea, summary, [role=button]")]
+    "a[href], button, input, select, textarea, summary, [role=button], iframe")]
     .map((e) => ({e, r: e.getBoundingClientRect()}))
     .filter(({r}) => r.width > 0 && r.height > 0)
     .map(({e, r}) => ({
@@ -36,6 +36,23 @@ _MEASURE = """() => {
   const images = [...document.images].map((i) => ({
     src: i.getAttribute("src"), loaded: i.complete && i.naturalWidth > 0}));
   return {scroll_width: de.scrollWidth, client_width: de.clientWidth, images, targets};
+}"""
+
+# The orbit embeds are same-origin iframes whose viewer sets `body[data-state]` once it has
+# drawn (or failed); poll that DOM attribute, never a page global. "none" = never appeared.
+_ORBITS = """async () => {
+  const frames = [...document.querySelectorAll("iframe")];
+  const state = async (f) => {
+    for (let i = 0; i < 100; i++) {
+      const s = f.contentDocument && f.contentDocument.body
+        && f.contentDocument.body.getAttribute("data-state");
+      if (s) return s;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    return "none";
+  };
+  return Promise.all(frames.map(async (f) => (
+    {src: f.getAttribute("src"), state: await state(f)})));
 }"""
 
 
@@ -58,6 +75,7 @@ def _load(cell: dict[str, Any], page: str, config: dict[str, Any]) -> dict[str, 
         ) as session:
             session.page.on("pageerror", lambda exc: page_errors.append(str(exc)))
             result.update(session.page.evaluate(_MEASURE))
+            result["orbits"] = session.page.evaluate(_ORBITS)
             session.page.screenshot(path=shot, full_page=True)
             result["console_errors"] = [str(e) for e in session.console_errors]
             result["network_failures"] = [str(f) for f in session.network_failures]

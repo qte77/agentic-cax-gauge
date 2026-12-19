@@ -153,3 +153,98 @@ def test_json_lists_every_check_with_its_status(tmp_path: Path):
         ("browser_load", "pass"),
         ("render", "pass"),
     ]
+
+
+# MARK: orbit (opt-in interactive embed)
+
+
+def _mesh_file(tmp_path: Path) -> Path:
+    mesh = tmp_path / "in" / "part.stl"
+    mesh.parent.mkdir()
+    mesh.write_bytes(b"solid x\nendsolid x\n")
+    return mesh
+
+
+def test_without_orbit_the_output_is_exactly_the_old_one(tmp_path: Path):
+    report = build_report(_mesh_file(tmp_path), _ALL_PASS, _BROWSER_OK, _render(tmp_path))
+    out = tmp_path / "out"
+    write_report(report, out)
+    assert sorted(p.name for p in out.iterdir()) == ["report.html", "report.json"]
+    assert "iframe" not in (out / "report.html").read_text()
+
+
+def test_orbit_copies_viewer_and_mesh_beside_the_report(tmp_path: Path):
+    mesh = _mesh_file(tmp_path)
+    report = build_report(mesh, _ALL_PASS, _BROWSER_OK, _render(tmp_path))
+    out = tmp_path / "out"
+    write_report(report, out, orbit=True)
+    assert (out / "viewer" / "index.html").is_file()
+    assert (out / "viewer" / "vendor" / "three.module.js").is_file()
+    assert (out / "viewer" / "vendor" / "LICENSE").is_file()  # the licence travels with the code
+    assert (out / "mesh.stl").read_bytes() == mesh.read_bytes()
+
+
+def test_orbit_embeds_a_labelled_aid_and_changes_neither_verdict_nor_json(tmp_path: Path):
+    report = build_report(_mesh_file(tmp_path), _ALL_PASS, _BROWSER_OK, _render(tmp_path))
+    plain, with_orbit = tmp_path / "plain", tmp_path / "orbit"
+    write_report(report, plain)
+    write_report(report, with_orbit, orbit=True)
+    assert (plain / "report.json").read_text() == (with_orbit / "report.json").read_text()
+    html = (with_orbit / "report.html").read_text()
+    assert "Verdict: review" in html
+    assert 'part-iso.png"' in html  # the four-PNG gate is still there
+    section = html[html.index('<section class="orbit"') :].split("</section>")[0]
+    assert "viewer/index.html?mesh=../mesh.stl&amp;orbit=1" in section
+    assert "aid" in section.lower()
+    assert "scroll beside the view" in section
+    assert 'loading="lazy"' in section
+    assert "file://" in section  # says what a file:// open shows
+    for forbidden in ("Verdict", "watertight", "PASS", "FAIL", "verified"):
+        assert forbidden not in section
+    assert html.index("part-iso.png") < html.index('<section class="orbit"')  # PNGs come first
+
+
+def test_orbit_makes_no_third_party_request(tmp_path: Path):
+    report = build_report(_mesh_file(tmp_path), _ALL_PASS, _BROWSER_OK, _render(tmp_path))
+    write_report(report, tmp_path / "out", orbit=True)
+    html = (tmp_path / "out" / "report.html").read_text()
+    assert "http://" not in html
+    assert "https://" not in html
+    assert "//cdn" not in html
+
+
+def test_orbit_style_is_its_own_light_only_constant():
+    from caxgauge import report as report_module
+
+    style = report_module._ORBIT_STYLE
+    assert ".orbit" in style
+    assert "prefers-color-scheme" not in style  # THEME adds the dark variant
+
+
+def test_orbit_with_a_mesh_already_beside_the_report_does_not_crash(tmp_path: Path):
+    out = tmp_path / "out"
+    out.mkdir()
+    mesh = out / "mesh.stl"
+    mesh.write_bytes(b"solid x\nendsolid x\n")
+    report = build_report(mesh, _ALL_PASS, _BROWSER_OK, _render(tmp_path))
+    write_report(report, out, orbit=True)
+    assert mesh.read_bytes() == b"solid x\nendsolid x\n"
+
+
+def test_orbit_mesh_url_resolves_from_the_viewer_page_to_the_copied_mesh(tmp_path: Path):
+    # The viewer fetch()es `mesh` relative to the viewer page (`viewer/index.html`), not to
+    # the report: a bare `mesh.stl` there 404s (seen in release_smoke on the real site).
+    import html as html_module
+    import re
+    import urllib.parse
+
+    report = build_report(_mesh_file(tmp_path), _ALL_PASS, _BROWSER_OK, _render(tmp_path))
+    out = tmp_path / "out"
+    write_report(report, out, orbit=True)
+    src = re.search(r'data-src="([^"]+)"', (out / "report.html").read_text())
+    assert src
+    page = urllib.parse.urlsplit(html_module.unescape(src.group(1)))
+    mesh_ref = urllib.parse.parse_qs(page.query)["mesh"][0]
+    resolved = urllib.parse.urljoin(f"http://x/{page.path}", mesh_ref)
+    assert resolved == "http://x/mesh.stl"
+    assert (out / "mesh.stl").is_file()

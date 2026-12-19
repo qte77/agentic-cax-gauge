@@ -1,0 +1,1721 @@
+{
+ "edges": [
+  {
+   "kind": "in-section",
+   "source": "entry:APS Model Derivative (.rvt to IFC)",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:APS pricing",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:AVEVA",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:AdamCAD",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Agent S3",
+   "target": "3.6",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Agent-CAD videos on YouTube",
+   "target": "3.8",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Agentic AI in Engineering and Manufacturing (MIT-funded interview study)",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Altium file-format post (ECAD and LLM-workability)",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:ArchLang",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:ArchiLabs",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:AutoBrep",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:AutoCAD and Revit logs as evidence (§3.7.2)",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Autodesk/revit-ifc",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Awesome-AECO",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:BIBIM (SquareZero-Inc/bibim-revit)",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Backflip AI",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:BenchCAD 2.0",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Blender bpy",
+   "target": "3.1",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Blender: headless is easy, the domain is still wrong",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:BlenderLLM",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:CAD-Assistant",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:CAD-Judge",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:CAD-Llama",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:CADSmith",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:CADmium",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:CODE-ACCORD",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:CadQuery",
+   "target": "3.1",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Claude computer use",
+   "target": "3.6",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Claude for Fusion (Autodesk official MCP connector)",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Claude for Manufacturing",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Community Fusion-MCP servers (8+)",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Constor",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Duygun, factory plan graded by a frozen simulation (LinkedIn)",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:EdwinjJ1/3d-print-skill",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Forgis, control programs written by Claude Code (LinkedIn)",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Free alternatives to Revit for an agent BIM track (IfcOpenShell, ifc-lite, others)",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:FreeCAD Python API",
+   "target": "3.1",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Fusion 360 API",
+   "target": "3.1",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Fusion 360 Gallery",
+   "target": "3.8",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:GeoCAD",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Gradon",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:HappyCAD",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Hexagon",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:IDS 1.0 (buildingSMART)",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:IfcOpenShell 0.9.0 + trimesh",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:KiCad and Fusion electronics (PCB beyond Trace)",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Kyrall",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:LEAP71 (PicoGK)",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Leo AI",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Licences: ifcopenshell, ifcclash, ifctester, bcf-client",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:MecAgent",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:MeltFlex",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Mira (pirros.com)",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Molitor follow-up, partnership map",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Molitor's videos on fragmented engineering tools",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Molitor's whitepaper",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Molitor, the incumbents' AI race (LinkedIn)",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Moving Atoms",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:NVIDIA-Omniverse/simready-central",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:OmniParser v2",
+   "target": "3.6",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Onshape API",
+   "target": "3.1",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:OpenAI CUA / Operator",
+   "target": "3.6",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:OpenAI on AI for hardware engineering",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:OpenECAD",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:OpenSCAD",
+   "target": "3.1",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:PhysicsX Ai.rplane",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Printables",
+   "target": "3.8",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:QuickTube",
+   "target": "3.8",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Revit 2027 MCP server and community Revit tools",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Rhino (rhino3dm / Compute)",
+   "target": "3.1",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Rhino beyond rhino-mcp",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:SOMA",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:ScadLM",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Sculta (formerly Forma)",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:SolidCraft",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:SolidPython",
+   "target": "3.1",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Solvaix",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Steenken case study, ABS housing (with his LinkedIn post)",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Steenken's earlier run, Pi 4 housing in Fusion",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Supadata and SearchAPI.io",
+   "target": "3.8",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:The map's in-scope names, audited",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Thingi10K",
+   "target": "3.8",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Thingiverse",
+   "target": "3.8",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Trace (buildwithtrace.com)",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:UI-TARS-2",
+   "target": "3.6",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:USDCraft v2",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:YouTube Data API (captions)",
+   "target": "3.8",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Zoo / KittyCAD",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:ahujasid/blender-mcp",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:build123d",
+   "target": "3.1",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:buildingSMART Validation Service",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:cad-agent",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:daobataotie/CAD-MCP",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:drawing-agent.com",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:earthtojake/text-to-cad",
+   "target": "3.3",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:flowful-ai/cad-skill",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:hedless/onshape-mcp",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:ifcopenshell.util.shape (quantity takeoff)",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:ifcopenshell.validate, IfcClash, IfcTester",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:jdilla1277/agentcad",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:jdilla1277/agentcad (closest on thesis)",
+   "target": "3.4",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:matchline",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:media.ccc.de",
+   "target": "3.8",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:microsoft/CADFusion",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:neka-nat/freecad-mcp",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:openscad-agent",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:pythonocc-core",
+   "target": "3.1",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:pzfreo/build123d-mcp",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:quellant/openscad-mcp",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:rawwerks/VibeCAD, mfranzon/render, mitsuhiko/agent-stuff",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:revit-mcp / revit-mcp-server",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:tanishqbhattad/rhino-mcp",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:trimesh",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:web-ifc-three",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:youtube-transcript-api",
+   "target": "3.8",
+   "weight": 1
+  },
+  {
+   "kind": "mentions",
+   "source": "3.2",
+   "target": "3.1",
+   "weight": 9
+  },
+  {
+   "kind": "mentions",
+   "source": "3.2",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "mentions",
+   "source": "3.2",
+   "target": "3.7",
+   "weight": 3
+  },
+  {
+   "kind": "mentions",
+   "source": "3.2",
+   "target": "3.8",
+   "weight": 2
+  },
+  {
+   "kind": "mentions",
+   "source": "3.3",
+   "target": "3.4",
+   "weight": 1
+  },
+  {
+   "kind": "mentions",
+   "source": "3.4",
+   "target": "3.1",
+   "weight": 1
+  },
+  {
+   "kind": "mentions",
+   "source": "3.4",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "mentions",
+   "source": "3.5",
+   "target": "3.1",
+   "weight": 2
+  }
+ ],
+ "nodes": [
+  {
+   "file": "docs/reference/landscape.md",
+   "id": "3.1",
+   "kind": "section",
+   "label": "3.1 Backend decision",
+   "section": "3.1"
+  },
+  {
+   "file": "docs/reference/landscape-adjacent.md",
+   "id": "3.2",
+   "kind": "section",
+   "label": "3.2 Adjacent projects",
+   "section": "3.2"
+  },
+  {
+   "file": "docs/reference/landscape.md",
+   "id": "3.3",
+   "kind": "section",
+   "label": "3.3 `earthtojake/text-to-cad` — the largest adjacent project",
+   "section": "3.3"
+  },
+  {
+   "file": "docs/reference/landscape.md",
+   "id": "3.4",
+   "kind": "section",
+   "label": "3.4 `jdilla1277/agentcad` — the closest on thesis",
+   "section": "3.4"
+  },
+  {
+   "file": "docs/reference/landscape.md",
+   "id": "3.5",
+   "kind": "section",
+   "label": "3.5 CAD MCP servers",
+   "section": "3.5"
+  },
+  {
+   "file": "docs/reference/landscape.md",
+   "id": "3.6",
+   "kind": "section",
+   "label": "3.6 GUI automation state of the art (context for the deferred GUI leg)",
+   "section": "3.6"
+  },
+  {
+   "file": "docs/reference/landscape-bim.md",
+   "id": "3.7",
+   "kind": "section",
+   "label": "3.7 BIM — three regimes; IFC adopted behind a data gate",
+   "section": "3.7"
+  },
+  {
+   "file": "docs/reference/landscape-videos.md",
+   "id": "3.8",
+   "kind": "section",
+   "label": "3.8 Videos, transcripts and model repositories — researched 2026-11-22",
+   "section": "3.8"
+  },
+  {
+   "date": "2026-10-06 (section heading)",
+   "id": "entry:APS Model Derivative (.rvt to IFC)",
+   "kind": "entry",
+   "label": "APS Model Derivative (.rvt to IFC)",
+   "rank": "not stated",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-10-06 (section heading)",
+   "id": "entry:APS pricing",
+   "kind": "entry",
+   "label": "APS pricing",
+   "rank": "not stated",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-11-12 (block date)",
+   "id": "entry:AVEVA",
+   "kind": "entry",
+   "label": "AVEVA",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:AdamCAD",
+   "kind": "entry",
+   "label": "AdamCAD",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:Agent S3",
+   "kind": "entry",
+   "label": "Agent S3",
+   "rank": "not stated",
+   "section": "3.6"
+  },
+  {
+   "date": "2026-11-22 (section heading)",
+   "id": "entry:Agent-CAD videos on YouTube",
+   "kind": "entry",
+   "label": "Agent-CAD videos on YouTube",
+   "rank": "not stated",
+   "section": "3.8"
+  },
+  {
+   "date": "2026-11-23",
+   "id": "entry:Agentic AI in Engineering and Manufacturing (MIT-funded interview study)",
+   "kind": "entry",
+   "label": "Agentic AI in Engineering and Manufacturing (MIT-funded interview study)",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-25",
+   "id": "entry:Altium file-format post (ECAD and LLM-workability)",
+   "kind": "entry",
+   "label": "Altium file-format post (ECAD and LLM-workability)",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-15",
+   "id": "entry:ArchLang",
+   "kind": "entry",
+   "label": "ArchLang",
+   "rank": "adjacent (low)",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-09-19 (block date)",
+   "id": "entry:ArchiLabs",
+   "kind": "entry",
+   "label": "ArchiLabs",
+   "rank": "not stated",
+   "section": "3.5"
+  },
+  {
+   "date": "2026-09-10 (sweep)",
+   "id": "entry:AutoBrep",
+   "kind": "entry",
+   "label": "AutoBrep",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-15 (researched)",
+   "id": "entry:AutoCAD and Revit logs as evidence (§3.7.2)",
+   "kind": "entry",
+   "label": "AutoCAD and Revit logs as evidence (§3.7.2)",
+   "rank": "adjacent (low)",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-10-06 (section heading)",
+   "id": "entry:Autodesk/revit-ifc",
+   "kind": "entry",
+   "label": "Autodesk/revit-ifc",
+   "rank": "not stated",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-12-18",
+   "id": "entry:Awesome-AECO",
+   "kind": "entry",
+   "label": "Awesome-AECO",
+   "rank": "not stated",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-09-19 (block date)",
+   "id": "entry:BIBIM (SquareZero-Inc/bibim-revit)",
+   "kind": "entry",
+   "label": "BIBIM (SquareZero-Inc/bibim-revit)",
+   "rank": "not stated",
+   "section": "3.5"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:Backflip AI",
+   "kind": "entry",
+   "label": "Backflip AI",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-12",
+   "id": "entry:BenchCAD 2.0",
+   "kind": "entry",
+   "label": "BenchCAD 2.0",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-11 (checked)",
+   "id": "entry:Blender bpy",
+   "kind": "entry",
+   "label": "Blender bpy",
+   "rank": "not stated",
+   "section": "3.1"
+  },
+  {
+   "date": "2026-11-11",
+   "id": "entry:Blender: headless is easy, the domain is still wrong",
+   "kind": "entry",
+   "label": "Blender: headless is easy, the domain is still wrong",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:BlenderLLM",
+   "kind": "entry",
+   "label": "BlenderLLM",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:CAD-Assistant",
+   "kind": "entry",
+   "label": "CAD-Assistant",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-09-10 (sweep)",
+   "id": "entry:CAD-Judge",
+   "kind": "entry",
+   "label": "CAD-Judge",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-09-10 (sweep)",
+   "id": "entry:CAD-Llama",
+   "kind": "entry",
+   "label": "CAD-Llama",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-07-25 (sweep)",
+   "id": "entry:CADSmith",
+   "kind": "entry",
+   "label": "CADSmith",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-09-10 (sweep)",
+   "id": "entry:CADmium",
+   "kind": "entry",
+   "label": "CADmium",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-10-06 (section heading)",
+   "id": "entry:CODE-ACCORD",
+   "kind": "entry",
+   "label": "CODE-ACCORD",
+   "rank": "not stated",
+   "section": "3.7"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:CadQuery",
+   "kind": "entry",
+   "label": "CadQuery",
+   "rank": "not stated",
+   "section": "3.1"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:Claude computer use",
+   "kind": "entry",
+   "label": "Claude computer use",
+   "rank": "not stated",
+   "section": "3.6"
+  },
+  {
+   "date": "2026-09-10 (found)",
+   "id": "entry:Claude for Fusion (Autodesk official MCP connector)",
+   "kind": "entry",
+   "label": "Claude for Fusion (Autodesk official MCP connector)",
+   "rank": "not stated",
+   "section": "3.5"
+  },
+  {
+   "date": "2026-11-14",
+   "id": "entry:Claude for Manufacturing",
+   "kind": "entry",
+   "label": "Claude for Manufacturing",
+   "rank": "adjacent (low)",
+   "section": "3.5"
+  },
+  {
+   "date": "2026-09-10 (same sweep)",
+   "id": "entry:Community Fusion-MCP servers (8+)",
+   "kind": "entry",
+   "label": "Community Fusion-MCP servers (8+)",
+   "rank": "not stated",
+   "section": "3.5"
+  },
+  {
+   "date": "2026-11-14",
+   "id": "entry:Constor",
+   "kind": "entry",
+   "label": "Constor",
+   "rank": "adjacent (low)",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-12-18",
+   "id": "entry:Duygun, factory plan graded by a frozen simulation (LinkedIn)",
+   "kind": "entry",
+   "label": "Duygun, factory plan graded by a frozen simulation (LinkedIn)",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-07-25 (sweep)",
+   "id": "entry:EdwinjJ1/3d-print-skill",
+   "kind": "entry",
+   "label": "EdwinjJ1/3d-print-skill",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-12-18",
+   "id": "entry:Forgis, control programs written by Claude Code (LinkedIn)",
+   "kind": "entry",
+   "label": "Forgis, control programs written by Claude Code (LinkedIn)",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-10-26",
+   "id": "entry:Free alternatives to Revit for an agent BIM track (IfcOpenShell, ifc-lite, others)",
+   "kind": "entry",
+   "label": "Free alternatives to Revit for an agent BIM track (IfcOpenShell, ifc-lite, others)",
+   "rank": "not stated",
+   "section": "3.7"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:FreeCAD Python API",
+   "kind": "entry",
+   "label": "FreeCAD Python API",
+   "rank": "not stated",
+   "section": "3.1"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:Fusion 360 API",
+   "kind": "entry",
+   "label": "Fusion 360 API",
+   "rank": "not stated",
+   "section": "3.1"
+  },
+  {
+   "date": "2026-11-22 (section heading)",
+   "id": "entry:Fusion 360 Gallery",
+   "kind": "entry",
+   "label": "Fusion 360 Gallery",
+   "rank": "not stated",
+   "section": "3.8"
+  },
+  {
+   "date": "2026-09-10 (sweep)",
+   "id": "entry:GeoCAD",
+   "kind": "entry",
+   "label": "GeoCAD",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-12-18",
+   "id": "entry:Gradon",
+   "kind": "entry",
+   "label": "Gradon",
+   "rank": "adjacent (low)",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-12-18",
+   "id": "entry:HappyCAD",
+   "kind": "entry",
+   "label": "HappyCAD",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-12 (block date)",
+   "id": "entry:Hexagon",
+   "kind": "entry",
+   "label": "Hexagon",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-10-06 (section heading)",
+   "id": "entry:IDS 1.0 (buildingSMART)",
+   "kind": "entry",
+   "label": "IDS 1.0 (buildingSMART)",
+   "rank": "not stated",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-10-06 (section heading)",
+   "id": "entry:IfcOpenShell 0.9.0 + trimesh",
+   "kind": "entry",
+   "label": "IfcOpenShell 0.9.0 + trimesh",
+   "rank": "not stated",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-11-11",
+   "id": "entry:KiCad and Fusion electronics (PCB beyond Trace)",
+   "kind": "entry",
+   "label": "KiCad and Fusion electronics (PCB beyond Trace)",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-12",
+   "id": "entry:Kyrall",
+   "kind": "entry",
+   "label": "Kyrall",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-09-19 (updated 2026-12-18)",
+   "id": "entry:LEAP71 (PicoGK)",
+   "kind": "entry",
+   "label": "LEAP71 (PicoGK)",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-24 (read at source)",
+   "id": "entry:Leo AI",
+   "kind": "entry",
+   "label": "Leo AI",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-10-06 (section heading)",
+   "id": "entry:Licences: ifcopenshell, ifcclash, ifctester, bcf-client",
+   "kind": "entry",
+   "label": "Licences: ifcopenshell, ifcclash, ifctester, bcf-client",
+   "rank": "not stated",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-11-14 (re-read)",
+   "id": "entry:MecAgent",
+   "kind": "entry",
+   "label": "MecAgent",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-12",
+   "id": "entry:MeltFlex",
+   "kind": "entry",
+   "label": "MeltFlex",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-09-19 (block date)",
+   "id": "entry:Mira (pirros.com)",
+   "kind": "entry",
+   "label": "Mira (pirros.com)",
+   "rank": "not stated",
+   "section": "3.5"
+  },
+  {
+   "date": "2026-11-12",
+   "id": "entry:Molitor follow-up, partnership map",
+   "kind": "entry",
+   "label": "Molitor follow-up, partnership map",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-12-18",
+   "id": "entry:Molitor's videos on fragmented engineering tools",
+   "kind": "entry",
+   "label": "Molitor's videos on fragmented engineering tools",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-12",
+   "id": "entry:Molitor's whitepaper",
+   "kind": "entry",
+   "label": "Molitor's whitepaper",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-10-23",
+   "id": "entry:Molitor, the incumbents' AI race (LinkedIn)",
+   "kind": "entry",
+   "label": "Molitor, the incumbents' AI race (LinkedIn)",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-12-18",
+   "id": "entry:Moving Atoms",
+   "kind": "entry",
+   "label": "Moving Atoms",
+   "rank": "adjacent (low)",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-11-12",
+   "id": "entry:NVIDIA-Omniverse/simready-central",
+   "kind": "entry",
+   "label": "NVIDIA-Omniverse/simready-central",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:OmniParser v2",
+   "kind": "entry",
+   "label": "OmniParser v2",
+   "rank": "not stated",
+   "section": "3.6"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:Onshape API",
+   "kind": "entry",
+   "label": "Onshape API",
+   "rank": "not stated",
+   "section": "3.1"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:OpenAI CUA / Operator",
+   "kind": "entry",
+   "label": "OpenAI CUA / Operator",
+   "rank": "not stated",
+   "section": "3.6"
+  },
+  {
+   "date": "2026-11-12",
+   "id": "entry:OpenAI on AI for hardware engineering",
+   "kind": "entry",
+   "label": "OpenAI on AI for hardware engineering",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-09-10 (sweep)",
+   "id": "entry:OpenECAD",
+   "kind": "entry",
+   "label": "OpenECAD",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:OpenSCAD",
+   "kind": "entry",
+   "label": "OpenSCAD",
+   "rank": "not stated",
+   "section": "3.1"
+  },
+  {
+   "date": "2026-11-12",
+   "id": "entry:PhysicsX Ai.rplane",
+   "kind": "entry",
+   "label": "PhysicsX Ai.rplane",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-22 (section heading)",
+   "id": "entry:Printables",
+   "kind": "entry",
+   "label": "Printables",
+   "rank": "not stated",
+   "section": "3.8"
+  },
+  {
+   "date": "2026-11-22 (tried)",
+   "id": "entry:QuickTube",
+   "kind": "entry",
+   "label": "QuickTube",
+   "rank": "not stated",
+   "section": "3.8"
+  },
+  {
+   "date": "2026-09-19",
+   "id": "entry:Revit 2027 MCP server and community Revit tools",
+   "kind": "entry",
+   "label": "Revit 2027 MCP server and community Revit tools",
+   "rank": "not stated",
+   "section": "3.5"
+  },
+  {
+   "date": "2026-11-11 (checked)",
+   "id": "entry:Rhino (rhino3dm / Compute)",
+   "kind": "entry",
+   "label": "Rhino (rhino3dm / Compute)",
+   "rank": "not stated",
+   "section": "3.1"
+  },
+  {
+   "date": "2026-11-11",
+   "id": "entry:Rhino beyond rhino-mcp",
+   "kind": "entry",
+   "label": "Rhino beyond rhino-mcp",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-23",
+   "id": "entry:SOMA",
+   "kind": "entry",
+   "label": "SOMA",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:ScadLM",
+   "kind": "entry",
+   "label": "ScadLM",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-12-18",
+   "id": "entry:Sculta (formerly Forma)",
+   "kind": "entry",
+   "label": "Sculta (formerly Forma)",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-10-19",
+   "id": "entry:SolidCraft",
+   "kind": "entry",
+   "label": "SolidCraft",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:SolidPython",
+   "kind": "entry",
+   "label": "SolidPython",
+   "rank": "not stated",
+   "section": "3.1"
+  },
+  {
+   "date": "2026-11-23 (updated 2026-12-18)",
+   "id": "entry:Solvaix",
+   "kind": "entry",
+   "label": "Solvaix",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-10-09",
+   "id": "entry:Steenken case study, ABS housing (with his LinkedIn post)",
+   "kind": "entry",
+   "label": "Steenken case study, ABS housing (with his LinkedIn post)",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-10-11",
+   "id": "entry:Steenken's earlier run, Pi 4 housing in Fusion",
+   "kind": "entry",
+   "label": "Steenken's earlier run, Pi 4 housing in Fusion",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-22 (section heading)",
+   "id": "entry:Supadata and SearchAPI.io",
+   "kind": "entry",
+   "label": "Supadata and SearchAPI.io",
+   "rank": "not stated",
+   "section": "3.8"
+  },
+  {
+   "date": "2026-11-12",
+   "id": "entry:The map's in-scope names, audited",
+   "kind": "entry",
+   "label": "The map's in-scope names, audited",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-22 (section heading)",
+   "id": "entry:Thingi10K",
+   "kind": "entry",
+   "label": "Thingi10K",
+   "rank": "not stated",
+   "section": "3.8"
+  },
+  {
+   "date": "2026-11-22 (section heading)",
+   "id": "entry:Thingiverse",
+   "kind": "entry",
+   "label": "Thingiverse",
+   "rank": "not stated",
+   "section": "3.8"
+  },
+  {
+   "date": "2026-10-09",
+   "id": "entry:Trace (buildwithtrace.com)",
+   "kind": "entry",
+   "label": "Trace (buildwithtrace.com)",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:UI-TARS-2",
+   "kind": "entry",
+   "label": "UI-TARS-2",
+   "rank": "not stated",
+   "section": "3.6"
+  },
+  {
+   "date": "2026-12-18",
+   "id": "entry:USDCraft v2",
+   "kind": "entry",
+   "label": "USDCraft v2",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-22 (section heading)",
+   "id": "entry:YouTube Data API (captions)",
+   "kind": "entry",
+   "label": "YouTube Data API (captions)",
+   "rank": "not stated",
+   "section": "3.8"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:Zoo / KittyCAD",
+   "kind": "entry",
+   "label": "Zoo / KittyCAD",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:ahujasid/blender-mcp",
+   "kind": "entry",
+   "label": "ahujasid/blender-mcp",
+   "rank": "not stated",
+   "section": "3.5"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:build123d",
+   "kind": "entry",
+   "label": "build123d",
+   "rank": "not stated",
+   "section": "3.1"
+  },
+  {
+   "date": "2026-10-06 (section heading)",
+   "id": "entry:buildingSMART Validation Service",
+   "kind": "entry",
+   "label": "buildingSMART Validation Service",
+   "rank": "not stated",
+   "section": "3.7"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:cad-agent",
+   "kind": "entry",
+   "label": "cad-agent",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:daobataotie/CAD-MCP",
+   "kind": "entry",
+   "label": "daobataotie/CAD-MCP",
+   "rank": "not stated",
+   "section": "3.5"
+  },
+  {
+   "date": "2026-07-25 (sweep)",
+   "id": "entry:drawing-agent.com",
+   "kind": "entry",
+   "label": "drawing-agent.com",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-07-20 (analysed; figures re-verified 2026-07-25)",
+   "id": "entry:earthtojake/text-to-cad",
+   "kind": "entry",
+   "label": "earthtojake/text-to-cad",
+   "rank": "not stated",
+   "section": "3.3"
+  },
+  {
+   "date": "2026-07-25 (sweep)",
+   "id": "entry:flowful-ai/cad-skill",
+   "kind": "entry",
+   "label": "flowful-ai/cad-skill",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:hedless/onshape-mcp",
+   "kind": "entry",
+   "label": "hedless/onshape-mcp",
+   "rank": "not stated",
+   "section": "3.5"
+  },
+  {
+   "date": "2026-10-06 (section heading)",
+   "id": "entry:ifcopenshell.util.shape (quantity takeoff)",
+   "kind": "entry",
+   "label": "ifcopenshell.util.shape (quantity takeoff)",
+   "rank": "not stated",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-10-06 (section heading)",
+   "id": "entry:ifcopenshell.validate, IfcClash, IfcTester",
+   "kind": "entry",
+   "label": "ifcopenshell.validate, IfcClash, IfcTester",
+   "rank": "not stated",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-07-25 (sweep)",
+   "id": "entry:jdilla1277/agentcad",
+   "kind": "entry",
+   "label": "jdilla1277/agentcad",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-07-25 (found by sweep)",
+   "id": "entry:jdilla1277/agentcad (closest on thesis)",
+   "kind": "entry",
+   "label": "jdilla1277/agentcad (closest on thesis)",
+   "rank": "not stated",
+   "section": "3.4"
+  },
+  {
+   "date": "2026-11-23",
+   "id": "entry:matchline",
+   "kind": "entry",
+   "label": "matchline",
+   "rank": "adjacent (low) as a tool, but it changes a positioning claim",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-11-22 (section heading)",
+   "id": "entry:media.ccc.de",
+   "kind": "entry",
+   "label": "media.ccc.de",
+   "rank": "not stated",
+   "section": "3.8"
+  },
+  {
+   "date": "2026-09-10 (sweep)",
+   "id": "entry:microsoft/CADFusion",
+   "kind": "entry",
+   "label": "microsoft/CADFusion",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:neka-nat/freecad-mcp",
+   "kind": "entry",
+   "label": "neka-nat/freecad-mcp",
+   "rank": "not stated",
+   "section": "3.5"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:openscad-agent",
+   "kind": "entry",
+   "label": "openscad-agent",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:pythonocc-core",
+   "kind": "entry",
+   "label": "pythonocc-core",
+   "rank": "not stated",
+   "section": "3.1"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:pzfreo/build123d-mcp",
+   "kind": "entry",
+   "label": "pzfreo/build123d-mcp",
+   "rank": "not stated",
+   "section": "3.5"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:quellant/openscad-mcp",
+   "kind": "entry",
+   "label": "quellant/openscad-mcp",
+   "rank": "not stated",
+   "section": "3.5"
+  },
+  {
+   "date": "2026-07-25 (sweep)",
+   "id": "entry:rawwerks/VibeCAD, mfranzon/render, mitsuhiko/agent-stuff",
+   "kind": "entry",
+   "label": "rawwerks/VibeCAD, mfranzon/render, mitsuhiko/agent-stuff",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-09-19 (block date)",
+   "id": "entry:revit-mcp / revit-mcp-server",
+   "kind": "entry",
+   "label": "revit-mcp / revit-mcp-server",
+   "rank": "not stated",
+   "section": "3.5"
+  },
+  {
+   "date": "2026-10-26",
+   "id": "entry:tanishqbhattad/rhino-mcp",
+   "kind": "entry",
+   "label": "tanishqbhattad/rhino-mcp",
+   "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-10-06 (section heading)",
+   "id": "entry:trimesh",
+   "kind": "entry",
+   "label": "trimesh",
+   "rank": "not stated",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-10-06 (section heading)",
+   "id": "entry:web-ifc-three",
+   "kind": "entry",
+   "label": "web-ifc-three",
+   "rank": "not stated",
+   "section": "3.7"
+  },
+  {
+   "date": "2026-11-22 (section heading)",
+   "id": "entry:youtube-transcript-api",
+   "kind": "entry",
+   "label": "youtube-transcript-api",
+   "rank": "not stated",
+   "section": "3.8"
+  }
+ ],
+ "schema_version": 1
+}

@@ -29,6 +29,7 @@ Then open `http://127.0.0.1:<port>/viewer/index.html?mesh=...`. Both `localhost`
 | `view` | no | `iso` | Camera preset: `front`, `iso`, `top`, `right`. Any other value is a failure (§ below). |
 | `w` | no | `800` | Canvas width in px. |
 | `h` | no | `600` | Canvas height in px. |
+| `orbit` | no | off | `1` turns on the interactive orbit for a human (below). `view` sets the start camera; `w`/`h` are ignored, the canvas fills the window. |
 
 ## Camera presets
 
@@ -36,7 +37,7 @@ CAD convention, **Z-up** (build123d and most STL exports), not three.js's own Y-
 preset is a fixed camera position + screen-up axis; the
 camera is always an **orthographic** camera, framed from the loaded mesh's bounding box so the
 part fills the canvas regardless of its size (see "Framing" below) — there is no
-pan/zoom/orbit, no user interaction, and no persisted camera state.
+pan/zoom/orbit, no user interaction, and no persisted camera state — unless `?orbit=1`, below.
 
 | Preset | Looks along | Camera sits on | Screen-up |
 |---|---|---|---|
@@ -51,6 +52,17 @@ isometric. Until 2026-10-11 the presets used three.js's Y-up, which swapped `top
 now pins the orientation by measuring each view's aspect ratio on a 20×15×10 box (it cannot
 detect a mirrored view). Machine-frame vs. CAD-frame `+Y` remains a consumer-repo concern
 (plan Handoff → Traps).
+
+## Orbit mode (`?orbit=1`)
+
+For a human looking around the part (the `--orbit` embed in the report). An aid, never a
+check: it does not feed `render.py`, and the four fixed renders stay the primary gate. Same
+scene as the presets (Z-up, orthographic, edge lines); drag rotates about the bbox centre
+(Z stays up, pitch is clamped short of the poles), mouse wheel or two-finger pinch zooms,
+double-click resets. The frustum is sized from the bounding sphere so the part fits from any
+angle. It renders when the user acts, not in a loop, and sets the same `data-state`. Touch
+drags rotate the part rather than scroll the page, so the embed's frame is height-limited to
+leave room to scroll past it.
 
 ## Framing
 

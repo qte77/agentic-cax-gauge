@@ -7,7 +7,9 @@ Chromium (`release_smoke_probe.py`, run under polyfetch's own interpreter like
 
 A finding is any of: the page did not load; a console error, page error or failed request;
 horizontal overflow; an image that did not load, or a report without its four view images;
-on a touch preset, a target under 44x44 CSS px that is not inside text (WCAG 2.2 SC 2.5.5,
+on a page in `ORBIT_PAGES`, anything but exactly one orbit embed whose viewer reported
+`rendered`; on a touch preset, a target (an orbit iframe included) under 44x44 CSS px that is
+not inside text (WCAG 2.2 SC 2.5.5,
 whose "Inline" exception covers a target "in a sentence or block of text"); a screenshot
 that was not written. No model looks at anything: the screenshots are for a human.
 
@@ -27,7 +29,7 @@ import shutil
 import subprocess
 import sys
 import threading
-from collections.abc import Generator, Mapping, Sequence
+from collections.abc import Collection, Generator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from functools import partial
@@ -70,13 +72,28 @@ PAGES: dict[str, int] = {
     "so101-pipette-mount/report.html": 4,
 }
 
+# Pages built with `caxgauge check --orbit` (`make site`): each must carry one orbit embed.
+ORBIT_PAGES: frozenset[str] = frozenset({"so101-pipette-mount/report.html"})
+
 
 def slug(text: str) -> str:
     """A file-name-safe form of a cell or page name."""
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
-def _check_cell(cell: Cell, expected_images: int, result: Mapping[str, Any]) -> list[str]:
+def _check_orbits(expected: bool, orbits: Sequence[Mapping[str, Any]]) -> list[str]:
+    """The orbit embeds of one page: exactly one, drawn, where expected; none otherwise."""
+    if not expected:
+        return [f"unexpected orbit embed: {o.get('src')}" for o in orbits]
+    if len(orbits) != 1:
+        return [f"{len(orbits)} orbit embeds, expected 1"]
+    state = orbits[0].get("state")
+    return [] if state == "rendered" else [f"orbit viewer state {state!r}, expected 'rendered'"]
+
+
+def _check_cell(
+    cell: Cell, expected_images: int, result: Mapping[str, Any], *, orbit: bool = False
+) -> list[str]:
     """Every finding for one loaded page on one preset."""
     if result.get("error"):
         return [f"did not load: {result['error']}"]
@@ -87,6 +104,7 @@ def _check_cell(cell: Cell, expected_images: int, result: Mapping[str, Any]) -> 
     if scroll > client:
         found.append(f"horizontal overflow: page is {scroll}px wide in a {client}px viewport")
     found += _check_images(expected_images, result.get("images") or [])
+    found += _check_orbits(orbit, result.get("orbits") or [])
     if cell.touch:
         found += _check_targets(result.get("targets") or [])
     shot = result.get("screenshot")
@@ -112,7 +130,11 @@ def _check_targets(targets: Sequence[Mapping[str, Any]]) -> list[str]:
 
 
 def classify(
-    payload: Mapping[str, Any], *, matrix: Sequence[Cell], pages: Mapping[str, int]
+    payload: Mapping[str, Any],
+    *,
+    matrix: Sequence[Cell],
+    pages: Mapping[str, int],
+    orbit_pages: Collection[str] = (),
 ) -> list[str]:
     """Turn the probe's JSON into findings, one line each, naming preset and page.
 
@@ -127,7 +149,8 @@ def classify(
             if result is None:
                 findings.append(f"{cell.name} · {page}: no result from the probe")
                 continue
-            findings += [f"{cell.name} · {page}: {f}" for f in _check_cell(cell, expected, result)]
+            checked = _check_cell(cell, expected, result, orbit=page in orbit_pages)
+            findings += [f"{cell.name} · {page}: {f}" for f in checked]
     return findings
 
 
@@ -178,7 +201,14 @@ def _parse(proc: subprocess.CompletedProcess[str]) -> dict[str, Any] | str:
     return cast("dict[str, Any]", payload)
 
 
-def run(site: Path, out: Path, *, matrix: Sequence[Cell], pages: Mapping[str, int]) -> list[str]:
+def run(
+    site: Path,
+    out: Path,
+    *,
+    matrix: Sequence[Cell],
+    pages: Mapping[str, int],
+    orbit_pages: Collection[str] = (),
+) -> list[str]:
     """Load every page on every preset and return the findings (empty: none found).
 
     Raises:
@@ -210,7 +240,7 @@ def run(site: Path, out: Path, *, matrix: Sequence[Cell], pages: Mapping[str, in
     payload = _parse(proc)
     if isinstance(payload, str):
         return [payload]
-    return classify(payload, matrix=matrix, pages=pages)
+    return classify(payload, matrix=matrix, pages=pages, orbit_pages=orbit_pages)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -222,7 +252,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if _tools() is None:
         print(f"release_smoke: SKIP — not checked: needs uv and {POLYFETCH_ENV} (with Chromium)")
         return 2
-    findings = run(args.site, args.out, matrix=MATRIX, pages=PAGES)
+    findings = run(args.site, args.out, matrix=MATRIX, pages=PAGES, orbit_pages=ORBIT_PAGES)
     for finding in findings:
         print(f"release_smoke: {finding}")
     cells = len(MATRIX) * len(PAGES)

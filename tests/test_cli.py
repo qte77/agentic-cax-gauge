@@ -131,3 +131,15 @@ def test_usage_errors_exit_2(args: list[str], tmp_path: Path):
     with pytest.raises(SystemExit) as exc:
         cli.main([*args, "--out", str(tmp_path)] if args else args)
     assert exc.value.code == 2
+
+
+def test_orbit_switch_copies_the_viewer_beside_the_report_and_default_does_not(tmp_path: Path):
+    plain, orbit = tmp_path / "plain", tmp_path / "orbit"
+    assert cli.main(["check", str(GOOD), "--no-render", "--out", str(plain)]) == 3
+    assert cli.main(["check", str(GOOD), "--no-render", "--orbit", "--out", str(orbit)]) == 3
+    assert not (plain / "viewer").exists()
+    assert not (plain / "mesh.stl").exists()
+    assert (orbit / "viewer" / "index.html").is_file()
+    assert (orbit / "mesh.stl").read_bytes() == GOOD.read_bytes()
+    assert _report(plain) == _report(orbit)
+    assert "<iframe" in (orbit / "report.html").read_text()
