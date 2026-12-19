@@ -97,6 +97,29 @@ def test_output_is_deterministic_regardless_of_input_order() -> None:
     keys = list(docs)
     keys.reverse()
     assert g.to_json(g.build_graph({k: docs[k] for k in keys})) == first
+    lines = docs[g.HUB].split("\n")
+    rows = [
+        i for i, ln in enumerate(lines) if ln.startswith("| ") and "[§3." in ln and "row" not in ln
+    ]
+    flipped = list(lines)
+    for i, j in zip(rows, reversed(rows), strict=True):
+        flipped[i] = lines[j]
+    assert flipped != lines
+    assert g.to_json(g.build_graph({**docs, g.HUB: "\n".join(flipped)})) == first
+
+
+def test_blank_entry_name_is_an_error() -> None:
+    docs = _fixture()
+    docs[g.HUB] = docs[g.HUB].replace("| alpha |", "|  |")
+    with pytest.raises(ValueError, match="empty entry name"):
+        g.build_graph(docs)
+
+
+def test_section_cell_with_two_sections_is_an_error() -> None:
+    docs = _fixture()
+    docs[g.HUB] = docs[g.HUB].replace("[§3.1](#31-a) |", "[§3.1](#31-a) and §3.2 |", 1)
+    with pytest.raises(ValueError, match="more than one"):
+        g.build_graph(docs)
 
 
 def test_real_docs_resolve_every_row_to_one_of_eight_sections() -> None:
@@ -106,9 +129,13 @@ def test_real_docs_resolve_every_row_to_one_of_eight_sections() -> None:
     entries = [n for n in graph["nodes"] if n["kind"] == "entry"]
     rows = g.parse_index((ROOT / g.HUB).read_text(encoding="utf-8"))
     assert len(entries) == len(rows) > 0
+    by_name = sorted(rows, key=lambda r: r["entry"])
+    got = [(n["label"], n["section"], n["date"], n["rank"]) for n in entries]
+    assert got == [(r["entry"], r["section"], r["date"], r["rank"]) for r in by_name]
     assert all(n["section"] in sections for n in entries)
-    in_section = [e for e in graph["edges"] if e["kind"] == "in-section"]
+    in_section = {e["source"]: e["target"] for e in graph["edges"] if e["kind"] == "in-section"}
     assert len(in_section) == len(entries)
+    assert in_section == {f"entry:{r['entry']}": r["section"] for r in rows}
 
 
 def test_committed_json_equals_a_fresh_build() -> None:

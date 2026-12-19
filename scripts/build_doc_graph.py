@@ -39,6 +39,8 @@ OUT_PATH = "site/graph/doc-graph.json"
 
 _HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 _SECTION_NUM = re.compile(r"^3\.(\d+)(?:\.\d+)?\b")
+# Each "§3.<digit>" is one mention. A range counts per "§": "§3.1-§3.8" is two mentions (3.1 and
+# 3.8), while "§3.1-3.8" is one (3.1 only), since the bare "3.8" has no "§".
 _MENTION = re.compile(r"§3\.(\d)")
 _CELL_SECTION = re.compile(r"§(3\.\d)")
 _FENCE = re.compile(r"^\s*(```|~~~)")
@@ -59,6 +61,23 @@ def _split_row(line: str) -> list[str]:
     return [c.strip().replace("\\|", "|") for c in cells[1:-1]]
 
 
+def _parse_row(ln: str) -> dict[str, str] | None:
+    """One index table row, or None for the header and separator rows."""
+    cells = _split_row(ln)
+    if len(cells) != 4:
+        raise ValueError(f"index row has {len(cells)} cells, want 4: {ln}")
+    if cells[0] == "Entry" or all(c and set(c) <= set("-: ") for c in cells):
+        return None
+    if not cells[0]:
+        raise ValueError(f"index row has an empty entry name: {ln}")
+    found = _CELL_SECTION.findall(cells[1])
+    if len(found) > 1:
+        raise ValueError(f"row {cells[0]!r}: § cell {cells[1]!r} names more than one section")
+    if not found or found[0] not in SECTION_IDS:
+        raise ValueError(f"row {cells[0]!r}: § cell {cells[1]!r} is not one of 3.1-3.8")
+    return {"entry": cells[0], "section": found[0], "date": cells[2], "rank": cells[3]}
+
+
 def parse_index(text: str) -> list[dict[str, str]]:
     """Rows of the "### Entry index" table: entry, section id, date and rank, verbatim."""
     lines = text.splitlines()
@@ -70,17 +89,9 @@ def parse_index(text: str) -> list[dict[str, str]]:
     for ln in lines[start + 1 :]:
         if ln.startswith("|"):
             seen_table = True
-            cells = _split_row(ln)
-            if len(cells) != 4:
-                raise ValueError(f"index row has {len(cells)} cells, want 4: {ln}")
-            if cells[0] == "Entry" or set(cells[0]) <= set("-: "):
-                continue
-            m = _CELL_SECTION.search(cells[1])
-            if not m or m.group(1) not in SECTION_IDS:
-                raise ValueError(f"row {cells[0]!r}: § cell {cells[1]!r} is not one of 3.1-3.8")
-            rows.append(
-                {"entry": cells[0], "section": m.group(1), "date": cells[2], "rank": cells[3]}
-            )
+            row = _parse_row(ln)
+            if row:
+                rows.append(row)
         elif seen_table:
             break
     if not rows:
