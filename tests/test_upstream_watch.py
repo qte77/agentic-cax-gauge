@@ -12,6 +12,7 @@ from typing import Any
 
 import pytest
 
+# isort: split
 import upstream_watch as uw
 
 TODAY = date(2026, 12, 21)
