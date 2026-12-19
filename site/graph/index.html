@@ -33,12 +33,11 @@
   /* The checkbox is invisible but covers its whole label, so the tap target is the label (44px tall). */
   .legend label { position: relative; display: inline-flex; align-items: center; gap: 6px;
                   min-height: 44px; padding: 0 8px; cursor: pointer; }
-  .swatch { flex: none; }
   .legend input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
                   opacity: 0; cursor: pointer; }
   .legend input:not(:checked) + .swatch { opacity: 0.25; }
   .legend input:focus-visible + .swatch { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .swatch { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--text); }
+  .swatch { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--text); }
   #net { width: 100%; height: 70vh; min-height: 360px; background: var(--bg);
          border: 1px solid var(--border); border-radius: 6px; }
   #detail { min-height: 4.5em; }
