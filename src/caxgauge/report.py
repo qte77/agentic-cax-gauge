@@ -167,7 +167,7 @@ def _orbit_html() -> str:
         "double-click to reset. It is not a check and shows no verdict; the four views above "
         "are what a human decides from.</p>"
         '<iframe title="Interactive orbit of the part" '
-        'data-src="viewer/index.html?mesh=mesh.stl&amp;orbit=1"></iframe>'
+        'data-src="viewer/index.html?mesh=../mesh.stl&amp;orbit=1"></iframe>'
         '<p class="orbit-note">The orbit needs this page served over HTTP with JavaScript on. '
         "Opened from a file (file://), this report shows the four views only.</p>"
         f"<script>{_ORBIT_SCRIPT}</script></section>"

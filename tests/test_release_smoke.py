@@ -36,7 +36,7 @@ def _cell(cell: smoke.Cell, page: str, tmp_path: Path, **over: object) -> dict[s
         "client_width": 390,
         "images": images,
         "targets": [],
-        "orbits": [{"src": "viewer/index.html?mesh=mesh.stl&orbit=1", "state": "rendered"}]
+        "orbits": [{"src": "viewer/index.html?mesh=../mesh.stl&orbit=1", "state": "rendered"}]
         if page in ORBIT_PAGES
         else [],
         "screenshot": str(shot),

@@ -194,7 +194,7 @@ def test_orbit_embeds_a_labelled_aid_and_changes_neither_verdict_nor_json(tmp_pa
     assert "Verdict: review" in html
     assert 'part-iso.png"' in html  # the four-PNG gate is still there
     section = html[html.index('<section class="orbit"') :].split("</section>")[0]
-    assert "viewer/index.html?mesh=mesh.stl&amp;orbit=1" in section
+    assert "viewer/index.html?mesh=../mesh.stl&amp;orbit=1" in section
     assert "aid" in section.lower()
     assert "file://" in section.lower() or "file:" in section  # says what file:// shows
     for forbidden in ("Verdict", "watertight", "PASS", "FAIL", "verified"):
@@ -227,3 +227,22 @@ def test_orbit_with_a_mesh_already_beside_the_report_does_not_crash(tmp_path: Pa
     report = build_report(mesh, _ALL_PASS, _BROWSER_OK, _render(tmp_path))
     write_report(report, out, orbit=True)
     assert mesh.read_bytes() == b"solid x\nendsolid x\n"
+
+
+def test_orbit_mesh_url_resolves_from_the_viewer_page_to_the_copied_mesh(tmp_path: Path):
+    # The viewer fetch()es `mesh` relative to the viewer page (`viewer/index.html`), not to
+    # the report: a bare `mesh.stl` there 404s (seen in release_smoke on the real site).
+    import html as html_module
+    import re
+    import urllib.parse
+
+    report = build_report(_mesh_file(tmp_path), _ALL_PASS, _BROWSER_OK, _render(tmp_path))
+    out = tmp_path / "out"
+    write_report(report, out, orbit=True)
+    src = re.search(r'data-src="([^"]+)"', (out / "report.html").read_text())
+    assert src
+    page = urllib.parse.urlsplit(html_module.unescape(src.group(1)))
+    mesh_ref = urllib.parse.parse_qs(page.query)["mesh"][0]
+    resolved = urllib.parse.urljoin(f"http://x/{page.path}", mesh_ref)
+    assert resolved == "http://x/mesh.stl"
+    assert (out / "mesh.stl").is_file()
