@@ -65,9 +65,9 @@ def compare(recorded: dict[str, str], kit: bytes, commit: str) -> str:
         f"- Kit commit that last changed it: `{commit}` (committed copy: "
         f"`{recorded['kit_commit']}`)\n"
         f"- SHA-256 now: `{digest}` (committed copy: `{recorded['sha256']}`)\n\n"
-        "To take it: copy the file unedited to `src/caxgauge/brand/eyerest.css` and "
-        "`site/eyerest.css`, update `src/caxgauge/brand/kit.json`, then regenerate the "
-        "reports with `make site` and look at a dark-scheme screenshot. "
+        "To take it: copy the file unedited to `src/caxgauge/brand/eyerest.css` "
+        "(`site/eyerest.css` links to it), update `src/caxgauge/brand/kit.json`, then "
+        "regenerate the reports with `make site` and look at a dark-scheme screenshot. "
         "This issue is edited in place while open.\n"
     )
 

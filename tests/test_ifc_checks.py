@@ -18,6 +18,7 @@ from typing import Any
 
 import pytest
 
+# isort: split
 from ifc_checks import (
     CHECKS,
     FAIL,
