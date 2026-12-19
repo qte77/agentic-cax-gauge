@@ -4,20 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>caxgauge sample reports</title>
+<link rel="stylesheet" href="eyerest.css">
 <style>
-  body { font: 15px/1.55 system-ui, sans-serif; margin: 0 auto; padding: 16px; max-width: 760px;
-         color: #1d1d1f; background: #fafafa; }
+  /* Inter ships with this site only (SIL OFL, fonts/LICENSE.txt); no third-party request. */
+  @font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap;
+               src: url("fonts/Inter-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 700; font-style: normal; font-display: swap;
+               src: url("fonts/Inter-Bold.woff2") format("woff2"); }
+  /* Status chips are this repo's colours, not the kit's; same values as report.py's _STYLE. */
+  :root {
+    --status-fail-bg: #fde2e1; --status-fail-fg: #5c1a17;
+    --status-review-bg: #fff4d6; --status-review-fg: #4a3500;
+    --status-preflight-only-bg: #e8e8ed; --status-preflight-only-fg: #2a2a30;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --status-fail-bg: #4a1f1c; --status-fail-fg: #fbd5d2;
+      --status-review-bg: #4a3a10; --status-review-fg: #fbe9b0;
+      --status-preflight-only-bg: #34343c; --status-preflight-only-fg: #e4e4ea;
+    }
+  }
+  :root[data-theme="dark"] {
+    --status-fail-bg: #4a1f1c; --status-fail-fg: #fbd5d2;
+    --status-review-bg: #4a3a10; --status-review-fg: #fbe9b0;
+    --status-preflight-only-bg: #34343c; --status-preflight-only-fg: #e4e4ea;
+  }
+  body { font: 15px/1.55 Inter, system-ui, sans-serif; margin: 0 auto; padding: 16px;
+         max-width: 760px; color: var(--text); background: var(--bg); }
+  a { color: var(--link); }
   h1 { font-size: 22px; margin: 8px 0 4px; }
-  .label { padding: 8px 12px; border-left: 4px solid #b26b00; background: #fff; }
+  .label { padding: 8px 12px; border-left: 4px solid var(--data-caution); background: var(--surface); }
   ul { padding: 0; list-style: none; }
-  li { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 4px 12px; margin: 10px 0; }
-  li a { font-weight: 600; }
+  li { background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+       padding: 4px 12px; margin: 10px 0; }
+  li a { font-weight: 700; }
   /* Tap targets at least 44x44 CSS px on touch screens (make release_smoke checks this). */
   li > a:first-child, a[href^="bench/"] { display: inline-block; min-width: 44px; min-height: 44px;
          line-height: 44px; text-align: center; }
   .verdict { font-size: 13px; padding: 1px 8px; border-radius: 3px; margin-left: 6px; }
-  .fail { background: #fde2e1; } .review { background: #fff4d6; }
-  p.small { font-size: 13px; color: #555; }
+  .fail { background: var(--status-fail-bg); color: var(--status-fail-fg); }
+  .review { background: var(--status-review-bg); color: var(--status-review-fg); }
+  p.small { font-size: 13px; color: var(--text-muted); }
 </style>
 </head>
 <body>

@@ -31,6 +31,32 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   are news, not skips; releases that are drafts or prereleases are never chosen, and
   redirects away from `api.github.com` are refused. No AI model. Nothing has run yet.
 - **Graph data build (plan 005 row G1a).** `make graph` runs `scripts/build_doc_graph.py`, which reads the landscape docs' Entry index and writes `site/graph/doc-graph.json`: one node per index row (section, date and rank verbatim) and per section 3.1-3.8, entry-to-section edges, and section-to-section edges weighted by the count of `§3.x` mentions outside table rows. A test fails when the committed JSON differs from a fresh build, so rerun `make graph` after editing the landscape docs.
+- **Brand tokens and dark mode (plan §5 THEME).** `report.html` inlines the brand kit's
+  `eyerest.css` (qte77/qte77 `brand/ui-kit`, kit version 0.5.0, last changed in `9cbdfa6`),
+  copied unedited into `src/caxgauge/brand/` with its SHA-256 recorded in `kit.json`; a byte-
+  identical second copy, `site/eyerest.css`, is linked by `site/index.html`. A test fails if
+  either copy's SHA-256 differs from the record. `report.py`'s `_STYLE` and the index now read
+  background, text, border and link colours from the kit's tokens and follow
+  `prefers-color-scheme`. The status chips (`fail`, `review`, `preflight-only`) stay this
+  repo's colours, each with its own text colour and a dark variant; a test pins each pair at
+  4.5:1 or better in both schemes. The Pages index ships Inter 4.1 (SIL OFL) from
+  `site/fonts/` with `@font-face` rules; `report.html` keeps the system font, so the wheel
+  gains the kit CSS only. No third-party request on load. The reports under `site/m3/` and
+  `site/bench/` keep the light style, since `make site` does not rebuild them. New weekly
+  workflow `brand-kit-check.yml` (cron `41 9 * * 1`, `contents: read` and `issues: write`),
+  logic in `scripts/brand_kit_check.py`: exit 0 nothing new, 1 newer version or changed bytes
+  with a report (one `brand-kit` issue, edited in place while open), anything else fails the
+  run. It has not run yet. After ORBIT merged (#171), the orbit embed's `_ORBIT_STYLE` reads the
+  kit's `--border` and `--surface` tokens, so it follows both dark mechanisms; the viewer inside
+  the iframe and the four render PNGs stay light, since they are not CSS. `make site`
+  regenerated the four `report.html` files under `site/` (no PNG or `report.json` changed);
+  `make release_smoke` found nothing on 14 page loads, which is necessary, not sufficient.
+  Dark and light screenshots of one report and the index, on desktop and a phone preset, were
+  taken; the lead session looked at the four dark ones (report and index, desktop and phone) and
+  found them readable. The render boxes and the orbit stay light, as the viewer and the PNGs are
+  not CSS. On a phone the source block scrolls sideways and the index's run-number links wrap
+  unevenly but stay readable. That was a look by eye, not a test, and the Pages site is not
+  deployed.
 - **The IFC extractor and its `bench/run.sh` wiring (plan §5 BENCH-MEP, PR B).**
   `bench/ifc_facts.py` measures an IFC model into the facts `bench/ifc_checks.py` decides, in
   millimetres whatever the file's unit: elements with their systems and body centres, ports,
