@@ -6,6 +6,7 @@ Chromium. `test_real_site_and_forced_failures` drives real Chromium (marked `bro
 """
 
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -333,3 +334,39 @@ def test_real_site_and_forced_failures(tmp_path: Path):
     # seen (AGENT_LEARNINGS.md); the browser's own failed-load message is.
     assert "console error: Failed to load resource" in text
     assert "inline link" not in text
+
+
+# --- the doc-graph page (plan 005 G1b) ---------------------------------------------------
+
+_SITE = Path(__file__).resolve().parents[1] / "site"
+_GRAPH = _SITE / "graph"
+
+
+def test_the_graph_page_is_smoked_and_linked_from_the_index():
+    assert smoke.PAGES["graph/index.html"] == 0
+    assert 'href="graph/index.html"' in (_SITE / "index.html").read_text(encoding="utf-8")
+
+
+def test_the_graph_page_loads_only_its_own_files():
+    page = (_GRAPH / "index.html").read_text(encoding="utf-8")
+    for foreign in ("http://", "https://", "//cdn"):
+        assert foreign not in page
+    for own in ("vendor/vis-network.min.js", "doc-graph.json", "../eyerest.css", "../fonts/"):
+        assert own in page
+    assert "prefers-color-scheme: dark" in page
+
+
+def test_the_vendored_vis_network_keeps_its_licence_header():
+    head = (_GRAPH / "vendor" / "vis-network.min.js").read_text(encoding="utf-8")[:1200]
+    assert "@version 9.1.6" in head
+    assert "Apache 2.0 License" in head
+    assert "MIT License" in head
+
+
+def test_each_graph_section_has_its_own_colour_in_both_schemes():
+    page = (_GRAPH / "index.html").read_text(encoding="utf-8")
+    light, dark = page.split("@media (prefers-color-scheme: dark)")
+    for scheme in (light, dark):
+        values = re.findall(r"--sec-[0-7]:\s*(#[0-9a-f]{6})", scheme)
+        assert len(values) == 8
+        assert len(set(values)) == 8

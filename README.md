@@ -55,7 +55,7 @@ report: reports/part/report.html
 | `--envelope X,Y,Z` | Max extents; without it the bbox check is `SKIP` |
 | `--volume-band MIN,MAX` | Two-sided volume band (mm³); without it the volume check is `SKIP` |
 | `--source FILE` | The part's design script (e.g. the build123d `.py`), shown escaped beside the renders so the reviewer compares intent with result; not a check, never changes the verdict |
-| `--out DIR` | Report directory (default `reports/<stem>`): `report.html`, `report.json`, one PNG per view; with `--orbit` also `viewer/` and `mesh.stl` |
+| `--out DIR` | Report directory (default `reports/<stem>`): `report.html`, `report.json` (with the mesh's `mesh_sha256`, a file identity only), one PNG per view; with `--orbit` also `viewer/` and `mesh.stl` |
 | `--orbit` | Embed an interactive orbit beside the four views, labelled as an aid (no verdict, no check results; the PNGs stay what a human decides from). Copies the 2.1 MB viewer and the mesh into `--out`, so it is off by default. It needs the report served over HTTP; opened from `file://` the report shows the PNGs only and says so. `make site` passes it |
 | `--no-render` | Skip the browser load check and the render (the report says so loudly; the verdict is `preflight-only`) |
 
