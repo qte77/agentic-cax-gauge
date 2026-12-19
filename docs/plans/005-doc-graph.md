@@ -2,8 +2,8 @@
 title: Plan 005 — doc graph, ORBIT, THEME and the upstream watch, built by parallel workers
 purpose: Onboard the next session to run five approved rows with subagents in parallel worktrees under /tmp, and the owner's M3 review beside them, without re-mapping
 created: 2026-12-06
-updated: 2026-12-18
-status: approved and ready — wave 1 (G1a, ORBIT, THEME) can start; nothing is built yet
+updated: 2026-12-19
+status: in progress — wave 1 (G1a, ORBIT, THEME) started 2026-12-19
 ---
 
 # Plan 005: doc graph, ORBIT, THEME and the upstream watch, in parallel
@@ -15,10 +15,12 @@ Tracking issues: [#152](https://github.com/qte77/agentic-cax-gauge/issues/152) (
 ## Handoff: read this first
 
 You are the lead session. Workers build, each in its own worktree; you create the worktrees, push,
-get reviews and merge. Everything in waves 1 and 2 is approved. **Nothing is built yet.**
+get reviews and merge. Everything in waves 1 and 2 is approved.
 
-**Paused 2026-12-18 by the owner.** No worker was started, no wave 1 branch or worktree exists, and the
-M3 review has no answers yet. Nothing under `/tmp` is needed: the commands below rebuild it.
+**Resumed 2026-12-19.** The owner answered "Yes, lead here", so the session that wrote this plan leads it. Wave 1
+started that day, with branches `feat/graph-data`, `feat/report-orbit` and `feat/report-theme`. The
+remaining-work tables show what has shipped. The M3 review has no answers yet. If `/tmp` was wiped,
+the commands below rebuild the worktrees, and the pushed branches keep the work.
 
 **Owner decisions, 2026-12-18** (the chosen answers, word for word):
 
