@@ -256,7 +256,7 @@ def _render(
             f"| `{s['name']}` | `{s['tag']}` | `{s['license']}` | "
             f"`{s['license_path']}` `{s['license_sha'][:7]}` | {s['archived']} |"
         )
-    lines += ["", "Green means the watch ran, not that the upstream is safe to adopt."]
+    lines += ["", GREEN_LINE]
     return "\n".join(lines) + "\n\n" + encode_state(today, state) + "\n"
 
 
@@ -308,6 +308,37 @@ class _SameHostRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+GREEN_LINE = "Green means the watch ran, not that the upstream is safe to adopt."
+
+
+def _section(lines: list[str], heading: str) -> list[str]:
+    if heading not in lines:
+        return []
+    out: list[str] = []
+    for ln in lines[lines.index(heading) + 1 :]:
+        if ln.startswith("## "):
+            break
+        out.append(ln)
+    return out
+
+
+def news_comment(report: str) -> str:
+    """The comment for a run with news: date line, News, a skip count, the green caveat.
+
+    The state block and the values table stay in the issue body.
+    """
+    lines = report.splitlines()
+    out = [*lines[:1], *_section(lines, "## News")]
+    skipped = [ln for ln in _section(lines, "## Skipped (old state kept)") if ln.startswith("- ")]
+    if skipped:
+        out += [
+            "",
+            f"{len(skipped)} source(s) skipped this run (old state kept); see the issue body.",
+        ]
+    out += ["", GREEN_LINE]
+    return "\n".join(out).strip() + "\n"
+
+
 def _http_get(token: str) -> Get:
     opener = urllib.request.build_opener(_SameHostRedirect)
 
@@ -334,6 +365,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--prev-body", type=Path, required=True, help="previous issue body (may be empty)"
     )
     parser.add_argument("--report", type=Path, required=True, help="where to write the report")
+    parser.add_argument(
+        "--comment", type=Path, help="where to write the comment for a run with news"
+    )
     args = parser.parse_args(argv)
     token = os.environ.get("GH_TOKEN", "")
     if not token:
@@ -345,6 +379,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"::warning::{w}" if code != 2 else f"::error::{w}")
     if report:
         args.report.write_text(report, encoding="utf-8")
+    if args.comment is not None:
+        args.comment.unlink(missing_ok=True)  # never leave last run's comment behind
+        if code == 1:
+            args.comment.write_text(news_comment(report), encoding="utf-8")
     print(f"exit={code} skipped={len([w for w in warnings if 'skipped' in w])}")
     return code
 
