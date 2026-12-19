@@ -13,6 +13,7 @@ character pattern, otherwise that source is skipped and keeps its old state.
 """
 
 import argparse
+import http.client
 import json
 import os
 import re
@@ -38,7 +39,7 @@ _NAME = re.compile(r"[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}")
 _TAG = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,79}")
 _SPDX = re.compile(r"[A-Za-z0-9][A-Za-z0-9.+-]{0,63}")
 _PATH = re.compile(r"[A-Za-z0-9._-]{1,64}")
-_SHA = re.compile(r"[0-9a-f]{40}")
+_SHA = re.compile(r"[0-9a-f]{40}|none")
 
 
 @dataclass(frozen=True)
@@ -62,6 +63,11 @@ REPOS = (
 class SourceError(Exception):
     """One source could not be read safely. The message is report-safe: no API text in it."""
 
+    def __init__(self, message: str, code: int | None = None) -> None:
+        """Keep the report-safe message and the HTTP status, if any."""
+        super().__init__(message)
+        self.code = code  # the HTTP status, when the failure was one
+
 
 class StateError(Exception):
     """The stored state is present in the issue body but unreadable."""
@@ -83,8 +89,8 @@ def _read(get: Get, path: str, what: str) -> object:
     try:
         return get(path)
     except urllib.error.HTTPError as exc:
-        raise SourceError(f"HTTP {exc.code} reading {what}") from None
-    except (OSError, ValueError):
+        raise SourceError(f"HTTP {exc.code} reading {what}", exc.code) from None
+    except (OSError, ValueError, http.client.HTTPException):
         raise SourceError(f"unreachable reading {what}") from None
 
 
@@ -96,25 +102,48 @@ def _newest_tag(name: str, prefix: str | None, get: Get) -> str:
         return _match(_TAG, latest.get("tag_name"), "tag")
     for page in range(1, MAX_PAGES + 1):
         releases = _read(get, f"/repos/{name}/releases?per_page=100&page={page}", "releases")
-        if not isinstance(releases, list) or not releases:
+        if not isinstance(releases, list):
+            raise SourceError("unexpected response reading releases")
+        if not releases:
             break
         for item in cast("list[object]", releases):
             rel = _obj(item, "release")
             tag = rel.get("tag_name")
-            if rel.get("draft") is not True and isinstance(tag, str) and tag.startswith(prefix):
+            final = rel.get("draft") is not True and rel.get("prerelease") is not True
+            if final and isinstance(tag, str) and tag.startswith(prefix):
                 return _match(_TAG, tag, "tag")
     raise SourceError(f"no release with the prefix {prefix}")
 
 
+GONE: Snapshot = {
+    "name": "",
+    "tag": "gone",
+    "license": "none",
+    "license_path": "none",
+    "license_sha": "none",
+    "archived": False,
+}
+
+
 def fetch_snapshot(name: str, prefix: str | None, get: Get) -> Snapshot:
     """Read one repo's five values; raise SourceError if any is missing or unsafe."""
-    repo = _obj(_read(get, f"/repos/{name}", "repo"), "repo")
+    try:
+        repo = _obj(_read(get, f"/repos/{name}", "repo"), "repo")
+    except SourceError as exc:
+        if exc.code == 404:
+            return dict(GONE, name=name)  # deleted or private: news, not a skip
+        raise
     archived = repo.get("archived")
     if not isinstance(archived, bool):
         raise SourceError("unexpected shape of the archived flag")
     lic = repo.get("license")
     spdx = "none" if lic is None else _obj(lic, "licence field").get("spdx_id")
-    licfile = _obj(_read(get, f"/repos/{name}/license", "licence file"), "licence file")
+    try:
+        licfile = _obj(_read(get, f"/repos/{name}/license", "licence file"), "licence file")
+    except SourceError as exc:
+        if exc.code != 404:
+            raise
+        licfile = {"path": "none", "sha": "none"}  # no licence file: a removed licence is news
     return {
         "name": _match(_NAME, repo.get("full_name"), "repo name"),
         "tag": _newest_tag(name, prefix, get),
@@ -179,6 +208,8 @@ def decode_state(body: str) -> dict[str, Snapshot] | None:
 def compare(old: Snapshot, new: Snapshot) -> list[str]:
     """Human-readable changes from `old` to `new`; empty when nothing changed."""
     out: list[str] = []
+    if new["tag"] == "gone" and old["tag"] != "gone":
+        return ["repo gone: no longer readable (HTTP 404), deleted or private"]
     if old["name"] != new["name"]:
         out.append(f"renamed: `{old['name']}` is now `{new['name']}`")
     if old["tag"] != new["tag"]:
@@ -260,7 +291,26 @@ def run(get: Get, prev_body: str, today: date) -> tuple[int, str, list[str]]:
     return (1 if news else 0), report, warnings
 
 
+class _SameHostRedirect(urllib.request.HTTPRedirectHandler):
+    """Follow a redirect only within https://api.github.com, so the token never leaves it."""
+
+    def redirect_request(
+        self,
+        req: urllib.request.Request,
+        fp: Any,  # noqa: ANN401
+        code: int,
+        msg: str,
+        headers: Any,  # noqa: ANN401
+        newurl: str,
+    ) -> urllib.request.Request | None:
+        if not newurl.startswith(f"{API}/"):
+            return None
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def _http_get(token: str) -> Get:
+    opener = urllib.request.build_opener(_SameHostRedirect)
+
     def get(path: str) -> object:
         req = urllib.request.Request(  # noqa: S310 - API is a fixed https URL
             f"{API}{path}",
@@ -271,7 +321,7 @@ def _http_get(token: str) -> Get:
                 "User-Agent": "upstream-watch",
             },
         )
-        with urllib.request.urlopen(req, timeout=TIMEOUT_S) as resp:  # noqa: S310
+        with opener.open(req, timeout=TIMEOUT_S) as resp:
             return json.load(resp)
 
     return get

@@ -4,7 +4,11 @@ Fetching is a single injected `get(path)` callable, so no test touches the netwo
 comparison and the state codec are pure.
 """
 
+import http.client
+import io
 import json
+import urllib.error
+import urllib.request
 from collections.abc import Callable
 from datetime import date
 from pathlib import Path
@@ -33,7 +37,11 @@ def _snap(**over: object) -> dict[str, Any]:
     return base
 
 
-def _api(repo_over: dict[str, dict[str, Any]] | None = None) -> Callable[[str], object]:
+def _http_error(code: int) -> urllib.error.HTTPError:
+    return urllib.error.HTTPError("https://api.github.com/x", code, "m", None, io.BytesIO())  # type: ignore[arg-type]
+
+
+def _api(repo_over: dict[str, dict[str, Any]] | None = None) -> Callable[[str], object]:  # noqa: C901
     """A fake GitHub API: every repo is healthy unless overridden per repo and key."""
     over = repo_over or {}
 
@@ -43,14 +51,22 @@ def _api(repo_over: dict[str, dict[str, Any]] | None = None) -> Callable[[str], 
         o = over.get(name, {})
         if "raise" in o:
             raise OSError("boom")
+        if "incomplete" in o:
+            raise http.client.IncompleteRead(b"x")
         tail = parts[3] if len(parts) > 3 else ""
+        if tail == "" and "gone" in o:
+            raise _http_error(404)
+        if tail == "" and "http" in o:
+            raise _http_error(o["http"])
         if tail == "":
             return {
                 "full_name": o.get("name", name),
                 "archived": o.get("archived", False),
-                "license": {"spdx_id": o.get("license", "MIT")},
+                "license": None if o.get("no_license") else {"spdx_id": o.get("license", "MIT")},
             }
         if tail == "license":
+            if o.get("no_license"):
+                raise _http_error(404)
             return {
                 "path": o.get("license_path", "LICENSE"),
                 "sha": o.get("license_sha", "a" * 40),
@@ -58,6 +74,8 @@ def _api(repo_over: dict[str, dict[str, Any]] | None = None) -> Callable[[str], 
         if path.startswith(f"/repos/{name}/releases/latest"):
             return {"tag_name": o.get("tag", "v1.0.0")}
         assert tail == "releases", path
+        if "bad_releases" in o:
+            return {"message": "not a list"}
         default = [[{"tag_name": o.get("tag", "ifcopenshell-python-0.9.0"), "draft": False}]]
         pages = o.get("pages", default)
         page = int(path.split("&page=")[1])
@@ -142,15 +160,66 @@ def test_archived_must_be_a_real_boolean() -> None:
         uw.fetch_snapshot("a/b", None, _api({"a/b": {"archived": "false"}}))
 
 
-def test_missing_licence_field_is_recorded_as_none() -> None:
-    def get(path: str) -> object:
-        if path.endswith("/license"):
-            return {"path": "LICENSE", "sha": "b" * 40}
-        if "releases" in path:
-            return {"tag_name": "v1"}
-        return {"full_name": "a/b", "archived": False, "license": None}
+def test_removed_licence_is_recorded_as_none_and_reported() -> None:
+    snap = uw.fetch_snapshot("a/b", None, _api({"a/b": {"no_license": True}}))
+    assert (snap["license"], snap["license_path"], snap["license_sha"]) == ("none", "none", "none")
+    code, report, _ = uw.run(_api({"mikedh/trimesh": {"no_license": True}}), _healthy_body(), TODAY)
+    assert code == 1
+    assert "mikedh/trimesh" in report
+    assert "licence field" in report
+    # the next run, with the same state, reports nothing
+    assert uw.run(_api({"mikedh/trimesh": {"no_license": True}}), report, TODAY)[0] == 0
 
-    assert uw.fetch_snapshot("a/b", None, get)["license"] == "none"
+
+def test_a_repo_that_is_gone_is_news_once_not_a_skip() -> None:
+    api = _api({"CadQuery/OCP": {"gone": 1}})
+    code, report, warnings = uw.run(api, _healthy_body(), TODAY)
+    assert code == 1
+    assert warnings == []
+    assert "repo gone" in report
+    assert uw.run(api, report, TODAY)[0] == 0
+
+
+def test_other_http_errors_stay_a_skip() -> None:
+    code, report, warnings = uw.run(_api({"CadQuery/OCP": {"http": 503}}), _healthy_body(), TODAY)
+    assert code == 0
+    assert any("CadQuery/OCP" in w and "503" in w for w in warnings)
+    assert "repo gone" not in report
+
+
+def test_a_prerelease_is_never_chosen() -> None:
+    pages = [
+        [
+            {"tag_name": "ifcopenshell-python-9.9.9", "draft": False, "prerelease": True},
+            {"tag_name": "ifcopenshell-python-0.9.0", "draft": False, "prerelease": False},
+        ]
+    ]
+    snap = uw.fetch_snapshot(IFC, "ifcopenshell-python-", _api({IFC: {"pages": pages}}))
+    assert snap["tag"] == "ifcopenshell-python-0.9.0"
+
+
+def test_an_incomplete_read_is_a_skip_not_a_crash() -> None:
+    code, _, warnings = uw.run(_api({"mikedh/trimesh": {"incomplete": 1}}), _healthy_body(), TODAY)
+    assert code == 0
+    assert any("mikedh/trimesh" in w for w in warnings)
+
+
+def test_a_releases_response_that_is_not_a_list_is_its_own_skip() -> None:
+    with pytest.raises(uw.SourceError, match="unexpected response"):
+        uw.fetch_snapshot(IFC, "ifcopenshell-python-", _api({IFC: {"bad_releases": 1}}))
+
+
+def test_redirects_off_api_github_com_are_refused() -> None:
+    handler = uw._SameHostRedirect()
+    req = urllib.request.Request("https://api.github.com/repos/a/b")
+    for bad in (
+        "https://evil.example/x",
+        "http://api.github.com/x",
+        "https://api.github.com.evil.example/x",
+    ):
+        assert handler.redirect_request(req, None, 301, "m", {}, bad) is None  # type: ignore[arg-type]
+    ok = handler.redirect_request(req, None, 301, "m", {}, "https://api.github.com/repositories/1")  # type: ignore[arg-type]
+    assert ok is not None
 
 
 # --- state codec --------------------------------------------------------------------------
@@ -317,3 +386,31 @@ def test_state_block_is_valid_json_inside_a_comment() -> None:
     assert block.endswith(" -->")
     payload = block.removeprefix("<!-- upstream-watch-state: ").removesuffix(" -->")
     assert json.loads(payload)["date"] == "2026-12-21"
+
+
+def test_one_failing_source_prints_a_warning_with_its_name(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("GH_TOKEN", "t")
+    monkeypatch.setattr(uw, "_http_get", lambda token: _api({"mikedh/trimesh": {"raise": 1}}))
+    prev = tmp_path / "prev.md"
+    prev.write_text("")
+    code = uw.main(["--prev-body", str(prev), "--report", str(tmp_path / "r.md")])
+    out = capsys.readouterr().out
+    assert code == 1
+    assert any(ln.startswith("::warning::") and "mikedh/trimesh" in ln for ln in out.splitlines())
+    assert "::error::" not in out
+
+
+def test_all_sources_failing_prints_errors_and_exits_2(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("GH_TOKEN", "t")
+    monkeypatch.setattr(uw, "_http_get", lambda token: _api({r: {"raise": 1} for r in REPOS}))
+    prev = tmp_path / "prev.md"
+    prev.write_text("")
+    code = uw.main(["--prev-body", str(prev), "--report", str(tmp_path / "r.md")])
+    out = capsys.readouterr().out
+    assert code == 2
+    assert "::error::" in out
+    assert "::warning::" not in out
