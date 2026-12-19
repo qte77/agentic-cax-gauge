@@ -29,7 +29,7 @@
   .label { padding: 8px 12px; border-left: 4px solid var(--data-caution); background: var(--surface); }
   .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
            padding: 8px 12px; margin: 10px 0; }
-  .legend { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; }
   /* The checkbox is invisible but covers its whole label, so the tap target is the label (44px tall). */
   .legend label { position: relative; display: inline-flex; align-items: center; gap: 6px;
                   min-height: 44px; padding: 0 8px; cursor: pointer; }
@@ -37,7 +37,7 @@
                   opacity: 0; cursor: pointer; }
   .legend input:not(:checked) + .swatch { opacity: 0.25; }
   .legend input:focus-visible + .swatch { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .swatch { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--text); }
+  .swatch { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--text); }
   #net { width: 100%; height: 70vh; min-height: 360px; background: var(--bg);
          border: 1px solid var(--border); border-radius: 6px; }
   #detail { min-height: 4.5em; }
@@ -86,6 +86,8 @@ Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
   var netEl = document.getElementById("net");
   var legendEl = document.getElementById("legend");
   var detailEl = document.getElementById("detail");
+  // Canvas labels are drawn at this size on screen whatever the zoom or the viewport.
+  var LABEL_PX = 14;
 
   function fail(msg) {
     errorEl.textContent = msg;
@@ -115,6 +117,21 @@ Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
       var i = sections.indexOf(section);
       return css("--sec-" + ((i < 0 ? 0 : i) % 8));
     }
+    // vis sizes fonts in canvas units, so divide by the zoom to keep a fixed size on screen.
+    function labelSize() {
+      return LABEL_PX / (network ? network.getScale() : 1);
+    }
+    function relabel() {
+      var size = labelSize();
+      nodes.update(graph.nodes.filter(function (n) { return n.kind === "section"; })
+        .map(function (n) { return { id: n.id, font: { size: size } }; }));
+    }
+    // What vis holds now, not what relabel meant: `make release_smoke` reads this.
+    function reportLabelPx() {
+      var sec = nodes.get().filter(function (n) { return n.label !== ""; })[0];
+      netEl.dataset.labelPx = String(Math.round(sec.font.size * network.getScale() * 10) / 10);
+    }
+    var network = null;
     function build() {
       var ink = css("--text");
       nodes.clear();
@@ -122,11 +139,12 @@ Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
       graph.nodes.forEach(function (n) {
         var isSection = n.kind === "section";
         nodes.add({
-          id: n.id, label: isSection ? n.label : "", hidden: !!hidden[n.section],
+          id: n.id, label: isSection ? n.section : "", hidden: !!hidden[n.section],
           shape: "dot", size: isSection ? 22 : 7,
           color: { background: colour(n.section), border: ink,
                    highlight: { background: colour(n.section), border: ink } },
-          font: { color: ink, size: 14, face: "Inter, system-ui, sans-serif" },
+          font: { color: ink, size: labelSize(), face: "Inter, system-ui, sans-serif",
+                  strokeWidth: 3, strokeColor: css("--bg") },
           borderWidth: isSection ? 2 : 1
         });
       });
@@ -141,10 +159,22 @@ Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
     }
     build();
 
-    var network = new vis.Network(netEl, { nodes: nodes, edges: edges }, {
+    network = new vis.Network(netEl, { nodes: nodes, edges: edges }, {
       physics: { solver: "forceAtlas2Based", stabilization: { iterations: 150 } },
       interaction: { hover: false, tooltipDelay: 0 },
       edges: { smooth: false }
+    });
+
+    // The first fit shrinks the whole graph; labels follow the zoom from then on.
+    network.once("stabilizationIterationsDone", function () {
+      network.fit();
+      relabel();
+      network.on("zoom", relabel);
+      network.on("afterDrawing", reportLabelPx);
+    });
+    var names = {};
+    graph.nodes.forEach(function (n) {
+      if (n.kind === "section") { names[n.section] = n.label.replace(/`/g, ""); }
     });
 
     sections.forEach(function (s) {
@@ -159,7 +189,7 @@ Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
       var sw = document.createElement("span");
       sw.className = "swatch"; sw.style.background = colour(s);
       l.appendChild(cb); l.appendChild(sw);
-      l.appendChild(document.createTextNode(" " + s));
+      l.appendChild(document.createTextNode(names[s]));
       legendEl.appendChild(l);
     });
 

@@ -9,7 +9,7 @@ Patchright's isolated world shares with the page; page-script globals are never 
 
 Prints one JSON object: `{"cells": [{"cell", "page", "error", "console_errors",
 "page_errors", "network_failures", "scroll_width", "client_width", "images", "targets",
-"orbits", "screenshot"}, ...]}`.
+"orbits", "graph", "screenshot"}, ...]}`.
 """
 
 import json
@@ -56,6 +56,21 @@ _ORBITS = """async () => {
 }"""
 
 
+# The landscape graph page sets `#net[data-label-px]` (its section labels' size on screen) once
+# the layout has settled; read DOM attributes only. `null` = the page has no graph canvas.
+_GRAPH = """async () => {
+  const net = document.getElementById("net");
+  if (!net) return null;
+  for (let i = 0; i < 150 && !net.dataset.labelPx; i++) {
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  return {
+    label_px: net.dataset.labelPx ? parseFloat(net.dataset.labelPx) : null,
+    legend: [...document.querySelectorAll("#legend label")].map((l) => l.textContent.trim()),
+  };
+}"""
+
+
 def _slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
@@ -76,7 +91,15 @@ def _load(cell: dict[str, Any], page: str, config: dict[str, Any]) -> dict[str, 
             session.page.on("pageerror", lambda exc: page_errors.append(str(exc)))
             result.update(session.page.evaluate(_MEASURE))
             result["orbits"] = session.page.evaluate(_ORBITS)
+            result["graph"] = session.page.evaluate(_GRAPH)
             session.page.screenshot(path=shot, full_page=True)
+            if result["graph"] is not None:
+                # A real wheel zoom out, which must not shrink the labels.
+                session.page.hover("#net")
+                for _ in range(5):
+                    session.page.mouse.wheel(0, 300)
+                session.page.wait_for_timeout(500)
+                result["graph"]["zoomed_label_px"] = session.page.evaluate(_GRAPH)["label_px"]
             result["console_errors"] = [str(e) for e in session.console_errors]
             result["network_failures"] = [str(f) for f in session.network_failures]
     except Exception as exc:  # a failed launch or navigation is a result, not a crash
