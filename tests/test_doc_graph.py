@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+# isort: split
 import build_doc_graph as g
 
 ROOT = Path(__file__).resolve().parent.parent
