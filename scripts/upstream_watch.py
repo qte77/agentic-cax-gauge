@@ -256,7 +256,7 @@ def _render(
             f"| `{s['name']}` | `{s['tag']}` | `{s['license']}` | "
             f"`{s['license_path']}` `{s['license_sha'][:7]}` | {s['archived']} |"
         )
-    lines += ["", "Green means the watch ran, not that the upstream is safe to adopt."]
+    lines += ["", GREEN_LINE]
     return "\n".join(lines) + "\n\n" + encode_state(today, state) + "\n"
 
 
@@ -308,15 +308,34 @@ class _SameHostRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+GREEN_LINE = "Green means the watch ran, not that the upstream is safe to adopt."
+
+
+def _section(lines: list[str], heading: str) -> list[str]:
+    if heading not in lines:
+        return []
+    out: list[str] = []
+    for ln in lines[lines.index(heading) + 1 :]:
+        if ln.startswith("## "):
+            break
+        out.append(ln)
+    return out
+
+
 def news_comment(report: str) -> str:
-    """The comment for a run with news: its date line and the News section, no state."""
+    """The comment for a run with news: date line, News, a skip count, the green caveat.
+
+    The state block and the values table stay in the issue body.
+    """
     lines = report.splitlines()
-    out = lines[:1]
-    if "## News" in lines:
-        for ln in lines[lines.index("## News") + 1 :]:
-            if ln.startswith("## "):
-                break
-            out.append(ln)
+    out = [*lines[:1], *_section(lines, "## News")]
+    skipped = [ln for ln in _section(lines, "## Skipped (old state kept)") if ln.startswith("- ")]
+    if skipped:
+        out += [
+            "",
+            f"{len(skipped)} source(s) skipped this run (old state kept); see the issue body.",
+        ]
+    out += ["", GREEN_LINE]
     return "\n".join(out).strip() + "\n"
 
 

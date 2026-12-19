@@ -472,11 +472,35 @@ def test_a_failed_run_writes_no_comment(tmp_path: Path, monkeypatch: pytest.Monk
     assert not (tmp_path / "comment.md").exists()
 
 
+def test_a_news_run_with_a_skipped_source_says_so_in_the_comment(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    api = _api({"mikedh/trimesh": {"raise": 1}, "CadQuery/OCP": {"tag": "9"}})
+    assert _main_with(tmp_path, monkeypatch, api, _healthy_body()) == 1
+    comment = (tmp_path / "comment.md").read_text()
+    assert "1 source(s) skipped this run (old state kept); see the issue body." in comment
+    assert "Green means the watch ran, not that the upstream is safe to adopt." in comment
+
+
+def test_a_news_run_without_a_skip_has_no_skip_line(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    api = _api({"CadQuery/OCP": {"tag": "9"}})
+    assert _main_with(tmp_path, monkeypatch, api, _healthy_body()) == 1
+    comment = (tmp_path / "comment.md").read_text()
+    assert "skipped" not in comment
+    assert "Green means the watch ran" in comment
+
+
 def test_workflow_posts_one_comment_only_on_news() -> None:
     text = WORKFLOW.read_text()
     assert text.count("gh issue comment") == 1
-    step = text[text.index("- name: Comment") :]
+    run_step, step = text.split("- name: Comment")
+    assert "--report /tmp/report.md --comment /tmp/comment.md" in run_step
     assert "if: steps.watch.outputs.code == '1'" in step.split("run:")[0]
-    assert "--body-file /tmp/comment.md" in step
+    assert 'gh issue comment "$PREV_NUM" --body-file /tmp/comment.md' in step
+    assert 'if [ -n "$PREV_NUM" ] && [ "$PREV_STATE" = "OPEN" ]; then' in step
+    assert "PREV_NUM: ${{ steps.prev.outputs.num }}" in step
+    assert "PREV_STATE: ${{ steps.prev.outputs.state }}" in step
     assert "issues: write" in text
     assert text.count("write") == 1  # no other write permission
