@@ -173,6 +173,41 @@ def test_a_too_small_orbit_frame_on_a_phone_is_a_tap_target_finding(tmp_path: Pa
     assert any("300x30" in f for f in _findings(cells))
 
 
+def _graph(label_px: float | None, legend: list[str]) -> dict[str, object]:
+    return {"label_px": label_px, "legend": legend}
+
+
+_NAMED = ["3.1 Backend decision", "3.2 Adjacent projects"]
+
+
+def test_a_readable_named_graph_is_clean(tmp_path: Path):
+    graph = _graph(14.0, _NAMED)
+    cells = _replace(_clean(tmp_path), _cell(DESKTOP, "index.html", tmp_path, graph=graph))
+    assert _findings(cells) == []
+
+
+@pytest.mark.parametrize("px", [6.2, 11.9, None])
+def test_graph_labels_under_the_minimum_size_are_a_finding(tmp_path: Path, px: float | None):
+    cells = _replace(
+        _clean(tmp_path), _cell(PHONE, "index.html", tmp_path, graph=_graph(px, _NAMED))
+    )
+    found = _findings(cells)
+    assert any("graph label" in f and "iPhone 13" in f for f in found)
+
+
+def test_a_graph_legend_with_only_section_numbers_is_a_finding(tmp_path: Path):
+    graph = _graph(14.0, ["3.1", "3.2 Adjacent projects"])
+    cells = _replace(_clean(tmp_path), _cell(DESKTOP, "index.html", tmp_path, graph=graph))
+    assert any("legend" in f and "'3.1'" in f for f in _findings(cells))
+
+
+def test_a_graph_with_an_empty_legend_is_a_finding(tmp_path: Path):
+    cells = _replace(
+        _clean(tmp_path), _cell(DESKTOP, "index.html", tmp_path, graph=_graph(14.0, []))
+    )
+    assert any("legend" in f for f in _findings(cells))
+
+
 def test_a_matrix_cell_missing_from_the_output_is_a_finding(tmp_path: Path):
     cells = [c for c in _clean(tmp_path) if c["cell"] != PHONE.name or c["page"] != "index.html"]
 

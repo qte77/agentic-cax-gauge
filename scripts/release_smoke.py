@@ -42,6 +42,7 @@ from caxgauge.verify.substrate import POLYFETCH_ENV, polyfetch_dir
 ROOT = Path(__file__).resolve().parent.parent
 PROBE = Path(__file__).resolve().parent / "release_smoke_probe.py"
 TOUCH_MIN_PX = 44
+GRAPH_LABEL_MIN_PX = 12
 LOAD_TIMEOUT_S = 30.0
 _STARTUP_BUDGET_S = 60.0
 
@@ -106,11 +107,30 @@ def _check_cell(
         found.append(f"horizontal overflow: page is {scroll}px wide in a {client}px viewport")
     found += _check_images(expected_images, result.get("images") or [])
     found += _check_orbits(orbit, result.get("orbits") or [])
+    if result.get("graph") is not None:
+        found += _check_graph(result["graph"])
     if cell.touch:
         found += _check_targets(result.get("targets") or [])
     shot = result.get("screenshot")
     if not shot or not Path(shot).is_file() or Path(shot).stat().st_size == 0:
         found.append("screenshot not written")
+    return found
+
+
+def _check_graph(graph: Mapping[str, Any]) -> list[str]:
+    """The landscape graph page: canvas labels drawn big enough, legend entries named."""
+    found: list[str] = []
+    px = graph.get("label_px")
+    if not isinstance(px, int | float) or px < GRAPH_LABEL_MIN_PX:
+        found.append(f"graph label is {px!r} screen px, under {GRAPH_LABEL_MIN_PX}")
+    legend = [str(t).strip() for t in graph.get("legend") or ()]
+    if not legend:
+        found.append("graph legend is empty")
+    found += [
+        f"graph legend entry {t!r} shows a section number and no name"
+        for t in legend
+        if re.fullmatch(r"[\d.]+", t)
+    ]
     return found
 
 

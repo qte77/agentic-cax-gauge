@@ -8,6 +8,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **The landscape graph page is readable (owner 2026-12-19).** Section labels on the canvas
+  keep a 14 px size on screen at any zoom and viewport (they were about 6 px after the first fit),
+  now showing the section number; the legend names each section next to its number, taken from
+  the data. `make release_smoke` fails on graph labels under 12 px or a legend entry that is only
+  a number.
 - **The upstream watch comments its news (WATCH, owner 2026-12-19).** A run with news still
   rewrites the report issue's body, which holds the state, and now also posts one comment
   with that run's news (`--comment`), which reaches the issue's subscribers and keeps a history. A
