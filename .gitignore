@@ -42,6 +42,9 @@ htmlcov/
 # ...except test fixtures, which are small, deliberate and version-controlled
 # (the preflight test set — docs/plans/003-scaffold-and-preflight.md).
 !tests/fixtures/**
+# ...and the published sample reports' orbit meshes: Pages deploys the committed site/ only,
+# and each orbit loads the `mesh.stl` beside its report (byte copies of `make site`'s inputs).
+!site/*/mesh.stl
 
 # Render + report output (multi-view captures, turntable video, review artifacts)
 renders/
