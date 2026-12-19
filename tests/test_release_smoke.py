@@ -13,6 +13,8 @@ import pytest
 
 # isort: split
 import release_smoke as smoke
+
+# isort: split
 from caxgauge.verify.substrate import POLYFETCH_ENV
 
 DESKTOP = smoke.Cell("desktop 1280x800", device=None, viewport=(1280, 800), touch=False)
