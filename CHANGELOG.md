@@ -19,6 +19,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   on the so101 report and counts an orbit frame as a tap target. It draws in Chromium on 7
   presets (`make release_smoke`), on the so101 sample only (the other three are not smoked);
   drag, zoom and touch scrolling are not covered by a test.
+- **Graph data build (plan 005 row G1a).** `make graph` runs `scripts/build_doc_graph.py`, which reads the landscape docs' Entry index and writes `site/graph/doc-graph.json`: one node per index row (section, date and rank verbatim) and per section 3.1-3.8, entry-to-section edges, and section-to-section edges weighted by the count of `§3.x` mentions outside table rows. A test fails when the committed JSON differs from a fresh build, so rerun `make graph` after editing the landscape docs.
 - **The IFC extractor and its `bench/run.sh` wiring (plan §5 BENCH-MEP, PR B).**
   `bench/ifc_facts.py` measures an IFC model into the facts `bench/ifc_checks.py` decides, in
   millimetres whatever the file's unit: elements with their systems and body centres, ports,
