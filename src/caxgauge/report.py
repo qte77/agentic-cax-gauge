@@ -7,6 +7,7 @@ render, so there is nothing for a human to decide on). There is no `pass` and ne
 `report.html` for the human.
 """
 
+import hashlib
 import html
 import json
 import os
@@ -36,6 +37,7 @@ class Report(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     mesh: Path
+    mesh_sha256: str | None = None
     verdict: Verdict
     checks: tuple[CheckResult, ...]
     views: tuple[RenderedView, ...]
@@ -64,6 +66,9 @@ def build_report(
     `source` is the part's design script, shown beside the renders so the human can compare
     intent with result. It informs the review only: it is never a check and never gates.
     """
+    # Hashed after preflight and render read the same path: a file identity only, it says nothing
+    # about whether the part is right.
+    mesh_sha256 = hashlib.sha256(mesh.read_bytes()).hexdigest() if mesh.is_file() else None
     checks = (
         *preflight.checks,
         CheckResult(name="browser_load", status=browser.status, detail=browser.detail),
@@ -77,6 +82,7 @@ def build_report(
         verdict = "preflight-only"
     return Report(
         mesh=mesh,
+        mesh_sha256=mesh_sha256,
         verdict=verdict,
         checks=checks,
         views=render.views,
@@ -115,6 +121,7 @@ def _rel(path: Path, out_dir: Path) -> str:
 def _as_json(report: Report, out_dir: Path) -> dict[str, object]:
     return {
         "mesh": report.mesh.as_posix(),
+        "mesh_sha256": report.mesh_sha256,
         "verdict": report.verdict,
         "label": NECESSARY_NOT_SUFFICIENT,
         "checks": [
@@ -124,6 +131,13 @@ def _as_json(report: Report, out_dir: Path) -> dict[str, object]:
         "views": [{"name": v.name, "path": _rel(v.path, out_dir)} for v in report.views],
         "source": report.source.as_posix() if report.source else None,
     }
+
+
+def _hash_html(sha256: str | None) -> str:
+    value = f"<code>{sha256}</code>" if sha256 else "not available"
+    return (
+        f'<p class="hash">Mesh SHA-256: {value} (identifies the file, not a correctness claim)</p>'
+    )
 
 
 _BRAND_CSS = Path(__file__).parent / "brand" / "eyerest.css"
@@ -159,6 +173,7 @@ h1 { overflow-wrap: anywhere; }
                   color: var(--status-preflight-only-fg); }
 .label, .norender { padding: 8px 12px; border-left: 4px solid var(--data-caution);
                     background: var(--surface); }
+.hash { overflow-wrap: anywhere; color: var(--text-muted); }
 .norender { border-color: var(--data-negative); font-weight: 600; }
 .checks { overflow-x: auto; }
 table { border-collapse: collapse; margin: 12px 0; }
@@ -251,6 +266,7 @@ def _as_html(report: Report, out_dir: Path, *, orbit: bool = False) -> str:
         f"<title>caxgauge: {esc(report.mesh.name)}</title>"
         f"{_style_elements(orbit)}</head><body>"
         f"<h1>{esc(report.mesh.name)}</h1>"
+        f"{_hash_html(report.mesh_sha256)}"
         f'<p class="verdict {report.verdict}">Verdict: {report.verdict}</p>'
         f'<p class="label">{esc(NECESSARY_NOT_SUFFICIENT)}</p>{norender}'
         f'<div class="views">{views}</div>{_orbit_html() if orbit else ""}'

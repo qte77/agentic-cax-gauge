@@ -1,5 +1,6 @@
 """Report: one human review artifact per part (plan §7.1 wave 3). Green is never "verified"."""
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -248,3 +249,45 @@ def test_orbit_mesh_url_resolves_from_the_viewer_page_to_the_copied_mesh(tmp_pat
     resolved = urllib.parse.urljoin(f"http://x/{page.path}", mesh_ref)
     assert resolved == "http://x/mesh.stl"
     assert (out / "mesh.stl").is_file()
+
+
+# MARK: mesh SHA-256 (file identity, never a correctness claim)
+
+
+def _sha(mesh: Path) -> str:
+    return hashlib.sha256(mesh.read_bytes()).hexdigest()
+
+
+def test_hash_in_json_and_html_equals_the_sha256_of_the_mesh_bytes(tmp_path: Path):
+    mesh = _mesh_file(tmp_path)
+    report = build_report(mesh, _ALL_PASS, _BROWSER_OK, _render(tmp_path))
+    json_path, html_path = write_report(report, tmp_path / "out")
+    expected = _sha(mesh)
+    assert json.loads(json_path.read_text())["mesh_sha256"] == expected
+    assert expected in html_path.read_text()
+
+
+def test_changing_one_byte_changes_the_hash(tmp_path: Path):
+    mesh = _mesh_file(tmp_path)
+    before = build_report(mesh, _ALL_PASS, _BROWSER_OK, _render(tmp_path))
+    data = bytearray(mesh.read_bytes())
+    data[-2] ^= 0x01
+    mesh.write_bytes(bytes(data))
+    after = build_report(mesh, _ALL_PASS, _BROWSER_OK, _render(tmp_path))
+    assert before.mesh_sha256 != after.mesh_sha256
+    assert after.mesh_sha256 == _sha(mesh)
+
+
+def test_html_labels_the_hash_as_file_identity_only(tmp_path: Path):
+    report = build_report(_mesh_file(tmp_path), _ALL_PASS, _BROWSER_OK, _render(tmp_path))
+    text = write_report(report, tmp_path / "out")[1].read_text()
+    assert "SHA-256" in text
+    assert "not a correctness" in text
+    assert "verified" not in text.lower()
+
+
+def test_an_unreadable_mesh_path_records_no_hash_rather_than_a_fake_one(tmp_path: Path):
+    report = build_report(MESH, _ALL_PASS, _BROWSER_OK, _render(tmp_path))
+    json_path, html_path = write_report(report, tmp_path)
+    assert json.loads(json_path.read_text())["mesh_sha256"] is None
+    assert "not available" in html_path.read_text()

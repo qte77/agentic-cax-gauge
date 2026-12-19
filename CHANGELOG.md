@@ -8,6 +8,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **The checked mesh's SHA-256 in the report (plan 001 HASH).** `report.json` has
+  `mesh_sha256` and `report.html` shows it beside the mesh name, labelled as file identity, not a
+  correctness claim. It is `null` ("not available") when the mesh path is not a file.
+
 - **A landscape graph page (plan 005 G1b).** `site/graph/index.html` draws `doc-graph.json`
   (entries as small dots, sections as large ones, `§3.x` mentions as dashed lines) with vis-network
   9.1.6 vendored under `site/graph/vendor/` (Apache-2.0 or MIT; header kept; no CDN). It follows
