@@ -120,9 +120,10 @@ def _check_cell(
 def _check_graph(graph: Mapping[str, Any]) -> list[str]:
     """The landscape graph page: canvas labels drawn big enough, legend entries named."""
     found: list[str] = []
-    px = graph.get("label_px")
-    if not isinstance(px, int | float) or px < GRAPH_LABEL_MIN_PX:
-        found.append(f"graph label is {px!r} screen px, under {GRAPH_LABEL_MIN_PX}")
+    for key, when in (("label_px", ""), ("zoomed_label_px", " zoomed out")):
+        px = graph.get(key)
+        if not isinstance(px, int | float) or px < GRAPH_LABEL_MIN_PX:
+            found.append(f"graph label{when} is {px!r} screen px, under {GRAPH_LABEL_MIN_PX}")
     legend = [str(t).strip() for t in graph.get("legend") or ()]
     if not legend:
         found.append("graph legend is empty")

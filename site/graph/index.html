@@ -125,7 +125,11 @@ Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
       var size = labelSize();
       nodes.update(graph.nodes.filter(function (n) { return n.kind === "section"; })
         .map(function (n) { return { id: n.id, font: { size: size } }; }));
-      netEl.dataset.labelPx = String(Math.round(size * network.getScale() * 10) / 10);
+    }
+    // What vis holds now, not what relabel meant: `make release_smoke` reads this.
+    function reportLabelPx() {
+      var sec = nodes.get().filter(function (n) { return n.label !== ""; })[0];
+      netEl.dataset.labelPx = String(Math.round(sec.font.size * network.getScale() * 10) / 10);
     }
     var network = null;
     function build() {
@@ -166,6 +170,7 @@ Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
       network.fit();
       relabel();
       network.on("zoom", relabel);
+      network.on("afterDrawing", reportLabelPx);
     });
     var names = {};
     graph.nodes.forEach(function (n) {
