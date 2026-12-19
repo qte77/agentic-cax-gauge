@@ -148,6 +148,11 @@ Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
   }
 
   function draw(graph) {
+    var names = {};
+    graph.nodes.forEach(function (n) {
+      if (n.kind === "section") { names[n.section] = n.label.replace(/`/g, ""); }
+    });
+    renderList(graph, names);  // first, so it shows even if the library fails
     if (typeof vis === "undefined") { fail("The graph library did not load."); return; }
     var sections = graph.nodes.filter(function (n) { return n.kind === "section"; })
       .map(function (n) { return n.section; }).sort();
@@ -209,11 +214,6 @@ Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
       relabel();
       network.on("zoom", relabel);
     });
-    var names = {};
-    graph.nodes.forEach(function (n) {
-      if (n.kind === "section") { names[n.section] = n.label.replace(/`/g, ""); }
-    });
-
     sections.forEach(function (s) {
       var l = document.createElement("label");
       var cb = document.createElement("input");
@@ -232,7 +232,6 @@ Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
 
     var byId = {};
     graph.nodes.forEach(function (n) { byId[n.id] = n; });
-    renderList(graph, names);
     network.on("click", function (p) {
       var n = p.nodes.length ? byId[p.nodes[0]] : null;
       detailEl.textContent = "";
