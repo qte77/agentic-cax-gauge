@@ -8,6 +8,17 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **`caxgauge check --orbit`: an interactive orbit in the report (plan §5 ORBIT).** Copies the
+  packaged viewer and the mesh beside `report.html` and embeds the viewer in an `<iframe>`,
+  labelled as an aid; it shows no verdict and no check results, and the four PNGs, the verdict
+  and `report.json` are unchanged. Off by default, because the viewer is 2.1 MB. The viewer
+  gets an `?orbit=1` mode (drag to rotate about Z, wheel or pinch to zoom, double-click to
+  reset; own pointer code, no extra vendored file; renders on interaction only). The embed
+  needs HTTP: from `file://` the report says it shows the four views only. Its CSS is
+  `_ORBIT_STYLE`. `make site` passes `--orbit`; `release_smoke` now requires one drawn orbit
+  on the so101 report and counts an orbit frame as a tap target. It draws in Chromium on 7
+  presets (`make release_smoke`), on the so101 sample only (the other three are not smoked);
+  drag, zoom and touch scrolling are not covered by a test.
 - **A weekly upstream release watch (plan §5 WATCH, #150).** `scripts/upstream_watch.py`
   (stdlib only) reads the newest release tag, the licence field, the licence file's path and
   git SHA, the archived flag and the canonical name of build123d, OCP, CadQuery, trimesh and
@@ -19,9 +30,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   `::warning::` and keeps its old state; a removed licence file and a repo that is gone (404)
   are news, not skips; releases that are drafts or prereleases are never chosen, and
   redirects away from `api.github.com` are refused. No AI model. Nothing has run yet.
-
 - **Graph data build (plan 005 row G1a).** `make graph` runs `scripts/build_doc_graph.py`, which reads the landscape docs' Entry index and writes `site/graph/doc-graph.json`: one node per index row (section, date and rank verbatim) and per section 3.1-3.8, entry-to-section edges, and section-to-section edges weighted by the count of `§3.x` mentions outside table rows. A test fails when the committed JSON differs from a fresh build, so rerun `make graph` after editing the landscape docs.
-
 - **The IFC extractor and its `bench/run.sh` wiring (plan §5 BENCH-MEP, PR B).**
   `bench/ifc_facts.py` measures an IFC model into the facts `bench/ifc_checks.py` decides, in
   millimetres whatever the file's unit: elements with their systems and body centres, ports,

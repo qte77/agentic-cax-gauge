@@ -67,6 +67,11 @@ def _parser() -> argparse.ArgumentParser:
         help="Design script shown beside the renders for comparison (not checked).",
     )
     check.add_argument("--out", type=Path, help="Report directory (default: reports/<stem>).")
+    check.add_argument(
+        "--orbit",
+        action="store_true",
+        help="Embed an interactive orbit (copies the 2.1 MB viewer and the mesh into --out).",
+    )
     check.add_argument("--no-render", action="store_true", help="Skip browser + render.")
     return parser
 
@@ -94,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
         render = render_views(mesh, out)
 
     report = build_report(mesh, checked, browser, render, source=args.source)
-    _, html_path = write_report(report, out)
+    _, html_path = write_report(report, out, orbit=args.orbit)
 
     print(f"verdict: {report.verdict}")
     print(NECESSARY_NOT_SUFFICIENT)

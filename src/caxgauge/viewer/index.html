@@ -33,6 +33,8 @@
     white-space: pre;
   }
   #label[hidden] { display: none; }
+  /* Orbit mode: one finger drags the camera instead of scrolling the page. */
+  body[data-orbit] canvas { touch-action: none; cursor: grab; }
 </style>
 <script type="importmap">
 {
@@ -56,6 +58,9 @@ import { STLLoader } from 'three/addons/loaders/STLLoader.js';
  *   ?mesh=<url>   required — STL to load (binary or ASCII)
  *   ?view=<name>  optional — one of front|iso|top|right, default iso
  *   ?w=, ?h=      optional — canvas size in px, default 800x600
+ *   ?orbit=1      optional — interactive orbit for a human (an aid, never a check): the
+ *                 canvas fills the window, drag rotates, wheel/pinch zooms, double-click
+ *                 resets. Renders on interaction only; ?view= sets the starting camera.
  *
  * Success: document.body.dataset.state === "rendered", one render() call,
  * no animation loop (deterministic output for headless screenshot capture).
@@ -124,7 +129,7 @@ function parseParams() {
     fail(`viewer: invalid canvas size ${width}x${height}`);
   }
 
-  return { mesh, viewName, width, height };
+  return { mesh, viewName, width, height, orbit: params.get('orbit') === '1' };
 }
 
 async function loadGeometry(meshUrl) {
@@ -272,13 +277,140 @@ function showLabel(viewName, bbox) {
     `view=${viewName}\n` + `bbox (mm): ${size.x.toFixed(1)} x ${size.y.toFixed(1)} x ${size.z.toFixed(1)}`;
 }
 
+const ORBIT_ROTATE_RAD_PER_PX = 0.01;
+const ORBIT_ZOOM_PER_WHEEL_PX = 0.001;
+const ORBIT_ZOOM_MIN = 0.2;
+const ORBIT_ZOOM_MAX = 40;
+const ORBIT_PITCH_LIMIT = Math.PI / 2 - 0.02;
+
+/**
+ * Interactive orbit around the bbox centre, Z-up like the presets. The camera stays
+ * orthographic; its frustum is sized from the bounding sphere so the part fits from any
+ * angle. Renders only when the user acts (no animation loop). Not a check: it never sets
+ * the success/failure markers beyond the one the static path also sets.
+ */
+function startOrbit(renderer, scene, bbox, preset) {
+  const center = new THREE.Vector3();
+  bbox.getCenter(center);
+  const radius = bbox.min.distanceTo(bbox.max) / 2 || 1;
+  const distance = radius * 4;
+  // Clamped like a drag: view=top starts at pitch pi/2, where lookAt with up=Z is degenerate.
+  const home = {
+    azimuth: Math.atan2(preset.dir.y, preset.dir.x),
+    pitch: THREE.MathUtils.clamp(
+      Math.asin(THREE.MathUtils.clamp(preset.dir.z, -1, 1)),
+      -ORBIT_PITCH_LIMIT,
+      ORBIT_PITCH_LIMIT,
+    ),
+  };
+  let { azimuth, pitch } = home;
+  let zoom = 1;
+
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, distance * 2 + radius);
+  camera.up.set(0, 0, 1);
+
+  function place() {
+    const cp = Math.cos(pitch);
+    camera.position.set(
+      center.x + distance * cp * Math.cos(azimuth),
+      center.y + distance * cp * Math.sin(azimuth),
+      center.z + distance * Math.sin(pitch),
+    );
+    camera.lookAt(center);
+    const aspect = renderer.domElement.clientWidth / Math.max(renderer.domElement.clientHeight, 1);
+    const half = radius * MARGIN_FACTOR;
+    const halfW = aspect >= 1 ? half * aspect : half;
+    const halfH = aspect >= 1 ? half : half / aspect;
+    camera.left = -halfW;
+    camera.right = halfW;
+    camera.top = halfH;
+    camera.bottom = -halfH;
+    camera.zoom = zoom;
+    camera.near = Math.max(0.01, distance - radius * 1.1);
+    camera.far = distance + radius * 1.1;
+    camera.updateProjectionMatrix();
+  }
+
+  let queued = false;
+  function draw() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      place();
+      renderer.render(scene, camera);
+    });
+  }
+
+  function resize() {
+    renderer.setSize(window.innerWidth, window.innerHeight, true);
+    draw();
+  }
+  window.addEventListener('resize', resize);
+
+  const canvas = renderer.domElement;
+  const pointers = new Map();
+  let pinch = 0;
+  const spread = () => {
+    const [a, b] = [...pointers.values()];
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  };
+  const setZoom = (z) => {
+    zoom = THREE.MathUtils.clamp(z, ORBIT_ZOOM_MIN, ORBIT_ZOOM_MAX);
+  };
+
+  canvas.addEventListener('pointerdown', (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) pinch = spread();
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const last = pointers.get(e.pointerId);
+    if (!last) return;
+    const dx = e.clientX - last.x;
+    const dy = e.clientY - last.y;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      azimuth -= dx * ORBIT_ROTATE_RAD_PER_PX;
+      pitch = THREE.MathUtils.clamp(pitch + dy * ORBIT_ROTATE_RAD_PER_PX, -ORBIT_PITCH_LIMIT, ORBIT_PITCH_LIMIT);
+    } else if (pointers.size === 2) {
+      const now = spread();
+      if (pinch > 0 && now > 0) setZoom(zoom * (now / pinch));
+      pinch = now;
+    }
+    draw();
+  });
+  const release = (e) => {
+    pointers.delete(e.pointerId);
+    pinch = pointers.size === 2 ? spread() : 0;
+  };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault();
+      setZoom(zoom * Math.exp(-e.deltaY * ORBIT_ZOOM_PER_WHEEL_PX));
+      draw();
+    },
+    { passive: false },
+  );
+  canvas.addEventListener('dblclick', () => {
+    ({ azimuth, pitch } = home);
+    zoom = 1;
+    draw();
+  });
+
+  place();
+  renderer.render(scene, camera);
+}
+
 async function main() {
-  const { mesh, viewName, width, height } = parseParams();
+  const { mesh, viewName, width, height, orbit } = parseParams();
   const geometry = await loadGeometry(mesh);
   const bbox = geometry.boundingBox;
 
   const preset = VIEW_PRESETS[viewName];
-  const camera = frameCamera(bbox, preset.dir, preset.up, width / height);
   const scene = buildScene(geometry);
 
   const canvas = document.createElement('canvas');
@@ -289,8 +421,16 @@ async function main() {
     preserveDrawingBuffer: true,
   });
   renderer.setPixelRatio(1); // deterministic pixels regardless of host devicePixelRatio
-  renderer.setSize(width, height, true);
-  renderer.render(scene, camera); // once — no animation loop
+
+  if (orbit) {
+    document.body.dataset.orbit = '';
+    renderer.setSize(window.innerWidth, window.innerHeight, true);
+    startOrbit(renderer, scene, bbox, preset);
+  } else {
+    const camera = frameCamera(bbox, preset.dir, preset.up, width / height);
+    renderer.setSize(width, height, true);
+    renderer.render(scene, camera); // once — no animation loop
+  }
 
   showLabel(viewName, bbox);
   document.body.dataset.state = 'rendered';

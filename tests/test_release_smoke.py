@@ -11,13 +11,17 @@ from pathlib import Path
 
 import pytest
 
+# isort: split
 import release_smoke as smoke
+
+# isort: split
 from caxgauge.verify.substrate import POLYFETCH_ENV
 
 DESKTOP = smoke.Cell("desktop 1280x800", device=None, viewport=(1280, 800), touch=False)
 PHONE = smoke.Cell("iPhone 13", device="iPhone 13", viewport=None, touch=True)
 MATRIX = (DESKTOP, PHONE)
 PAGES = {"index.html": 0, "report.html": 4}
+ORBIT_PAGES = {"report.html"}
 
 
 def _cell(cell: smoke.Cell, page: str, tmp_path: Path, **over: object) -> dict[str, object]:
@@ -35,6 +39,9 @@ def _cell(cell: smoke.Cell, page: str, tmp_path: Path, **over: object) -> dict[s
         "client_width": 390,
         "images": images,
         "targets": [],
+        "orbits": [{"src": "viewer/index.html?mesh=../mesh.stl&orbit=1", "state": "rendered"}]
+        if page in ORBIT_PAGES
+        else [],
         "screenshot": str(shot),
     }
     return {**base, **over}
@@ -45,7 +52,7 @@ def _clean(tmp_path: Path) -> list[dict[str, object]]:
 
 
 def _findings(cells: list[dict[str, object]]) -> list[str]:
-    return smoke.classify({"cells": cells}, matrix=MATRIX, pages=PAGES)
+    return smoke.classify({"cells": cells}, matrix=MATRIX, pages=PAGES, orbit_pages=ORBIT_PAGES)
 
 
 def _replace(cells: list[dict[str, object]], new: dict[str, object]) -> list[dict[str, object]]:
@@ -132,6 +139,39 @@ def test_small_target_is_not_a_finding_on_desktop_or_inside_text(tmp_path: Path)
     assert _findings(cells) == []
 
 
+@pytest.mark.parametrize(
+    ("orbits", "expected"),
+    [
+        ([], "0 orbit embeds"),
+        ([{"src": "a", "state": "error"}], "state 'error'"),
+        ([{"src": "a", "state": "none"}], "state 'none'"),
+        ([{"src": "a", "state": "rendered"}] * 2, "2 orbit embeds"),
+    ],
+)
+def test_an_orbit_page_without_exactly_one_drawn_orbit_is_a_finding(
+    tmp_path: Path, orbits: list[dict[str, str]], expected: str
+):
+    cells = _replace(_clean(tmp_path), _cell(DESKTOP, "report.html", tmp_path, orbits=orbits))
+    findings = _findings(cells)
+    assert len(findings) == 1
+    assert "desktop 1280x800 · report.html" in findings[0]
+    assert expected in findings[0]
+
+
+def test_an_orbit_on_a_page_that_should_not_have_one_is_a_finding(tmp_path: Path):
+    stray = [{"src": "viewer/index.html", "state": "rendered"}]
+    cells = _replace(_clean(tmp_path), _cell(PHONE, "index.html", tmp_path, orbits=stray))
+    findings = _findings(cells)
+    assert len(findings) == 1
+    assert "unexpected orbit embed" in findings[0]
+
+
+def test_a_too_small_orbit_frame_on_a_phone_is_a_tap_target_finding(tmp_path: Path):
+    frame = [{"text": "IFRAME", "w": 300, "h": 30, "in_text": False}]
+    cells = _replace(_clean(tmp_path), _cell(PHONE, "report.html", tmp_path, targets=frame))
+    assert any("300x30" in f for f in _findings(cells))
+
+
 def test_a_matrix_cell_missing_from_the_output_is_a_finding(tmp_path: Path):
     cells = [c for c in _clean(tmp_path) if c["cell"] != PHONE.name or c["page"] != "index.html"]
 
@@ -177,6 +217,7 @@ def _main_with(
     monkeypatch.setattr(smoke, "_run_probe", lambda *a, **k: proc)
     monkeypatch.setattr(smoke, "MATRIX", MATRIX)
     monkeypatch.setattr(smoke, "PAGES", PAGES)
+    monkeypatch.setattr(smoke, "ORBIT_PAGES", ORBIT_PAGES)
     return smoke.main(["--out", str(tmp_path / "out")])
 
 
@@ -268,7 +309,14 @@ def test_real_site_and_forced_failures(tmp_path: Path):
     Needs `CAXGAUGE_POLYFETCH_DIR` with Chromium. Run with `pytest -m browser`.
     """
     site = Path(__file__).resolve().parent.parent / "site"
-    assert smoke.run(site, tmp_path / "good", matrix=smoke.MATRIX, pages=smoke.PAGES) == []
+    good = smoke.run(
+        site,
+        tmp_path / "good",
+        matrix=smoke.MATRIX,
+        pages=smoke.PAGES,
+        orbit_pages=smoke.ORBIT_PAGES,
+    )
+    assert good == []
 
     bad_site = tmp_path / "bad"
     bad_site.mkdir()
