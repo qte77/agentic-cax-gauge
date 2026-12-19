@@ -52,7 +52,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   regenerated the four `report.html` files under `site/` (no PNG or `report.json` changed);
   `make release_smoke` found nothing on 14 page loads, which is necessary, not sufficient.
   Dark and light screenshots of one report and the index, on desktop and a phone preset, were
-  taken for the owner to look at by eye; no one has judged them yet, and the Pages site is not
+  taken; the lead session looked at the four dark ones (report and index, desktop and phone) and
+  found them readable. The render boxes and the orbit stay light, as the viewer and the PNGs are
+  not CSS. On a phone the source block scrolls sideways and the index's run-number links wrap
+  unevenly but stay readable. That was a look by eye, not a test, and the Pages site is not
   deployed.
 - **The IFC extractor and its `bench/run.sh` wiring (plan §5 BENCH-MEP, PR B).**
   `bench/ifc_facts.py` measures an IFC model into the facts `bench/ifc_checks.py` decides, in
