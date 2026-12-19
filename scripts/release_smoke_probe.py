@@ -64,7 +64,12 @@ _GRAPH = """async () => {
   for (let i = 0; i < 150 && !net.dataset.labelPx; i++) {
     await new Promise((r) => setTimeout(r, 100));
   }
+  const data = await (await fetch("doc-graph.json")).json();
+  const listed = new Set([...document.querySelectorAll("#node-list [data-node]")]
+    .map((e) => e.getAttribute("data-node")));
   return {
+    listed: listed.size,
+    missing: data.nodes.map((n) => n.id).filter((id) => !listed.has(id)),
     label_px: net.dataset.labelPx ? parseFloat(net.dataset.labelPx) : null,
     legend: [...document.querySelectorAll("#legend label")].map((l) => l.textContent.trim()),
   };
