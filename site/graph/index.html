@@ -45,6 +45,10 @@
   #detail dt { color: var(--text-muted); }
   #detail dd { margin: 0; overflow-wrap: anywhere; }
   #error { color: var(--data-negative); font-weight: 700; }
+  #node-list h3 { font-size: 16px; margin: 16px 0 4px; }
+  #node-list ul { columns: 2 260px; margin: 4px 0; padding-left: 20px; }
+  #node-list li { break-inside: avoid; overflow-wrap: anywhere; }
+  #node-list .mentions { margin: 0; color: var(--text-muted); }
   p.small { font-size: 13px; color: var(--text-muted); }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -73,6 +77,11 @@ whether any tool or part is right.</p>
 <div class="panel legend" id="legend" role="group" aria-label="Show sections"></div>
 <div id="net" role="img" aria-label="Graph of landscape sections and entries"></div>
 <div class="panel" id="detail" aria-live="polite">Select a dot.</div>
+<section class="panel" id="node-list" aria-labelledby="node-list-h">
+  <h2 id="node-list-h">The same map as a list</h2>
+  <p class="small">Every section and entry from the graph, by section, with the sections each one
+  mentions. Nothing here depends on the canvas.</p>
+</section>
 <noscript><p class="label">The graph needs JavaScript. The data is in
 <a href="doc-graph.json">doc-graph.json</a>.</p></noscript>
 <p class="small">Built from the Entry index by <code>scripts/build_doc_graph.py</code>; data in
@@ -105,7 +114,45 @@ Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
          "). It needs HTTP, not file://; the data is in doc-graph.json.");
   });
 
+  // The text twin of the canvas, built from the same JSON: one block per section, its entries below.
+  function renderList(graph, names) {
+    var root = document.getElementById("node-list");
+    function related(section, from, to) {
+      return graph.edges.filter(function (e) { return e.kind === "mentions" && e[from] === section; })
+        .map(function (e) { return e[to]; }).sort();
+    }
+    graph.nodes.filter(function (n) { return n.kind === "section"; })
+      .sort(function (a, b) { return a.section < b.section ? -1 : 1; }).forEach(function (sec) {
+        var h = document.createElement("h3");
+        h.textContent = names[sec.section];
+        h.setAttribute("data-node", sec.id);
+        root.appendChild(h);
+        [["Mentions", related(sec.section, "source", "target")],
+         ["Mentioned by", related(sec.section, "target", "source")]].forEach(function (kv) {
+          if (!kv[1].length) { return; }
+          var p = document.createElement("p");
+          p.className = "mentions";
+          p.textContent = kv[0] + ": " + kv[1].join(", ");
+          root.appendChild(p);
+        });
+        var ul = document.createElement("ul");
+        graph.nodes.filter(function (n) { return n.kind !== "section" && n.section === sec.section; })
+          .sort(function (a, b) { return a.label.localeCompare(b.label); }).forEach(function (n) {
+            var li = document.createElement("li");
+            li.setAttribute("data-node", n.id);
+            li.textContent = n.label + (n.rank ? " (rank: " + n.rank + ")" : "");
+            ul.appendChild(li);
+          });
+        root.appendChild(ul);
+      });
+  }
+
   function draw(graph) {
+    var names = {};
+    graph.nodes.forEach(function (n) {
+      if (n.kind === "section") { names[n.section] = n.label.replace(/`/g, ""); }
+    });
+    renderList(graph, names);  // first, so it shows even if the library fails
     if (typeof vis === "undefined") { fail("The graph library did not load."); return; }
     var sections = graph.nodes.filter(function (n) { return n.kind === "section"; })
       .map(function (n) { return n.section; }).sort();
@@ -172,11 +219,6 @@ Drawn with vis-network 9.1.6 (Apache-2.0 or MIT), served from this site.</p>
       network.on("zoom", relabel);
       network.on("afterDrawing", reportLabelPx);
     });
-    var names = {};
-    graph.nodes.forEach(function (n) {
-      if (n.kind === "section") { names[n.section] = n.label.replace(/`/g, ""); }
-    });
-
     sections.forEach(function (s) {
       var l = document.createElement("label");
       var cb = document.createElement("input");

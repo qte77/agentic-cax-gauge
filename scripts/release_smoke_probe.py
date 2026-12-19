@@ -64,7 +64,12 @@ _GRAPH = """async () => {
   for (let i = 0; i < 150 && !net.dataset.labelPx; i++) {
     await new Promise((r) => setTimeout(r, 100));
   }
+  const data = await (await fetch("doc-graph.json")).json();
+  const listed = new Set([...document.querySelectorAll("#node-list [data-node]")]
+    .map((e) => e.getAttribute("data-node")));
   return {
+    listed: listed.size,
+    missing: data.nodes.map((n) => n.id).filter((id) => !listed.has(id)),
     label_px: net.dataset.labelPx ? parseFloat(net.dataset.labelPx) : null,
     legend: [...document.querySelectorAll("#legend label")].map((l) => l.textContent.trim()),
   };
@@ -93,7 +98,7 @@ def _load(cell: dict[str, Any], page: str, config: dict[str, Any]) -> dict[str, 
             result["orbits"] = session.page.evaluate(_ORBITS)
             result["graph"] = session.page.evaluate(_GRAPH)
             session.page.screenshot(path=shot, full_page=True)
-            if result["graph"] is not None:
+            if result["graph"] and result["graph"]["label_px"] is not None:
                 # A real wheel zoom out, which must not shrink the labels.
                 session.page.hover("#net")
                 for _ in range(5):
