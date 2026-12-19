@@ -175,7 +175,7 @@ td, th { border: 1px solid var(--border); padding: 4px 8px; text-align: left;
 _ORBIT_STYLE = """
 .orbit { margin: 16px 0; }
 .orbit iframe { display: block; width: 100%; max-width: 800px; height: 60vh; min-height: 280px;
-  max-height: 480px; border: 1px solid #ccc; background: #e8e8e8; }
+  max-height: 480px; border: 1px solid var(--border); background: var(--surface); }
 .orbit iframe:not([src]) { display: none; }
 """
 

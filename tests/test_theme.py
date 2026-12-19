@@ -35,7 +35,7 @@ def _sha(path: Path) -> str:
 
 
 def _record() -> dict[str, str]:
-    return json.loads((BRAND / "kit.json").read_text())
+    return json.loads((BRAND / "kit.json").read_text(encoding="utf-8"))
 
 
 def _chip_vars(css: str, dark: bool) -> dict[str, str]:
@@ -70,7 +70,7 @@ def test_kit_copies_match_the_recorded_sha256():
 
 def test_kit_copies_are_byte_identical_and_name_their_version():
     assert (BRAND / "eyerest.css").read_bytes() == (SITE / "eyerest.css").read_bytes()
-    css = (BRAND / "eyerest.css").read_text()
+    css = (BRAND / "eyerest.css").read_text(encoding="utf-8")
     assert bkc.parse_version(css) == tuple(int(p) for p in _record()["kit_version"].split("."))
 
 
@@ -78,7 +78,7 @@ def test_kit_copies_are_byte_identical_and_name_their_version():
 
 
 def test_report_style_inlines_the_kit_unedited():
-    kit = (BRAND / "eyerest.css").read_text()
+    kit = (BRAND / "eyerest.css").read_text(encoding="utf-8")
     assert kit in report_mod._style_block()
 
 
@@ -117,8 +117,8 @@ def test_written_report_inlines_the_kit_in_one_file(tmp_path: Path):
     render = RenderResult(status=Status.SKIP, detail="no render", requested_views=("iso",))
     report = build_report(Path("part.stl"), preflight, browser, render)
     _, html_path = write_report(report, tmp_path)
-    page = html_path.read_text()
-    assert (BRAND / "eyerest.css").read_text() in page
+    page = html_path.read_text(encoding="utf-8")
+    assert (BRAND / "eyerest.css").read_text(encoding="utf-8") in page
     assert "<link" not in page
 
 
@@ -165,7 +165,7 @@ def test_forced_dark_chips_equal_the_media_query_dark_chips():
 
 
 def test_index_status_chips_match_the_report_in_both_schemes():
-    page = (SITE / "index.html").read_text()
+    page = (SITE / "index.html").read_text(encoding="utf-8")
     for dark in (False, True):
         assert _chip_vars(page, dark) == _chip_vars(report_mod._STYLE, dark)
     css = re.search(r"<style>(.*?)</style>", page, re.S)
@@ -243,6 +243,25 @@ def test_main_exit_codes_and_report(tmp_path: Path):
 
     assert run(_CSS.format(v="0.5.0")) == 0
     assert run(_CSS.format(v="0.6.0")) == 1
-    assert rep.read_text().strip()
+    assert rep.read_text(encoding="utf-8").strip()
     assert run(_CSS.format(v="0.4.0")) == 2
     assert run("") == 2
+
+
+# -- the orbit embed (ORBIT's _ORBIT_STYLE) --
+
+
+def test_orbit_style_uses_kit_tokens_so_it_follows_both_dark_mechanisms():
+    css = report_mod._ORBIT_STYLE
+    assert not re.findall(r"#[0-9a-fA-F]{3,8}\b", css)
+    assert "var(--border)" in css
+    assert "var(--surface)" in css
+    kit = (BRAND / "eyerest.css").read_text(encoding="utf-8")
+    # Both mechanisms redefine the tokens the embed reads.
+    assert "prefers-color-scheme: dark" in kit
+    assert ':root[data-theme="dark"]' in kit
+
+
+def test_orbit_style_is_inlined_only_with_the_orbit_switch():
+    assert report_mod._ORBIT_STYLE not in report_mod._style_block()
+    assert report_mod._ORBIT_STYLE in report_mod._style_block(orbit=True)
