@@ -5,7 +5,7 @@ dpette_cam_arm,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_cam_ar
 dpette_handle,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_handle/report.html,cad/dpette/dpette_handle.py,"unsure (owner 2026-12-20, after the lead's advisory look); no defect recorded",,yes,yes
 dpette_ejector_lever,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_ejector_lever/report.html,cad/dpette/dpette_multi_handle.py,"unsure (owner 2026-12-20, after the lead's advisory look); no defect recorded",,yes,yes
 dpette_multi_handle,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_multi_handle/report.html,cad/dpette/dpette_multi_handle.py,"yes (owner 2026-12-20, after the lead's advisory look)",,yes,yes
-dpette_tip_release,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_tip_release/report.html,cad/dpette/dpette_tip_release.py,,,,
+dpette_tip_release,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_tip_release/report.html,cad/dpette/dpette_tip_release.py,"yes (owner 2026-12-20, after the lead's advisory look)",,yes,yes
 tip_ejection_post,review,https://qte77.github.io/agentic-cax-gauge/m3/tip_ejection_post/report.html,cad/dpette/tip_ejection_bar.py,,,,
 plate_holder,review,https://qte77.github.io/agentic-cax-gauge/m3/plate_holder/report.html,cad/labware/plate_holder.py,,,,
 tip_rack_holder,review,https://qte77.github.io/agentic-cax-gauge/m3/tip_rack_holder/report.html,cad/labware/tip_rack_holder.py,,,,
