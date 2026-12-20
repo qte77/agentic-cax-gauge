@@ -1,19 +1,346 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>caxgauge: tool_cone_gripper.stl</title><style>
-body { font: 14px/1.5 system-ui, sans-serif; margin: 16px; color: #1d1d1f; background: #fafafa; }
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>caxgauge: tool_cone_gripper.stl</title><style>/*
+ * eyerest.css — qte77 UI-branding COLOR tokens (EyeRest design system).
+ *
+ * GENERATED from ../DESIGN.md by scripts/gen_ui_kit.py — DO NOT HAND-EDIT.
+ * Source of truth: brand/DESIGN.md (`colors` / `data` / `data-dark` / `variants`).
+ * Regenerate: `make -C brand ui_kit`. Token values are audited by gui-check.py.
+ * kit version: 0.5.0 (brand/ui-kit/package.json)
+ *
+ * COLOR only. Pair with layout.css (spacing/shape) and fonts.css (type).
+ * Cascade: System = no [data-theme] (prefers-color-scheme); Light/Dark =
+ * html[data-theme]; Variant = html[data-variant], combine with data-theme.
+ * Zero blue in any accent — the brand's core rule.
+ */
+
+/* Default (EyeRest flagship) — light */
+
+:root {
+  color-scheme: light dark;
+  --bg: #ece8d8;
+  --surface: #e2dec8;
+  --border: #c8c4b0;
+  --text: #2c2818;
+  --text-muted: #686040;
+  --primary: #7a6010;
+  --primary-on: #ece8d8;
+  --link: #755c0f;
+  --data-positive: #284818;
+  --data-caution: #a07010;
+  --data-negative: #803028;
+  --data-alt: #688820;
+  --shadow-card: 0 1px 2px rgba(28, 26, 20, 0.06), 0 4px 12px rgba(28, 26, 20, 0.08);
+}
+
+/* Default — dark (system-dark, then the explicit attribute) */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1c1a14;
+    --surface: #242018;
+    --border: #383428;
+    --text: #d8d0b8;
+    --text-muted: #a89878;
+    --primary: #c8a858;
+    --primary-on: #1c1a14;
+    --link: #c8a858;
+    --data-positive: #709840;
+    --data-caution: #d0a838;
+    --data-negative: #b86038;
+    --data-alt: #d8f880;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 20px rgba(0, 0, 0, 0.55);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #1c1a14;
+  --surface: #242018;
+  --border: #383428;
+  --text: #d8d0b8;
+  --text-muted: #a89878;
+  --primary: #c8a858;
+  --primary-on: #1c1a14;
+  --link: #c8a858;
+  --data-positive: #709840;
+  --data-caution: #d0a838;
+  --data-negative: #b86038;
+  --data-alt: #d8f880;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+/* Variant: EyeRest Green */
+
+:root[data-variant="green"] {
+  --bg: #f0f6ee;
+  --surface: #e8f0e6;
+  --border: #c0d4bc;
+  --text: #2a4a2a;
+  --text-muted: #4a6a4a;
+  --primary: #2a6a2a;
+  --primary-on: #f0f6ee;
+  --link: #2a6a2a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-variant="green"]:not([data-theme="light"]) {
+    --bg: #0c1610;
+    --surface: #12201a;
+    --border: #2a3e2c;
+    --text: #8cb888;
+    --text-muted: #7aa878;
+    --primary: #3a6a3a;
+    --primary-on: #c4e8c0;
+    --link: #539853;
+    --focus: #539853;
+  }
+}
+
+:root[data-variant="green"][data-theme="dark"] {
+  --bg: #0c1610;
+  --surface: #12201a;
+  --border: #2a3e2c;
+  --text: #8cb888;
+  --text-muted: #7aa878;
+  --primary: #3a6a3a;
+  --primary-on: #c4e8c0;
+  --link: #539853;
+  --focus: #539853;
+}
+
+/* Variant: EyeRest BluBlock */
+
+:root[data-variant="blublock"] {
+  --bg: #f5ecd8;
+  --surface: #ede3cc;
+  --border: #c8b898;
+  --text: #3d2e18;
+  --text-muted: #6b5838;
+  --primary: #c06010;
+  --primary-on: #f5ecd8;
+  --link: #964b0c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-variant="blublock"]:not([data-theme="light"]) {
+    --bg: #1a1208;
+    --surface: #231a0e;
+    --border: #3d2e1a;
+    --text: #e8d5b0;
+    --text-muted: #a08b6d;
+    --primary: #e89030;
+    --primary-on: #1a1208;
+    --link: #e89030;
+  }
+}
+
+:root[data-variant="blublock"][data-theme="dark"] {
+  --bg: #1a1208;
+  --surface: #231a0e;
+  --border: #3d2e1a;
+  --text: #e8d5b0;
+  --text-muted: #a08b6d;
+  --primary: #e89030;
+  --primary-on: #1a1208;
+  --link: #e89030;
+}
+
+/* Variant: EyeRest Dusk */
+
+:root[data-variant="dusk"] {
+  --bg: #eaece2;
+  --surface: #e0e3d7;
+  --border: #c8cac0;
+  --text: #2c2622;
+  --text-muted: #6a6058;
+  --primary: #7a5820;
+  --primary-on: #eaece2;
+  --link: #7a5820;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-variant="dusk"]:not([data-theme="light"]) {
+    --bg: #1f1b22;
+    --surface: #2a2630;
+    --border: #3a343e;
+    --text: #d8ccbc;
+    --text-muted: #b0a498;
+    --primary: #c8a468;
+    --primary-on: #1f1b22;
+    --link: #c8a468;
+  }
+}
+
+:root[data-variant="dusk"][data-theme="dark"] {
+  --bg: #1f1b22;
+  --surface: #2a2630;
+  --border: #3a343e;
+  --text: #d8ccbc;
+  --text-muted: #b0a498;
+  --primary: #c8a468;
+  --primary-on: #1f1b22;
+  --link: #c8a468;
+}
+
+/* Variant: EyeRest SaaS */
+
+:root[data-variant="saas"] {
+  --bg: #f4f6f4;
+  --surface: #e9ece9;
+  --border: #ccd2cc;
+  --text: #1a201c;
+  --text-muted: #5a635c;
+  --primary: #1f6e4c;
+  --primary-on: #eef1ec;
+  --link: #1f6e4c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-variant="saas"]:not([data-theme="light"]) {
+    --bg: #0f1512;
+    --surface: #161d19;
+    --border: #28322c;
+    --text: #e6ece8;
+    --text-muted: #9aa8a0;
+    --primary: #4fae82;
+    --primary-on: #14201a;
+    --link: #4fae82;
+  }
+}
+
+:root[data-variant="saas"][data-theme="dark"] {
+  --bg: #0f1512;
+  --surface: #161d19;
+  --border: #28322c;
+  --text: #e6ece8;
+  --text-muted: #9aa8a0;
+  --primary: #4fae82;
+  --primary-on: #14201a;
+  --link: #4fae82;
+}
+
+/* Variant: EyeRest Terracotta */
+
+:root[data-variant="terracotta"] {
+  --bg: #f5e9e2;
+  --surface: #ecdcd0;
+  --border: #cfb8a8;
+  --text: #3a2018;
+  --text-muted: #7a5248;
+  --primary: #9c3d1f;
+  --primary-on: #f5e9e2;
+  --link: #9c3d1f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-variant="terracotta"]:not([data-theme="light"]) {
+    --bg: #1d130f;
+    --surface: #271a14;
+    --border: #4a3426;
+    --text: #e8d2c0;
+    --text-muted: #b8927a;
+    --primary: #e8824c;
+    --primary-on: #1d130f;
+    --link: #e8824c;
+  }
+}
+
+:root[data-variant="terracotta"][data-theme="dark"] {
+  --bg: #1d130f;
+  --surface: #271a14;
+  --border: #4a3426;
+  --text: #e8d2c0;
+  --text-muted: #b8927a;
+  --primary: #e8824c;
+  --primary-on: #1d130f;
+  --link: #e8824c;
+}
+
+/* Variant: EyeRest Plum */
+
+:root[data-variant="plum"] {
+  --bg: #f2e8ef;
+  --surface: #e8dce6;
+  --border: #c8b4c4;
+  --text: #2e1a2a;
+  --text-muted: #6a4a62;
+  --primary: #7a2e68;
+  --primary-on: #f2e8ef;
+  --link: #7a2e68;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-variant="plum"]:not([data-theme="light"]) {
+    --bg: #1a1119;
+    --surface: #241a22;
+    --border: #3e2e3a;
+    --text: #e4d0dc;
+    --text-muted: #ab8aa0;
+    --primary: #d072b8;
+    --primary-on: #1a1119;
+    --link: #d072b8;
+  }
+}
+
+:root[data-variant="plum"][data-theme="dark"] {
+  --bg: #1a1119;
+  --surface: #241a22;
+  --border: #3e2e3a;
+  --text: #e4d0dc;
+  --text-muted: #ab8aa0;
+  --primary: #d072b8;
+  --primary-on: #1a1119;
+  --link: #d072b8;
+}
+
+/* Base color application */
+
+body { background: var(--bg); color: var(--text); }
+</style><style>
+:root {
+  --status-fail-bg: #fde2e1; --status-fail-fg: #5c1a17;
+  --status-review-bg: #fff4d6; --status-review-fg: #4a3500;
+  --status-preflight-only-bg: #e8e8ed; --status-preflight-only-fg: #2a2a30;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --status-fail-bg: #4a1f1c; --status-fail-fg: #fbd5d2;
+    --status-review-bg: #4a3a10; --status-review-fg: #fbe9b0;
+    --status-preflight-only-bg: #34343c; --status-preflight-only-fg: #e4e4ea;
+  }
+}
+:root[data-theme="dark"] {
+  --status-fail-bg: #4a1f1c; --status-fail-fg: #fbd5d2;
+  --status-review-bg: #4a3a10; --status-review-fg: #fbe9b0;
+  --status-preflight-only-bg: #34343c; --status-preflight-only-fg: #e4e4ea;
+}
+body { font: 14px/1.5 system-ui, sans-serif; margin: 16px; color: var(--text);
+       background: var(--bg); }
+a { color: var(--link); }
 h1 { overflow-wrap: anywhere; }
 .verdict { font-size: 20px; font-weight: 600; padding: 8px 12px; border-radius: 4px; }
-.fail { background: #fde2e1; } .review { background: #fff4d6; }
-.preflight-only { background: #e8e8ed; }
-.label, .norender { padding: 8px 12px; border-left: 4px solid #b26b00; background: #fff; }
-.norender { border-color: #c0392b; font-weight: 600; }
+.fail { background: var(--status-fail-bg); color: var(--status-fail-fg); }
+.review { background: var(--status-review-bg); color: var(--status-review-fg); }
+.preflight-only { background: var(--status-preflight-only-bg);
+                  color: var(--status-preflight-only-fg); }
+.label, .norender { padding: 8px 12px; border-left: 4px solid var(--data-caution);
+                    background: var(--surface); }
+.hash { overflow-wrap: anywhere; color: var(--text-muted); }
+.norender { border-color: var(--data-negative); font-weight: 600; }
 .checks { overflow-x: auto; }
 table { border-collapse: collapse; margin: 12px 0; }
-td, th { border: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+td, th { border: 1px solid var(--border); padding: 4px 8px; text-align: left;
+         vertical-align: top; }
 .views { display: flex; flex-wrap: wrap; gap: 12px; }
-.views figure { margin: 0; } .views img { max-width: 400px; width: 100%; border: 1px solid #ccc; }
-.source pre { overflow-x: auto; padding: 8px 12px; background: #fff; border: 1px solid #ddd; }
-</style></head><body><h1>tool_cone_gripper.stl</h1><p class="verdict review">Verdict: review</p><p class="label">Green is necessary, not sufficient: these checks cannot see local defects. Look at the render and decide.</p><div class="views"><figure><img src="tool_cone_gripper-front.png" alt="front view"><figcaption>front</figcaption></figure><figure><img src="tool_cone_gripper-iso.png" alt="iso view"><figcaption>iso</figcaption></figure><figure><img src="tool_cone_gripper-top.png" alt="top view"><figcaption>top</figcaption></figure><figure><img src="tool_cone_gripper-right.png" alt="right view"><figcaption>right</figcaption></figure></div><section class="source"><h2>Design source: tool_changer.py</h2><p>The intent as written, for comparison with the renders. Not checked.</p><pre><code>&quot;&quot;&quot;Tool changer components — robot-side and tool-side cones.
+.views figure { margin: 0; }
+.views img { max-width: 400px; width: 100%; border: 1px solid var(--border); }
+.source pre { overflow-x: auto; padding: 8px 12px; background: var(--surface);
+              border: 1px solid var(--border); }
+
+.orbit { margin: 16px 0; }
+.orbit iframe { display: block; width: 100%; max-width: 800px; height: 60vh; min-height: 280px;
+  max-height: 480px; border: 1px solid var(--border); background: var(--surface); }
+.orbit iframe:not([src]) { display: none; }
+</style></head><body><h1>tool_cone_gripper.stl</h1><p class="hash">Mesh SHA-256: <code>ccf726e2c37e7076365c2621fb25f03361fa23c7e4292b655d91c63ab145df7c</code> (identifies the file, not a correctness claim)</p><p class="verdict review">Verdict: review</p><p class="label">Green is necessary, not sufficient: these checks cannot see local defects. Look at the render and decide.</p><div class="views"><figure><img src="tool_cone_gripper-front.png" alt="front view"><figcaption>front</figcaption></figure><figure><img src="tool_cone_gripper-iso.png" alt="iso view"><figcaption>iso</figcaption></figure><figure><img src="tool_cone_gripper-top.png" alt="top view"><figcaption>top</figcaption></figure><figure><img src="tool_cone_gripper-right.png" alt="right view"><figcaption>right</figcaption></figure></div><section class="orbit"><h2>Interactive orbit (an aid)</h2><p>An aid for looking around the part: drag to rotate, scroll or pinch to zoom, double-click to reset. On touch screens, scroll beside the view. It is not a check and shows no verdict; the four views above are what a human decides from.</p><iframe title="Interactive orbit of the part" loading="lazy" data-src="viewer/index.html?mesh=../mesh.stl&amp;orbit=1"></iframe><p class="orbit-note">The orbit needs this page served over HTTP with JavaScript on. Opened from a file (file://), this report shows the four views only.</p><script>(function(){var s=document.currentScript.parentNode,f=s.querySelector('iframe'),n=s.querySelector('.orbit-note');if(/^https?:$/.test(location.protocol)){f.src=f.getAttribute('data-src');n.hidden=true;}})();</script></section><section class="source"><h2>Design source: tool_changer.py</h2><p>The intent as written, for comparison with the renders. Not checked.</p><pre><code>&quot;&quot;&quot;Tool changer components — robot-side and tool-side cones.
 
 Based on Berkeley AutoLab passive modular tool changer design:
 - Paper: https://goldberg.berkeley.edu/pubs/CASE2018-ron-tool-changer-submitted.pdf

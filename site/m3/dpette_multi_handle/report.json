@@ -1,5 +1,6 @@
 {
   "mesh": "../so101-biolab-automation/hardware/stl/dpette/dpette_multi_handle.stl",
+  "mesh_sha256": "8df9f27f3ad6e08fe9fe4768509ec55b3af551a902e727b027639a707311abec",
   "verdict": "review",
   "label": "Green is necessary, not sufficient: these checks cannot see local defects. Look at the render and decide.",
   "checks": [
