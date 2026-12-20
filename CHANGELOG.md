@@ -23,6 +23,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   with that run's news (`--comment`), which reaches the issue's subscribers and keeps a history. A
   run without news posts nothing. A newly filed issue gets no comment, its body being the
   news. No comment has been seen in a live run yet.
+- **First owner answers in the M3 review, and an advisory lead check (#17, #181).**
+  `bench/m3-review.csv` has the owner's 2026-12-19 answers for `dpette_multi_cradle` (not
+  checked), `dpette_single_cradle` and `dpette_cam_arm` (both unsure, no defect seen).
+  `bench/m3-lead-check.md` compares source, mesh and renders for the 13 parts after them. It is
+  not a verdict and stays out of the counts in `bench/rubric.md`.
 
 - **The checked mesh's SHA-256 in the report (plan 001 HASH).** `report.json` has
   `mesh_sha256` and `report.html` shows it beside the mesh name, labelled as file identity, not a
@@ -59,9 +64,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 - **Graph data build (plan 005 row G1a).** `make graph` runs `scripts/build_doc_graph.py`, which reads the landscape docs' Entry index and writes `site/graph/doc-graph.json`: one node per index row (section, date and rank verbatim) and per section 3.1-3.8, entry-to-section edges, and section-to-section edges weighted by the count of `§3.x` mentions outside table rows. A test fails when the committed JSON differs from a fresh build, so rerun `make graph` after editing the landscape docs.
 - **Brand tokens and dark mode (plan §5 THEME).** `report.html` inlines the brand kit's
   `eyerest.css` (qte77/qte77 `brand/ui-kit`, kit version 0.5.0, last changed in `9cbdfa6`),
-  copied unedited into `src/caxgauge/brand/` with its SHA-256 recorded in `kit.json`; a byte-
-  identical second copy, `site/eyerest.css`, is linked by `site/index.html`. A test fails if
-  either copy's SHA-256 differs from the record. `report.py`'s `_STYLE` and the index now read
+  copied unedited into `src/caxgauge/brand/` with its SHA-256 recorded in `kit.json`;
+  `site/index.html` loads it through `site/eyerest.css`, a symlink to that copy. A test fails if
+  the copy's SHA-256 differs from the record or the link points elsewhere. `report.py`'s `_STYLE` and the index now read
   background, text, border and link colours from the kit's tokens and follow
   `prefers-color-scheme`. The status chips (`fail`, `review`, `preflight-only`) stay this
   repo's colours, each with its own text colour and a dark variant; a test pins each pair at
