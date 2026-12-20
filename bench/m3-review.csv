@@ -3,8 +3,8 @@ dpette_multi_cradle,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_m
 dpette_single_cradle,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_single_cradle/report.html,cad/dpette/dpette_cradle.py,unsure; needs: source; needs: section view; needs: intent view; needs: the brief; no defect seen,,yes,yes
 dpette_cam_arm,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_cam_arm/report.html,cad/dpette/dpette_handle.py,unsure; needs: source; needs: section view; needs: intent view; needs: the brief (owner: keep above optional/invisible); no defect seen,,yes,yes
 dpette_handle,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_handle/report.html,cad/dpette/dpette_handle.py,"unsure (owner 2026-12-20, after the lead's advisory look); no defect recorded",,yes,yes
-dpette_ejector_lever,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_ejector_lever/report.html,cad/dpette/dpette_multi_handle.py,,,,
-dpette_multi_handle,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_multi_handle/report.html,cad/dpette/dpette_multi_handle.py,,,,
+dpette_ejector_lever,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_ejector_lever/report.html,cad/dpette/dpette_multi_handle.py,"unsure (owner 2026-12-20, after the lead's advisory look); no defect recorded",,yes,yes
+dpette_multi_handle,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_multi_handle/report.html,cad/dpette/dpette_multi_handle.py,"yes (owner 2026-12-20, after the lead's advisory look)",,yes,yes
 dpette_tip_release,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_tip_release/report.html,cad/dpette/dpette_tip_release.py,,,,
 tip_ejection_post,review,https://qte77.github.io/agentic-cax-gauge/m3/tip_ejection_post/report.html,cad/dpette/tip_ejection_bar.py,,,,
 plate_holder,review,https://qte77.github.io/agentic-cax-gauge/m3/plate_holder/report.html,cad/labware/plate_holder.py,,,,
