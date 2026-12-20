@@ -19,8 +19,8 @@ You create the worktrees, open the PRs, review and merge; a worker commits and p
 branch. Only you ask the owner, through AskUserQuestion,
 with a short summary and a to-do list. A worker never asks the owner and never merges.
 
-**State on 2026-12-20:** step 1 is done: W-P4 merged in #189, W-ORBIT in #191 (this plan:
-#190). Start at step 2. Open PRs: #187, a dark orbit canvas, **on hold
+**State on 2026-12-20:** step 1 is done: W-P4 merged in #189, W-ORBIT in #191, and this
+plan in #190. Start at step 2. Open PRs: #187, a dark orbit canvas, **on hold
 by the owner** (its CodeFactor check fails on files it does not change), and #185, which closes
 when #187 merges. Leave both alone.
 
