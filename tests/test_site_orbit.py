@@ -16,8 +16,12 @@ SITE = ROOT / "site"
 _MESH_REF = re.compile(r"viewer/index\.html\?mesh=([^&\"']+)")
 
 
+def _reports() -> list[Path]:
+    return sorted([*SITE.glob("*/report.html"), *SITE.glob("m3/*/report.html")])
+
+
 def _orbit_reports() -> list[Path]:
-    return sorted(p for p in SITE.glob("*/report.html") if _MESH_REF.search(p.read_text("utf-8")))
+    return [p for p in _reports() if _MESH_REF.search(p.read_text("utf-8"))]
 
 
 def _tracked(path: Path) -> bool:
@@ -34,6 +38,13 @@ def _tracked(path: Path) -> bool:
 
 def test_some_sample_report_embeds_an_orbit() -> None:
     assert _orbit_reports(), "no site/*/report.html embeds the orbit; the checks below test nothing"
+
+
+def test_every_m3_report_embeds_an_orbit() -> None:
+    m3 = sorted(SITE.glob("m3/*/report.html"))
+    assert m3, "no site/m3/*/report.html to check"
+    plain = [p.parent.name for p in m3 if not _MESH_REF.search(p.read_text("utf-8"))]
+    assert not plain, f"M3 reports without an orbit embed: {plain}"
 
 
 @pytest.mark.parametrize("report", _orbit_reports(), ids=lambda p: p.parent.name)
