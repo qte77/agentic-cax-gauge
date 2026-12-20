@@ -10,6 +10,8 @@ Development workflow lives in [`../CONTRIBUTING.md`](../CONTRIBUTING.md), agent 
 |---|---|---|
 | [`../README.md`](../README.md) | Live | What this is and why, in one screen |
 | [`plans/001-v0.md`](plans/001-v0.md) | **Live** | The plan **and** the handoff — one file. Opens with a Handoff section (state, execution model, commands, non-negotiables, owner gates, traps), then Part I (§1-§5: goal, locked decisions, approach, architecture, roadmap), then Part II (§6-§13: executable detail, substrate traps, tests, reuse, risks, BIM preflight) |
+| [`plans/006-m3-orbit.md`](plans/006-m3-orbit.md) | **Live** | The M3 reports rebuilt with the orbit, and the rest of the owner's M3 review. Opens with its own handoff; a worker builds in a worktree beside the lead |
+| [`plans/005-doc-graph.md`](plans/005-doc-graph.md) | Closed | Doc graph, ORBIT, THEME and the upstream watch, built by parallel workers in worktrees |
 | [`plans/004-landscape-split.md`](plans/004-landscape-split.md) | Closed | A short docs arc: split `reference/landscape.md` by topic, add an entry index, fold in an ECAD lead. Opens with its own handoff; three workers run in parallel worktrees |
 | [`reference/landscape.md`](reference/landscape.md) | Reference | Research evidence, competitors, backend choice, contribution stance, BIM/IFC toolchain (§3.7.1, verified 2026-10-06), AutoCAD and Revit logs as evidence (§3.7.2), adjacent entries ranked low (ArchLang, Claude for Manufacturing, MecAgent, Constor); not needed to build |
 | [`reference/landscape-adjacent.md`](reference/landscape-adjacent.md) | Reference | §3.2 of the landscape, split out: the adjacent projects, entries ranked low unless they change a plan decision |
