@@ -15,10 +15,13 @@ review to its end. It changes no verdict rule.
 ## Handoff: read this first
 
 You are the **lead session**. Workers build, each in its own worktree under `/tmp/caxgauge-wt/`.
-You create the worktrees, review, push and merge. Only you ask the owner, through AskUserQuestion,
+You create the worktrees, open the PRs, review and merge; a worker commits and pushes its own
+branch. Only you ask the owner, through AskUserQuestion,
 with a short summary and a to-do list. A worker never asks the owner and never merges.
 
-**State on 2026-12-20:** `main` = `c9d92ee` (#188). Open PRs: #187, a dark orbit canvas, **on hold
+**State on 2026-12-20:** `main` = `c9d92ee` (#188). Worktrees made: `m3p4` (branch
+`bench/m3-part4`, W-P4 committed) and `m3orbit` (branch `feat/m3-orbit`, W-ORBIT started). Check
+`git worktree list` and reuse them. Open PRs: #187, a dark orbit canvas, **on hold
 by the owner** (its CodeFactor check fails on files it does not change), and #185, which closes
 when #187 merges. Leave both alone.
 
@@ -28,7 +31,8 @@ when #187 merges. Leave both alone.
    - **W-P4**, the lead itself (one CSV row). Record part 4 per the decisions below.
    - **W-ORBIT**, one worker. Brief below.
 
-   They touch different files (see [File ownership](#file-ownership)).
+   They touch different files (see [File ownership](#file-ownership)). Merge this plan's PR
+   before W-ORBIT's, since both edit `docs/plans/001-v0.md`.
 2. **Owner gate G1**, asked once W-P4 has merged: the stop rule. See [Owner gates](#owner-gates).
 3. **Then, by G1's answer:**
    - **Continue:** parts 5-16, one AskUserQuestion per part. Order: `dpette_ejector_lever`,
@@ -45,8 +49,9 @@ when #187 merges. Leave both alone.
 
 - Topic branch and commits. `make validate` in its worktree.
 - One fresh sonnet reviewer, given the diff and not your conclusion.
-- Squash-merge pinned to the reviewed head, only when all 6 required checks are green: CodeFactor,
-  make validate, lychee, markdownlint, CodeQL and Analyze (python).
+- Squash-merge pinned to the reviewed head. The `main` ruleset requires only CodeFactor (checked
+  2026-12-20); by practice, wait until all six checks pass: CodeFactor, make validate, lychee,
+  markdownlint, CodeQL and Analyze (python).
 - Remove the worktree and the local branch. GitHub deletes the remote branch on merge.
 - An openfoam.org timeout in lychee is a flake: re-run the job, add no exclusion.
 
@@ -66,7 +71,7 @@ when #187 merges. Leave both alone.
 - After the lead's advisory polyfetch and model look (a detached 12 x 38 x 5 mm strip, 2 of 4 bolt
   holes, five source cuts not visible): **"Change to unsure"**. No "needs" were given.
 - M3 in 3D: **"Add orbit now"**. Rebuild all 16 M3 reports with `--orbit`, about 2.2 MB of viewer
-  each, before part 5.
+  each on disk, before part 5.
 - Still in force from 2026-12-19: intent and section views, if built, are "optional/invisible by
   default, not mandatory"; #187 "Hold #187 for now".
 
@@ -74,11 +79,12 @@ when #187 merges. Leave both alone.
 
 - **G1, the stop rule.** `bench/rubric.md` line 47: "stop when two files in a row add no new reason
   code".
-  - `dpette_cradle.py` (parts 1-2) added none: one not checked, one unsure.
-  - `dpette_handle.py` (parts 3-4) added none: two unsure.
+  - `dpette_cradle.py` (parts 1-2) recorded no reason code: one not checked, one unsure.
+  - `dpette_handle.py` (parts 3-4) recorded no reason code: two unsure.
 
-  So the rule is met. Ask the owner, without a recommendation, to **continue** with parts 5-16
-  (overriding the rule) or **stop**. On stop, `pipette_mount`'s `found_by` and views are still
+  By its letter the rule is met. But neither file recorded a defect at all, so whether two such
+  files show the codes have saturated is the owner's reading, not the lead's. Ask the owner,
+  without a recommendation, to **continue** with parts 5-16 or **stop**. On stop, `pipette_mount`'s `found_by` and views are still
   needed for step 4.
 - The **decision rule's outcome**, if it reopens the render-first claim.
 
@@ -129,7 +135,8 @@ cores: run browser jobs one at a time.
 ## Worker brief: W-ORBIT
 
 Worktree `/tmp/caxgauge-wt/m3orbit`, branch `feat/m3-orbit`, made by the lead from `origin/main`.
-Read this plan's map first. The owner approved this on 2026-12-20 ("Add orbit now").
+Before you start, read this plan's Handoff "Non-negotiables", the "Code, file and source map",
+"Environment" and "File ownership". The owner approved this on 2026-12-20 ("Add orbit now").
 
 1. **RED.**
    - In `tests/test_site_orbit.py`, make `_orbit_reports()` include `site/m3/*/report.html`.
@@ -137,7 +144,7 @@ Read this plan's map first. The owner approved this on 2026-12-20 ("Add orbit no
    - Add `m3/dpette_handle/report.html` to `ORBIT_PAGES` and to `PAGES` (4 images) in
      `scripts/release_smoke.py`.
 
-   Run `make validate`: the new test fails.
+   Run `make setup` once, then `make validate`: the new test fails.
 2. **GREEN.**
    - Add `--orbit` to the `args` in `bench/m3-so101.sh`.
    - Add `!site/m3/*/mesh.stl` to `.gitignore`, with a comment.
@@ -163,6 +170,16 @@ Read this plan's map first. The owner approved this on 2026-12-20 ("Add orbit no
    release_smoke result, and anything unexpected.
 
    Don't open the PR, merge, ask the owner, or touch files outside the ownership list.
+
+**Stop and report, leaving the worktree as it is and without retrying in a loop, if:**
+
+- the build script exits non-zero, or any `parts.tsv` verdict changes;
+- a PNG changes and you can't say why;
+- a report holds an absolute path;
+- an orbit doesn't draw, a request leaves 127.0.0.1, or `release_smoke` has findings;
+- Chromium or polyfetch is missing and `polyfetch doctor --fix` doesn't bring it back;
+- `/tmp` has under 2 GB free;
+- CodeFactor flags the viewer copies (see below).
 
 **Watch-outs:** repo growth is about 35 MB of identical viewer copies (git stores each identical
 blob once). CodeFactor passed on #188 with the four existing viewer copies in the repo. If it flags the new ones,
