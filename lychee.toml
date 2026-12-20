@@ -16,6 +16,10 @@ exclude_path = [
     # (bulk + browser tier). About 20 corporate sites 403 or reset lychee's client, so checking
     # this file in CI would fail on bot filtering, not dead links. Re-validate with polyfetch.
     "docs/reference/engineering-ai-map.md",
+    # The only Markdown under site/m3/ is the viewer's README pair, copied into each M3 report
+    # by `caxgauge check --orbit`. Their repo-relative links resolve from src/caxgauge/viewer/,
+    # where lychee checks the originals; one level deeper, every copy's links point into site/.
+    "site/m3",
 ]
 
 # Exclusions are evidence-based, not pre-emptive: each host below returned 403 to lychee

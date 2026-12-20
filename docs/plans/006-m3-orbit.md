@@ -3,7 +3,7 @@ title: Plan 006 — the M3 reports in 3D, and the rest of the M3 review
 purpose: Onboard the next session to rebuild the 16 M3 reports with the orbit, record the owner's M3 answers and settle the rubric's stop rule, with workers in parallel worktrees, without re-mapping
 created: 2026-12-20
 updated: 2026-12-20
-status: live — W-ORBIT and W-P4 open; owner gate G1 (stop rule) open
+status: live — W-P4 and W-ORBIT done; owner gate G1 (stop rule) open
 ---
 
 # Plan 006: the M3 reports in 3D, and the rest of the M3 review
@@ -19,9 +19,8 @@ You create the worktrees, open the PRs, review and merge; a worker commits and p
 branch. Only you ask the owner, through AskUserQuestion,
 with a short summary and a to-do list. A worker never asks the owner and never merges.
 
-**State on 2026-12-20:** `main` = `c9d92ee` (#188). Worktrees made: `m3p4` (branch
-`bench/m3-part4`, W-P4 committed) and `m3orbit` (branch `feat/m3-orbit`, W-ORBIT started). Check
-`git worktree list` and reuse them. Open PRs: #187, a dark orbit canvas, **on hold
+**State on 2026-12-20:** step 1 is done: W-P4 merged in #189, W-ORBIT in #191, and this
+plan in #190. Start at step 2. Open PRs: #187, a dark orbit canvas, **on hold
 by the owner** (its CodeFactor check fails on files it does not change), and #185, which closes
 when #187 merges. Leave both alone.
 
@@ -126,8 +125,8 @@ cores: run browser jobs one at a time.
 
 | Row | Who | Done when |
 |---|---|---|
-| **W-P4** | lead | `dpette_handle` row: verdict `unsure`, `defects` "unsure (owner 2026-12-20, after the lead's advisory look); no defect recorded", `found_by` empty, both view columns `yes`. Merged |
-| **W-ORBIT** | worker | All 16 M3 reports embed a drawn orbit on the live site, with verdicts unchanged. Merged |
+| ~~**W-P4**~~ | lead | **Done 2026-12-20 (#189).** `dpette_handle` row: verdict `unsure`, `defects` "unsure (owner 2026-12-20, after the lead's advisory look); no defect recorded", `found_by` empty, both view columns `yes`. Merged |
+| ~~**W-ORBIT**~~ | worker | **Done 2026-12-20 (#191):** 16 orbits drawn, check rows and PNGs unchanged. All 16 M3 reports embed a drawn orbit on the live site, with verdicts unchanged. Merged |
 | **G1** | owner | Continue or stop, recorded here |
 | **M3 rest** | owner via lead | The CSV filled per G1 |
 | **VIEWS** | lead | The decision rule's outcome in plan 001's VIEWS row |
