@@ -9,7 +9,7 @@ For AI agent behavioral rules, see [AGENTS.md](AGENTS.md).
 |---------|---------|
 | `make setup` | Install runtime + dev + test dependencies (`uv sync`) |
 | `make setup_cad` | Install build123d (optional `cad` extra) |
-| `make validate` | **The gate** — ruff format check + ruff lint (incl. security) + pyright strict + pytest + complexipy. CI runs exactly this |
+| `make validate` | **The gate** — ruff format check + ruff lint (incl. security) + pyright strict + pytest + complexipy. CI runs exactly this. Output is short by default and pyright's is hidden; `make validate VERBOSE=1` shows all of it (works on every lint, type and test target) |
 | `make autofix` | Auto-format and fix lint issues |
 | `make test` / `make test_cov` | Tests (cad/browser/ifc-marked tests excluded by default) / with coverage |
 | `make test_ifc` | IFC-marked tests: `bench/ifc_facts.py` measures IfcOpenShell-built reference and known-bad models of the plumbing and wiring briefs, in millimetres and metres, and `bench/ifc_checks.py` decides them; also reads each brief's system types from the installed IFC4 schema. Borrows `ifcopenshell==0.9.0.post1` through `uv run --with` (not a package dependency) and fails if it can't import it. Not in CI — run before changing either script |
