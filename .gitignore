@@ -45,6 +45,8 @@ htmlcov/
 # ...and the published sample reports' orbit meshes: Pages deploys the committed site/ only,
 # and each orbit loads the `mesh.stl` beside its report (byte copies of `make site`'s inputs).
 !site/*/mesh.stl
+# ...including the M3 reports, one level deeper (site/m3/<part>/mesh.stl).
+!site/m3/*/mesh.stl
 
 # Render + report output (multi-view captures, turntable video, review artifacts)
 renders/
