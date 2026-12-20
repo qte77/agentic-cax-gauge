@@ -3,7 +3,7 @@ title: Plan 006 — the M3 reports in 3D, and the rest of the M3 review
 purpose: Onboard the next session to rebuild the 16 M3 reports with the orbit, record the owner's M3 answers and settle the rubric's stop rule, with workers in parallel worktrees, without re-mapping
 created: 2026-12-20
 updated: 2026-12-20
-status: live — W-P4 and W-ORBIT done; owner gate G1 (stop rule) open
+status: live — G1 answered "continue"; M3 parts 5-16 in progress
 ---
 
 # Plan 006: the M3 reports in 3D, and the rest of the M3 review
@@ -20,7 +20,8 @@ branch. Only you ask the owner, through AskUserQuestion,
 with a short summary and a to-do list. A worker never asks the owner and never merges.
 
 **State on 2026-12-20:** step 1 is done: W-P4 merged in #189, W-ORBIT in #191, and this
-plan in #190. Start at step 2. Open PRs: #187, a dark orbit canvas, **on hold
+plan in #190. G1 is answered: continue. Parts 5-6 are recorded; resume step 3 at part 7,
+`dpette_tip_release`. Open PRs: #187, a dark orbit canvas, **on hold
 by the owner** (its CodeFactor check fails on files it does not change), and #185, which closes
 when #187 merges. Leave both alone.
 
@@ -46,7 +47,8 @@ when #187 merges. Leave both alone.
 
 **Each PR:**
 
-- Topic branch and commits. `make validate` in its worktree.
+- Topic branch and commits. In its worktree run `make check_docs`, `make check_links` and
+  `make validate`: `make validate` runs neither markdownlint nor lychee, which CI does.
 - One fresh sonnet reviewer, given the diff and not your conclusion.
 - Squash-merge pinned to the reviewed head. The `main` ruleset requires only CodeFactor (checked
   2026-12-20); by practice, wait until all six checks pass: CodeFactor, make validate, lychee,
@@ -85,6 +87,8 @@ when #187 merges. Leave both alone.
   files show the codes have saturated is the owner's reading, not the lead's. Ask the owner,
   without a recommendation, to **continue** with parts 5-16 or **stop**. On stop, `pipette_mount`'s `found_by` and views are still
   needed for step 4.
+
+  **Answered 2026-12-20:** "Continue, parts 5-16".
 - The **decision rule's outcome**, if it reopens the render-first claim.
 
 ## Code, file and source map
@@ -127,8 +131,8 @@ cores: run browser jobs one at a time.
 |---|---|---|
 | ~~**W-P4**~~ | lead | **Done 2026-12-20 (#189).** `dpette_handle` row: verdict `unsure`, `defects` "unsure (owner 2026-12-20, after the lead's advisory look); no defect recorded", `found_by` empty, both view columns `yes`. Merged |
 | ~~**W-ORBIT**~~ | worker | **Done 2026-12-20 (#191):** 16 orbits drawn, check rows and PNGs unchanged. All 16 M3 reports embed a drawn orbit on the live site, with verdicts unchanged. Merged |
-| **G1** | owner | Continue or stop, recorded here |
-| **M3 rest** | owner via lead | The CSV filled per G1 |
+| ~~**G1**~~ | owner | **Done 2026-12-20:** the owner answered "Continue, parts 5-16" |
+| **M3 rest** | owner via lead | The CSV filled for parts 5-16. Parts 5-6 (`dpette_multi_handle.py`) done 2026-12-20 |
 | **VIEWS** | lead | The decision rule's outcome in plan 001's VIEWS row |
 
 ## Worker brief: W-ORBIT
