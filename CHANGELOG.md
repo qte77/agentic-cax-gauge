@@ -8,6 +8,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **The 16 M3 reports have the 3D orbit (owner 2026-12-20).** `bench/m3-so101.sh` passes
+  `--orbit`, `.gitignore` re-includes `site/m3/*/mesh.stl`, and the reports were rebuilt from
+  so101 `6ca9ba0` (same inputs as `fab9acc`). Verdicts and PNGs are as before. A test requires
+  an orbit in every `site/m3/*/report.html`, and `make release_smoke` loads one of them.
 - **The landscape graph page has a text list (owner 2026-12-19).** Below the canvas, every
   section and entry sits in a plain HTML list grouped by section, with the sections each one
   mentions, built from the same `doc-graph.json`, for screen readers and phones. `make
