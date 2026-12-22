@@ -20,9 +20,9 @@ branch. Only you ask the owner, through AskUserQuestion,
 with a short summary and a to-do list. A worker never asks the owner and never merges.
 
 **State on 2026-12-22:** step 1 is done: W-P4 merged in #189, W-ORBIT in #191, and this
-plan in #190. G1 is answered: continue. Parts 5-10 are recorded; resume step 3 at part 11,
-`gripper_tips`: the owner answered "yes" with found by "source, render", and the follow-up on
-that conflict is unanswered. Open PR: #187, a dark orbit canvas, **on hold
+plan in #190. G1 is answered: continue. Parts 5-11 are recorded; resume step 3 at part 12,
+`pipette_mount`, whose 2026-11-11 defects still need codes, `found_by` and the view columns.
+Open PR: #187, a dark orbit canvas, **on hold
 by the owner** (its CodeFactor check fails on files it does not change). Since #191 its new
 viewer test also covers the 16 M3 viewer copies, so it needs main merged in and those copies
 refreshed before it can merge. #185 was closed on 2026-12-22 by the owner's decision. Leave #187 alone.
@@ -134,7 +134,7 @@ cores: run browser jobs one at a time.
 | ~~**W-P4**~~ | lead | **Done 2026-12-20 (#189).** `dpette_handle` row: verdict `unsure`, `defects` "unsure (owner 2026-12-20, after the lead's advisory look); no defect recorded", `found_by` empty, both view columns `yes`. Merged |
 | ~~**W-ORBIT**~~ | worker | **Done 2026-12-20 (#191):** 16 orbits drawn, check rows and PNGs unchanged. All 16 M3 reports embed a drawn orbit on the live site, with verdicts unchanged. Merged |
 | ~~**G1**~~ | owner | **Done 2026-12-20:** the owner answered "Continue, parts 5-16" |
-| **M3 rest** | owner via lead | The CSV filled for parts 5-16. Parts 5-7 done 2026-12-20, parts 8-10 on 2026-12-22 |
+| **M3 rest** | owner via lead | The CSV filled for parts 5-16. Parts 5-7 done 2026-12-20, parts 8-11 on 2026-12-22 |
 | **VIEWS** | lead | The decision rule's outcome in plan 001's VIEWS row |
 
 ## Worker brief: W-ORBIT
