@@ -6,7 +6,7 @@ dpette_handle,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_handle/
 dpette_ejector_lever,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_ejector_lever/report.html,cad/dpette/dpette_multi_handle.py,"unsure (owner 2026-12-20, after the lead's advisory look); no defect recorded",,yes,yes
 dpette_multi_handle,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_multi_handle/report.html,cad/dpette/dpette_multi_handle.py,"yes (owner 2026-12-20, after the lead's advisory look)",,yes,yes
 dpette_tip_release,review,https://qte77.github.io/agentic-cax-gauge/m3/dpette_tip_release/report.html,cad/dpette/dpette_tip_release.py,"yes (owner 2026-12-20, after the lead's advisory look)",,yes,yes
-tip_ejection_post,review,https://qte77.github.io/agentic-cax-gauge/m3/tip_ejection_post/report.html,cad/dpette/tip_ejection_bar.py,,,,
+tip_ejection_post,review,https://qte77.github.io/agentic-cax-gauge/m3/tip_ejection_post/report.html,cad/dpette/tip_ejection_bar.py,"no (owner 2026-12-22, after the lead's advisory look); load-path: post not joined to the plate, it sits inside the dia 25 waste hole; load-path: cone tip floats 27 mm above the post; dimension: post hangs 26 mm below the plate's underside; only 30 of the stated 60 mm stand above it",render; render; render,yes,yes
 plate_holder,review,https://qte77.github.io/agentic-cax-gauge/m3/plate_holder/report.html,cad/labware/plate_holder.py,,,,
 tip_rack_holder,review,https://qte77.github.io/agentic-cax-gauge/m3/tip_rack_holder/report.html,cad/labware/tip_rack_holder.py,,,,
 gripper_tips,review,https://qte77.github.io/agentic-cax-gauge/m3/gripper_tips/report.html,cad/so101/gripper_tips.py,,,,
