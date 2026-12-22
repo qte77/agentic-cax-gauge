@@ -2,7 +2,7 @@
 title: Plan 006 — the M3 reports in 3D, and the rest of the M3 review
 purpose: Onboard the next session to rebuild the 16 M3 reports with the orbit, record the owner's M3 answers and settle the rubric's stop rule, with workers in parallel worktrees, without re-mapping
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-22
 status: live — G1 answered "continue"; M3 parts 5-16 in progress
 ---
 
@@ -19,9 +19,9 @@ You create the worktrees, open the PRs, review and merge; a worker commits and p
 branch. Only you ask the owner, through AskUserQuestion,
 with a short summary and a to-do list. A worker never asks the owner and never merges.
 
-**State on 2026-12-20:** step 1 is done: W-P4 merged in #189, W-ORBIT in #191, and this
-plan in #190. G1 is answered: continue. Parts 5-7 are recorded; resume step 3 at part 8,
-`tip_ejection_post`. Open PRs: #187, a dark orbit canvas, **on hold
+**State on 2026-12-22:** step 1 is done: W-P4 merged in #189, W-ORBIT in #191, and this
+plan in #190. G1 is answered: continue. Parts 5-8 are recorded; resume step 3 at part 9,
+`plate_holder`. Open PRs: #187, a dark orbit canvas, **on hold
 by the owner** (its CodeFactor check fails on files it does not change), and #185, which closes
 when #187 merges. Leave both alone.
 
@@ -132,7 +132,7 @@ cores: run browser jobs one at a time.
 | ~~**W-P4**~~ | lead | **Done 2026-12-20 (#189).** `dpette_handle` row: verdict `unsure`, `defects` "unsure (owner 2026-12-20, after the lead's advisory look); no defect recorded", `found_by` empty, both view columns `yes`. Merged |
 | ~~**W-ORBIT**~~ | worker | **Done 2026-12-20 (#191):** 16 orbits drawn, check rows and PNGs unchanged. All 16 M3 reports embed a drawn orbit on the live site, with verdicts unchanged. Merged |
 | ~~**G1**~~ | owner | **Done 2026-12-20:** the owner answered "Continue, parts 5-16" |
-| **M3 rest** | owner via lead | The CSV filled for parts 5-16. Parts 5-7 done 2026-12-20 |
+| **M3 rest** | owner via lead | The CSV filled for parts 5-16. Parts 5-7 done 2026-12-20, part 8 on 2026-12-22 |
 | **VIEWS** | lead | The decision rule's outcome in plan 001's VIEWS row |
 
 ## Worker brief: W-ORBIT
