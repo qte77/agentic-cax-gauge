@@ -8,6 +8,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **M3 answers for parts 4-11 (#17; #189, #192, #193, #196-#199).** `bench/m3-review.csv` has
+  the owner's answers from 2026-12-20 and 2026-12-22, for parts 4-8 after the lead's advisory
+  look. `dpette_handle` and `dpette_ejector_lever` are unsure with no defect recorded.
+  `dpette_multi_handle`, `dpette_tip_release`, `plate_holder`, `tip_rack_holder` and
+  `gripper_tips` are yes. `tip_ejection_post` is no, with two load-path defects and one
+  dimension defect, all found from the render. All eight rows say an intent view and a section
+  view (plan 001 VIEWS, not built) would help. After part 4 the owner chose to continue past the
+  rubric's stop rule (gate G1, plan 006). Parts 12-16 are open.
 - **The 16 M3 reports have the 3D orbit (owner 2026-12-20).** `bench/m3-so101.sh` passes
   `--orbit`, `.gitignore` re-includes `site/m3/*/mesh.stl`, and the reports were rebuilt from
   so101 `6ca9ba0` (same inputs as `fab9acc`). Verdicts and PNGs are as before; the
