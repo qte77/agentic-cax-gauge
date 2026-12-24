@@ -14,4 +14,4 @@ pipette_mount,review,https://qte77.github.io/agentic-cax-gauge/m3/pipette_mount/
 tool_cone_gripper,review,https://qte77.github.io/agentic-cax-gauge/m3/tool_cone_gripper/report.html,cad/so101/tool_changer.py,yes (owner 2026-12-24),,yes,yes
 tool_cone_pipette,review,https://qte77.github.io/agentic-cax-gauge/m3/tool_cone_pipette/report.html,cad/so101/tool_changer.py,yes (owner 2026-12-24),,yes,yes
 tool_cone_robot,review,https://qte77.github.io/agentic-cax-gauge/m3/tool_cone_robot/report.html,cad/so101/tool_changer.py,yes (owner 2026-12-24),,yes,yes
-tool_dock,review,https://qte77.github.io/agentic-cax-gauge/m3/tool_dock/report.html,cad/so101/tool_dock.py,,,,
+tool_dock,review,https://qte77.github.io/agentic-cax-gauge/m3/tool_dock/report.html,cad/so101/tool_dock.py,yes (owner 2026-12-24),,yes,yes
