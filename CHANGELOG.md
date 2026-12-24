@@ -9,11 +9,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 ### Added
 
 - **EPLAN in the landscape (owner lead, 2026-12-24).** `docs/reference/landscape-adjacent.md`
-  §3.2 has an entry on EPLAN's download and app pages, its file formats (native files with no
-  published spec, an `.epj` XML export), its command line and API, and community MCP servers.
-  It also covers QElectroTech, an open-source alternative with XML files whose unreleased main
-  branch adds an MCP server and an EPLAN import. Rank: adjacent (low); nothing changes for this
-  project. The entry index in `landscape.md` has a row for it.
+  §3.2 has an entry on EPLAN's download and app pages, its file formats (we found no
+  published spec for the native files; there is an `.epj` XML export), its command line and
+  API, and community MCP servers. It also covers QElectroTech, an open-source alternative
+  with XML files whose unreleased main branch adds an MCP server and an EPLAN import. Rank:
+  adjacent (low); nothing changes for this project. The entry index in `landscape.md` has a
+  row for it.
 
 - **M3 answers for parts 4-11 (#17; #189, #192, #193, #196-#199).** `bench/m3-review.csv` has
   the owner's answers from 2026-12-20 and 2026-12-22, for parts 4-8 after the lead's advisory

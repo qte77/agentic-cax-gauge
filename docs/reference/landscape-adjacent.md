@@ -437,37 +437,40 @@ says otherwise.
 - **The pages.** The [software-downloads page][eplandl] lists licensed products (Electric P8,
   Preplanning, Pro Panel, Smart Production, Cable proD, Harness proD) and says chargeable
   downloads need a licence. Its download sign-in goes to downloads.eplan.com, and it links
-  apps.eplan.com as the Eplan Cloud login and Apps Dashboard. Both of those are sign-in pages;
-  we read no more of them than their headings. [eView Free][eviewfree] views uploaded project
+  apps.eplan.com as the Eplan Cloud login and Apps Dashboard. We read no more of those two
+  pages than their headings. [eView Free][eviewfree] views uploaded project
   backups in a browser.
 - **Text or binary.** We found no published spec for EPLAN's native project files. The
   [project export][eplanexport] (version 2.9 help) writes an `.epj` XML file that the help says
   can be edited in an external tool and imported again, so text access runs through a licensed
-  EPLAN on both ends. [AutomationML][eplanaml], a vendor-neutral XML format, covers PLC data
-  exchange only.
+  EPLAN on both ends. The help page we read describes [AutomationML][eplanaml], a vendor-neutral
+  XML format, for PLC data exchange.
 - **CLI and API.** The [command line][eplancli] (2026 help) runs an action, can suppress
-  dialogs (`/Quiet`) and close EPLAN afterwards (`/Auto`), and can open a gRPC port for API
-  remoting (`/EplanServerPort`). The [scripts page][eplanscripts] (2.9 help, dated 2020) says
-  scripts run without an API licence, while referencing extra assemblies needs the EPLAN API
-  Extension licence. The [Eplan Copilot page][eplancopilot] describes natural-language tasks
-  inside the platform, names no API or MCP, and lists automated actions as future work.
+  dialogs (`/Quiet`) and close EPLAN afterwards (`/Auto`), and can set the port of the gRPC
+  server used for API remoting (`/EplanServerPort`). The [scripts page][eplanscripts] (2.9
+  help, dated 2020) says scripts run without an API licence, while referencing extra
+  assemblies needs the EPLAN API Extension licence. The [Eplan Copilot page][eplancopilot]
+  describes natural-language tasks inside the platform, names no API or MCP, and lists
+  automated actions as future work.
 - **MCP.** We found no official EPLAN MCP server. Two community servers (both MIT) drive a
   running EPLAN install: [Canary-ECAD/eplan-mcp][canaryeplan], whose README points LLM readers to
   a separate file (we did not follow it), and [asckye/eplan-mcp][asckyeeplan], which needs
   Windows, EPLAN 2026, an API Extension licence and unsigned add-ins. None was tried by us.
 - **Open source.** [QElectroTech][qetrepo] (GPL-2.0) saves projects as `.qet` XML. Its main
   branch, newer than release 0.100 (2026-01-25), adds a stdio [MCP server][qetmcp] with headless
-  export, design-rule and layout checks, and an [EPLAN import][qetimport] that reads `.zw1` and
-  `.epdz` project archives. Neither is in release 0.100, and neither was tried by us.
+  export and with design-rule and layout checks (the checks need QElectroTech's scripting
+  switched on), and an [EPLAN import][qetimport] that reads `.zw1` project archives and `.epdz`
+  export archives. Neither is in release 0.100, and neither was tried by us.
 - **Similar commercial tools,** named by our search and not assessed: Zuken E3.series, WSCAD,
   Siemens Capital.
 
 **Our reading:** none of this is mechanical CAD, so nothing changes for this project. If
 electrical schematics ever come into scope, QElectroTech is the candidate: its files are text,
-it exports headless (which would feed the render gate), and its checks would be preflight only,
-because they test drawing rules, not whether the circuit is right. Its MCP README argues for
-reading the file over judging a screenshot; our render gate is for a human, not a model, so the
-two don't conflict. Rank: adjacent (low).
+and, once the unreleased MCP server ships and we have tried it, its headless export could feed
+the render gate. Its checks would be preflight only, because they test drawing rules, not
+whether the circuit is right. Its MCP README argues for reading the file over judging a
+screenshot; our render gate is for a human, not a model, so the two don't conflict.
+Rank: adjacent (low).
 
 **Added 2026-11-12 — [BenchCAD 2.0][benchcad2], a benchmark for exactly this question,
 scored differently.** Verified directly against its two GitHub repos — the scoring harness
