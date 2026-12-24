@@ -134,7 +134,7 @@ cores: run browser jobs one at a time.
 | ~~**W-P4**~~ | lead | **Done 2026-12-20 (#189).** `dpette_handle` row: verdict `unsure`, `defects` "unsure (owner 2026-12-20, after the lead's advisory look); no defect recorded", `found_by` empty, both view columns `yes`. Merged |
 | ~~**W-ORBIT**~~ | worker | **Done 2026-12-20 (#191):** 16 orbits drawn, check rows and PNGs unchanged. All 16 M3 reports embed a drawn orbit on the live site, with verdicts unchanged. Merged |
 | ~~**G1**~~ | owner | **Done 2026-12-20:** the owner answered "Continue, parts 5-16" |
-| ~~**M3 rest**~~ | owner via lead | **Done 2026-12-24 (#201, #203, #204 and this PR).** The CSV filled for parts 5-16. Parts 5-7 done 2026-12-20, parts 8-11 on 2026-12-22, parts 12-16 on 2026-12-24 |
+| ~~**M3 rest**~~ | owner via lead | **Done 2026-12-24 (#201, #203-#205).** The CSV filled for parts 5-16. Parts 5-7 done 2026-12-20, parts 8-11 on 2026-12-22, parts 12-16 on 2026-12-24 |
 | **VIEWS** | lead | The decision rule's outcome in plan 001's VIEWS row |
 
 ## Worker brief: W-ORBIT

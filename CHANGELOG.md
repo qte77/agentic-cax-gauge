@@ -16,7 +16,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   adjacent (low); nothing changes for this project. The entry index in `landscape.md` has a
   row for it.
 
-- **M3 answers for parts 12-16 (#17; #201, #203, #204 and this PR).** `bench/m3-review.csv`
+- **M3 answers for parts 12-16 (#17; #201, #203-#205).** `bench/m3-review.csv`
   has the owner's answers from 2026-12-24, and all 16 parts are now recorded. `pipette_mount`
   is no, with five defects: the four from the owner's 2026-11-11 review, now coded, plus a blind
   bore (two mechanism, one load-path, one interface, one phantom-feature). One was found from
