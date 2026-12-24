@@ -16,6 +16,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   adjacent (low); nothing changes for this project. The entry index in `landscape.md` has a
   row for it.
 
+- **The M3 decision rule is applied (#17, #PRNUM).** From the owner's answers only:
+  `found_by` counts 7 render and 1 source, so the render stays the primary gate. Every part says
+  an intent view and a section view would help. The owner says the one defect found from the
+  source, `pipette_mount`'s ejector cutout, would have shown in both. Under `bench/rubric.md`
+  the outcome is to build both views, optional and hidden by default; plan 001's VIEWS row
+  records it, and plan 006 is done. Neither view is built yet.
 - **M3 answers for parts 12-16 (#17; #201, #203-#205).** `bench/m3-review.csv`
   has the owner's answers from 2026-12-24, and all 16 parts are now recorded. `pipette_mount`
   is no, with five defects: the four from the owner's 2026-11-11 review, now coded, plus a blind
