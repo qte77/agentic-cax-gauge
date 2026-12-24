@@ -16,7 +16,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   adjacent (low); nothing changes for this project. The entry index in `landscape.md` has a
   row for it.
 
-- **The M3 decision rule is applied (#17, #PRNUM).** From the owner's answers only:
+- **The M3 decision rule is applied (#17, #206).** From the owner's answers only:
   `found_by` counts 7 render and 1 source, so the render stays the primary gate. Every part says
   an intent view and a section view would help. The owner says the one defect found from the
   source, `pipette_mount`'s ejector cutout, would have shown in both. Under `bench/rubric.md`

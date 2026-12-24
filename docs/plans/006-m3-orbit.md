@@ -135,7 +135,7 @@ cores: run browser jobs one at a time.
 | ~~**W-ORBIT**~~ | worker | **Done 2026-12-20 (#191):** 16 orbits drawn, check rows and PNGs unchanged. All 16 M3 reports embed a drawn orbit on the live site, with verdicts unchanged. Merged |
 | ~~**G1**~~ | owner | **Done 2026-12-20:** the owner answered "Continue, parts 5-16" |
 | ~~**M3 rest**~~ | owner via lead | **Done 2026-12-24 (#201, #203-#205).** The CSV filled for parts 5-16. Parts 5-7 done 2026-12-20, parts 8-11 on 2026-12-22, parts 12-16 on 2026-12-24 |
-| ~~**VIEWS**~~ | lead | **Done 2026-12-24 (#PRNUM).** The decision rule's outcome in plan 001's VIEWS row: build both views |
+| ~~**VIEWS**~~ | lead | **Done 2026-12-24 (#206).** The decision rule's outcome in plan 001's VIEWS row: build both views |
 
 ## Worker brief: W-ORBIT
 
