@@ -2,8 +2,8 @@
 title: Plan 006 — the M3 reports in 3D, and the rest of the M3 review
 purpose: Onboard the next session to rebuild the 16 M3 reports with the orbit, record the owner's M3 answers and settle the rubric's stop rule, with workers in parallel worktrees, without re-mapping
 created: 2026-12-20
-updated: 2026-12-22
-status: live — G1 answered "continue"; M3 parts 5-16 in progress
+updated: 2026-12-24
+status: live — G1 answered "continue"; all 16 M3 parts recorded; step 4, the decision rule, next
 ---
 
 # Plan 006: the M3 reports in 3D, and the rest of the M3 review
