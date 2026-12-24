@@ -11,7 +11,7 @@ plate_holder,review,https://qte77.github.io/agentic-cax-gauge/m3/plate_holder/re
 tip_rack_holder,review,https://qte77.github.io/agentic-cax-gauge/m3/tip_rack_holder/report.html,cad/labware/tip_rack_holder.py,yes (owner 2026-12-22),,yes,yes
 gripper_tips,review,https://qte77.github.io/agentic-cax-gauge/m3/gripper_tips/report.html,cad/so101/gripper_tips.py,yes (owner 2026-12-22),,yes,yes
 pipette_mount,review,https://qte77.github.io/agentic-cax-gauge/m3/pipette_mount/report.html,cad/so101/pipette_mount.py,"no (owner 2026-12-24, after the lead's advisory look, defects 1-4 from the owner's 2026-11-11 review in plan §5 M2 row); phantom-feature: ejector cutout removes nothing, its box lies inside the 20.6 mm bore; mechanism: clamp screws run along Y in the x=0 split plane, so cannot tighten it; load-path: clamp halves joined only by the plate; interface: plate has no bolt holes; mechanism: the uncut plate closes the bore, so it is blind",source; render; render; render; render,yes,yes
-tool_cone_gripper,review,https://qte77.github.io/agentic-cax-gauge/m3/tool_cone_gripper/report.html,cad/so101/tool_changer.py,,,,
-tool_cone_pipette,review,https://qte77.github.io/agentic-cax-gauge/m3/tool_cone_pipette/report.html,cad/so101/tool_changer.py,,,,
+tool_cone_gripper,review,https://qte77.github.io/agentic-cax-gauge/m3/tool_cone_gripper/report.html,cad/so101/tool_changer.py,yes (owner 2026-12-24),,yes,yes
+tool_cone_pipette,review,https://qte77.github.io/agentic-cax-gauge/m3/tool_cone_pipette/report.html,cad/so101/tool_changer.py,yes (owner 2026-12-24),,yes,yes
 tool_cone_robot,review,https://qte77.github.io/agentic-cax-gauge/m3/tool_cone_robot/report.html,cad/so101/tool_changer.py,,,,
 tool_dock,review,https://qte77.github.io/agentic-cax-gauge/m3/tool_dock/report.html,cad/so101/tool_dock.py,,,,
