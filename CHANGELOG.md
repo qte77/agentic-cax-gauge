@@ -30,7 +30,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   `tool_cone_gripper`, `tool_cone_pipette`, `tool_cone_robot` and `tool_dock` are yes. For
   `tool_cone_robot` the owner kept yes after an advisory VLM read said no: the cone cut passes
   through the plate and removes the M3 and dowel holes, and the mesh agrees. All five rows say
-  an intent view and a section view would help. The decision rule (plan 006 step 4) is next.
+  an intent view and a section view would help.
 - **M3 answers for parts 4-11 (#17; #189, #192, #193, #196-#199).** `bench/m3-review.csv` has
   the owner's answers from 2026-12-20 and 2026-12-22, for parts 4-8 after the lead's advisory
   look. `dpette_handle` and `dpette_ejector_lever` are unsure with no defect recorded.
