@@ -3,7 +3,7 @@ title: Plan 006 — the M3 reports in 3D, and the rest of the M3 review
 purpose: Onboard the next session to rebuild the 16 M3 reports with the orbit, record the owner's M3 answers and settle the rubric's stop rule, with workers in parallel worktrees, without re-mapping
 created: 2026-12-20
 updated: 2026-12-24
-status: live — G1 answered "continue"; all 16 M3 parts recorded; step 4, the decision rule, next
+status: done — all 16 M3 parts recorded; the decision rule says build both views (plan 001, row VIEWS)
 ---
 
 # Plan 006: the M3 reports in 3D, and the rest of the M3 review
@@ -20,8 +20,8 @@ branch. Only you ask the owner, through AskUserQuestion,
 with a short summary and a to-do list. A worker never asks the owner and never merges.
 
 **State on 2026-12-24:** step 1 is done: W-P4 merged in #189, W-ORBIT in #191, and this
-plan in #190. G1 is answered: continue. All 16 parts are recorded; step 4, the decision
-rule, is next.
+plan in #190. G1 is answered: continue. All 16 parts are recorded, and step 4 is done: the
+decision rule says build both views (plan 001, row VIEWS).
 Open PR: #187, a dark orbit canvas, **on hold
 by the owner** (its CodeFactor check fails on files it does not change). Since #191 its new
 viewer test also covers the 16 M3 viewer copies, so it needs main merged in and those copies
@@ -135,7 +135,7 @@ cores: run browser jobs one at a time.
 | ~~**W-ORBIT**~~ | worker | **Done 2026-12-20 (#191):** 16 orbits drawn, check rows and PNGs unchanged. All 16 M3 reports embed a drawn orbit on the live site, with verdicts unchanged. Merged |
 | ~~**G1**~~ | owner | **Done 2026-12-20:** the owner answered "Continue, parts 5-16" |
 | ~~**M3 rest**~~ | owner via lead | **Done 2026-12-24 (#201, #203-#205).** The CSV filled for parts 5-16. Parts 5-7 done 2026-12-20, parts 8-11 on 2026-12-22, parts 12-16 on 2026-12-24 |
-| **VIEWS** | lead | The decision rule's outcome in plan 001's VIEWS row |
+| ~~**VIEWS**~~ | lead | **Done 2026-12-24 (#206).** The decision rule's outcome in plan 001's VIEWS row: build both views |
 
 ## Worker brief: W-ORBIT
 
