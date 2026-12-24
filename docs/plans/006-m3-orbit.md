@@ -19,9 +19,9 @@ You create the worktrees, open the PRs, review and merge; a worker commits and p
 branch. Only you ask the owner, through AskUserQuestion,
 with a short summary and a to-do list. A worker never asks the owner and never merges.
 
-**State on 2026-12-22:** step 1 is done: W-P4 merged in #189, W-ORBIT in #191, and this
-plan in #190. G1 is answered: continue. Parts 5-11 are recorded; resume step 3 at part 12,
-`pipette_mount`, whose 2026-11-11 defects still need codes, `found_by` and the view columns.
+**State on 2026-12-24:** step 1 is done: W-P4 merged in #189, W-ORBIT in #191, and this
+plan in #190. G1 is answered: continue. Parts 5-12 are recorded; resume step 3 at part 13,
+`tool_cone_gripper`, the first of the three `tool_changer.py` parts.
 Open PR: #187, a dark orbit canvas, **on hold
 by the owner** (its CodeFactor check fails on files it does not change). Since #191 its new
 viewer test also covers the 16 M3 viewer copies, so it needs main merged in and those copies
@@ -105,7 +105,7 @@ refreshed before it can merge. #185 was closed on 2026-12-22 by the owner's deci
 | Smoke check | `scripts/release_smoke.py` lines 70-78 | `PAGES` and `ORBIT_PAGES`. Unit tests in `tests/test_release_smoke.py` |
 | M3 reports | `site/m3/<part>/` (16 folders), `parts.tsv`, `so101.txt` | Built 2026-11-13 (#95) from so101 `fab9acc`, without `--orbit`. Linked from `site/index.html` around line 75 |
 | so101 checkout | `/workspaces/qte77/so101-biolab-automation`, a shallow clone at `6ca9ba0` | `6ca9ba0` is 1 commit ahead of `fab9acc`, and none of its 12 files is under `hardware/stl/` or `src/hardware/` (GitHub compare, 2026-12-20). The repo is archived and read-only |
-| M3 answers | `bench/m3-review.csv` | Columns: part, verdict, report, source, defects, found_by, intent_view_would_help, section_view_would_help. Rows 1-3 were answered 2026-12-19 (#181). `pipette_mount` has its 2026-11-11 defects, with no `found_by` or views yet |
+| M3 answers | `bench/m3-review.csv` | Columns: part, verdict, report, source, defects, found_by, intent_view_would_help, section_view_would_help. Rows 1-3 were answered 2026-12-19 (#181). `pipette_mount` (2026-12-24) keeps its 2026-11-11 defects, now coded, plus a blind bore |
 | Rubric | `bench/rubric.md` | Verdicts at line 13, reason codes after it, how to write answers at lines 38-47 (stop rule at 47), the decision rule at lines 49-58 |
 | Advisory check | `bench/m3-lead-check.md` | One section per part from `dpette_handle` on. Not a verdict |
 | Plan rows | `docs/plans/001-v0.md` §5 rows **M3** and **VIEWS** (search for them) | Strike or update in the PR that changes them |
@@ -134,7 +134,7 @@ cores: run browser jobs one at a time.
 | ~~**W-P4**~~ | lead | **Done 2026-12-20 (#189).** `dpette_handle` row: verdict `unsure`, `defects` "unsure (owner 2026-12-20, after the lead's advisory look); no defect recorded", `found_by` empty, both view columns `yes`. Merged |
 | ~~**W-ORBIT**~~ | worker | **Done 2026-12-20 (#191):** 16 orbits drawn, check rows and PNGs unchanged. All 16 M3 reports embed a drawn orbit on the live site, with verdicts unchanged. Merged |
 | ~~**G1**~~ | owner | **Done 2026-12-20:** the owner answered "Continue, parts 5-16" |
-| **M3 rest** | owner via lead | The CSV filled for parts 5-16. Parts 5-7 done 2026-12-20, parts 8-11 on 2026-12-22 |
+| **M3 rest** | owner via lead | The CSV filled for parts 5-16. Parts 5-7 done 2026-12-20, parts 8-11 on 2026-12-22, part 12 on 2026-12-24 |
 | **VIEWS** | lead | The decision rule's outcome in plan 001's VIEWS row |
 
 ## Worker brief: W-ORBIT
