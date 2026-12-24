@@ -200,6 +200,12 @@
   },
   {
    "kind": "in-section",
+   "source": "entry:EPLAN, QElectroTech and EPLAN MCP servers (electrical CAE)",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
    "source": "entry:EdwinjJ1/3d-print-skill",
    "target": "3.2",
    "weight": 1
@@ -1057,6 +1063,14 @@
    "id": "entry:Duygun, factory plan graded by a frozen simulation (LinkedIn)",
    "kind": "entry",
    "label": "Duygun, factory plan graded by a frozen simulation (LinkedIn)",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-12-24",
+   "id": "entry:EPLAN, QElectroTech and EPLAN MCP servers (electrical CAE)",
+   "kind": "entry",
+   "label": "EPLAN, QElectroTech and EPLAN MCP servers (electrical CAE)",
    "rank": "adjacent (low)",
    "section": "3.2"
   },

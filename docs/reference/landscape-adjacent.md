@@ -428,6 +428,47 @@ a file an LLM can edit tells us nothing about whether the design is correct. It 
 for this project: the PCB track is "Not started: no trigger yet", and a post is not a trigger,
 because the owner decides. Rank: adjacent (low).
 
+**Added 2026-12-24 (owner lead) — EPLAN: electrical and panel CAE, its file formats and what
+an agent can reach.** The owner asked about EPLAN's download and app pages, about similar tools
+and open or reverse-engineered alternatives, whether the files are text or binary, and which
+interfaces (API, MCP, CLI) exist. Each point below was read at source on 2026-12-24 unless it
+says otherwise.
+
+- **The pages.** The [software-downloads page][eplandl] lists licensed products (Electric P8,
+  Preplanning, Pro Panel, Smart Production, Cable proD, Harness proD) and says chargeable
+  downloads need a licence. Its download sign-in goes to downloads.eplan.com, and it links
+  apps.eplan.com as the Eplan Cloud login and Apps Dashboard. Both of those are sign-in pages;
+  we read no more of them than their headings. [eView Free][eviewfree] views uploaded project
+  backups in a browser.
+- **Text or binary.** We found no published spec for EPLAN's native project files. The
+  [project export][eplanexport] (version 2.9 help) writes an `.epj` XML file that the help says
+  can be edited in an external tool and imported again, so text access runs through a licensed
+  EPLAN on both ends. [AutomationML][eplanaml], a vendor-neutral XML format, covers PLC data
+  exchange only.
+- **CLI and API.** The [command line][eplancli] (2026 help) runs an action, can suppress
+  dialogs (`/Quiet`) and close EPLAN afterwards (`/Auto`), and can open a gRPC port for API
+  remoting (`/EplanServerPort`). The [scripts page][eplanscripts] (2.9 help, dated 2020) says
+  scripts run without an API licence, while referencing extra assemblies needs the EPLAN API
+  Extension licence. The [Eplan Copilot page][eplancopilot] describes natural-language tasks
+  inside the platform, names no API or MCP, and lists automated actions as future work.
+- **MCP.** We found no official EPLAN MCP server. Two community servers (both MIT) drive a
+  running EPLAN install: [Canary-ECAD/eplan-mcp][canaryeplan], whose README points LLM readers to
+  a separate file (we did not follow it), and [asckye/eplan-mcp][asckyeeplan], which needs
+  Windows, EPLAN 2026, an API Extension licence and unsigned add-ins. None was tried by us.
+- **Open source.** [QElectroTech][qetrepo] (GPL-2.0) saves projects as `.qet` XML. Its main
+  branch, newer than release 0.100 (2026-01-25), adds a stdio [MCP server][qetmcp] with headless
+  export, design-rule and layout checks, and an [EPLAN import][qetimport] that reads `.zw1` and
+  `.epdz` project archives. Neither is in release 0.100, and neither was tried by us.
+- **Similar commercial tools,** named by our search and not assessed: Zuken E3.series, WSCAD,
+  Siemens Capital.
+
+**Our reading:** none of this is mechanical CAD, so nothing changes for this project. If
+electrical schematics ever come into scope, QElectroTech is the candidate: its files are text,
+it exports headless (which would feed the render gate), and its checks would be preflight only,
+because they test drawing rules, not whether the circuit is right. Its MCP README argues for
+reading the file over judging a screenshot; our render gate is for a human, not a model, so the
+two don't conflict. Rank: adjacent (low).
+
 **Added 2026-11-12 — [BenchCAD 2.0][benchcad2], a benchmark for exactly this question,
 scored differently.** Verified directly against its two GitHub repos — the scoring harness
 [BenchCAD-org/benchcad-2-main][benchcad2] and the data pipeline [BenchCAD-org/benchcad-2][benchcad2data]
@@ -827,3 +868,15 @@ own.
 [kicadsexpr]: https://dev-docs.kicad.org/en/file-formats/sexpr-intro/index.html
 [altiumsave]: https://www.altium.com/documentation/altium-designer/saving-projects-documents
 [altiumagentic]: https://www.altium.com/documentation/altium-365/requirements-portal/agentic-requirements-engineering
+[eplandl]: https://www.eplan.com/us-en/services/software-downloads/
+[eviewfree]: https://www.eplan.com/int/en/support/eview-free.html
+[eplanexport]: https://eplan.help/en-us/Infoportal/Content/Plattform/2.9/Content/htm/projects_h_exportieren.htm
+[eplanaml]: https://www.eplan.help/en-us/Infoportal/Content/Plattform/2023/Content/htm/plcgui_k_amlbusdatenaustausch.htm
+[eplancli]: https://www.eplan.help/en-US/Infoportal/content/api/2026/Command%20line%20parameters.html
+[eplanscripts]: https://www.eplan.help/en-us/Infoportal/Content/api/2.9/Scripts.html
+[eplancopilot]: https://www.eplan.com/us-en/products/innovations/eplan-copilot/
+[canaryeplan]: https://github.com/Canary-ECAD/eplan-mcp
+[asckyeeplan]: https://github.com/asckye/eplan-mcp
+[qetrepo]: https://github.com/qelectrotech/qelectrotech-source-mirror
+[qetmcp]: https://github.com/qelectrotech/qelectrotech-source-mirror/blob/master/misc/qet-mcp/README.md
+[qetimport]: https://github.com/qelectrotech/qelectrotech-source-mirror/blob/master/tools/eplan_import/README.md
