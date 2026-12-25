@@ -6,14 +6,16 @@
 > broken," never "correct."**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/status-M2%20closed%2C%20M3%20review%20under%20way-blue.svg)](docs/plans/001-v0.md)
+[![Status](https://img.shields.io/badge/status-M3%20review%20done%2C%20views%20next-blue.svg)](docs/plans/001-v0.md)
 ![Version](https://img.shields.io/badge/version-0.3.0-blue.svg)
 
 **Status:** M2 closed — `caxgauge check` runs preflight, a browser load check and a
 four-view render, and writes a review report. Its first real review (the so101 pipette mount:
 every check green, four design defects found by the human) is the gate working as designed.
-M3 (adoption) has started: every so101 part with an exported STL now has a report, awaiting
-the human's per-part review. **[Sample reports](https://qte77.github.io/agentic-cax-gauge/)** —
+The M3 review is done: the human reviewed every so101 part with an exported STL, and the
+render stays the primary gate. Next, two optional views beside the renders: the design's
+claimed features and a cut through the part ([plan 007](docs/plans/007-views.md)). Wiring a
+consumer repo waits until there is one. **[Sample reports](https://qte77.github.io/agentic-cax-gauge/)** —
 two fixtures, the silent-fusion defect, the so101 parts, and the benchmark pilot. Start here: [`docs/README.md`](docs/README.md), the map of what to
 read and in what order.
 
@@ -89,7 +91,7 @@ v0 is three milestones, each independently shippable, plus one data-gated BIM mi
 |---|---|---|
 | **M1** | Scaffold | `make validate` passes green on an empty package |
 | **M2** | The honest gate | A human looks at a real part's render + verdict and decides |
-| **M3** | Adoption | A consumer repo runs the gauge on its real parts |
+| **M3** | Adoption | The so101 review is done (2026-12-24); a consumer repo running the gauge on its real parts waits until one exists |
 | **MB** | BIM preflight (IFC) — dormant until a BIM user's data lands | The gauge checks a real IFC model (schema, IDS, clash, per-element mesh) and a human decides |
 
 After that, nothing starts without a stated trigger: a regression spec when a real part is
