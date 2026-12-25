@@ -16,6 +16,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   adjacent (low); nothing changes for this project. The entry index in `landscape.md` has a
   row for it.
 
+- **Plan 007: building the two views (#17).** `docs/plans/007-views.md` plans `--intent` (the
+  design's claimed features, listed beside the renders) and `--section` (a cut through the
+  part). Both are optional and off by default, and neither is a check. The plan opens with a
+  handoff and a code map; two workers build in parallel worktrees, then one wires the CLI.
+  Nothing is built yet.
 - **The M3 decision rule is applied (#17, #206).** From the owner's answers only:
   `found_by` counts 7 render and 1 source, so the render stays the primary gate. Every part says
   an intent view and a section view would help. The owner says the one defect found from the
