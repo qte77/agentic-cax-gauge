@@ -1,7 +1,7 @@
 # Docs map
 
 M2 is closed (`caxgauge check`: preflight, browser load, render, report); the M3 review is
-done, and the two views it chose are next (plan 007) — see the plan's opening status. The reference docs are research you do not need to
+done, and the two views it chose are next (plan 007) — see plan 001's opening status. The reference docs are research you do not need to
 build.
 Development workflow lives in [`../CONTRIBUTING.md`](../CONTRIBUTING.md), agent rules in
 [`../AGENTS.md`](../AGENTS.md).
