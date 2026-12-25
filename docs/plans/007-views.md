@@ -22,8 +22,9 @@ AskUserQuestion, with a short summary and a to-do list. A worker never asks the 
 blocked it stops and reports to you.
 
 **State on 2026-12-25:** nothing is built. Main is at `9b97d08`. Open PR: #187 (dark orbit
-canvas), **on hold by the owner**; it edits `src/caxgauge/viewer/index.html`, the file W-SECTION
-owns, so expect a conflict there later. Leave #187 alone.
+canvas), **on hold by the owner**; it edits `src/caxgauge/viewer/index.html` and
+`viewer/README.md`, W-SECTION's files, and the site viewer copies, so expect a conflict there
+later. Leave #187 alone.
 
 **Do this, in order:**
 
@@ -33,7 +34,10 @@ owns, so expect a conflict there later. Leave #187 alone.
    Give each worker its worktree's path and tell it to work only there: one worker per
    worktree, never two in one, and never in the main checkout.
 2. **Merge both** as they come in, in either order. Neither changes what the CLI does, so neither
-   needs a CHANGELOG entry; W-WIRE writes one for the whole feature.
+   needs a CHANGELOG entry; W-WIRE writes one for the whole feature. Workers don't edit this
+   plan: before you merge a worker's PR, add a commit to its branch that strikes its row. The
+   two rows are adjacent lines, so the second PR needs `origin/main` merged in first; resolve
+   that conflict yourself and check the worker's changed lines are still the reviewed ones.
 3. **Then W-WIRE**, serial, from the new `origin/main`: the two CLI switches, the docs, and the
    `make site` sample. Brief below.
 4. **Owner gate G1** once W-WIRE has merged: the owner looks at the sample. See
@@ -47,7 +51,8 @@ owns, so expect a conflict there later. Leave #187 alone.
   runs neither markdownlint nor lychee, which CI does.
 - A change under `src/caxgauge/viewer/`, `render.py` or `browser.py` also needs
   `make test_browser`, which is not in CI. It prints `SKIP` when `CAXGAUGE_POLYFETCH_DIR` is not
-  set; a skipped run does not count. Paste the summary line of a run that ran into the PR body.
+  set; a skipped run does not count. Paste the summary line of a run that ran and passed into
+  the PR body.
 - One fresh sonnet reviewer, given the diff and not your conclusion.
 - Squash-merge pinned to the reviewed head commit, after all six checks pass: CodeFactor, make
   validate, lychee, markdownlint, CodeQL and Analyze (python).
@@ -56,10 +61,13 @@ owns, so expect a conflict there later. Leave #187 alone.
 
 **Rules that bind every worker** (`.claude/rules/verification-honesty.md`):
 
-- Both views are aids for the human. Neither is a check, neither gates, neither changes a verdict.
+- Both views are aids for the human. Neither is a check and neither gates: no view can turn
+  `fail` or `preflight-only` into `review`. The one way a view touches the verdict is D4: a
+  section the user asked for that fails to capture fails the render, as any missing view does.
 - The word "verified" does not appear in any output.
-- Without `--intent` and `--section` the report and its JSON are unchanged (byte for byte, as
-  `tests/test_cli.py` already tests for `--orbit`).
+- Without `--intent` and `--section` nothing changes: `report.json` gets no new key (not even
+  `"intent": null`), the HTML no new markup or CSS, and no extra PNG is written. Test it as
+  `tests/test_report.py` 190-193 does for `--orbit` (the JSON compared as text).
 - No CDN or other third-party request at runtime; the viewer uses the vendored three.js only.
 - Don't open `bench/blind-key.csv`. Don't touch `site/bench*/`.
 
@@ -67,16 +75,17 @@ owns, so expect a conflict there later. Leave #187 alone.
 
 | # | Item | Gate | Done-when |
 |---|---|---|---|
-| **W-SECTION** | Section view in the viewer and the renderer (brief below) | agent | A viewer URL with `section=<axis>[@<offset>]` renders the part cut by one plane, the cut facing the camera; `render_views(..., section=...)` captures one extra PNG; a browser test shows the section PNG of `feature_absorbed_buggy.stl` differs from the same preset uncut; `make validate` passes and `make test_browser` ran (not skipped) |
-| **W-INTENT** | Intent file model and the report table (brief below) | agent | `load_intent(path)` returns the parsed features or raises a clear error on a malformed file; `build_report(..., intent=...)` puts a table captioned "Claimed by the design, not checked" beside the views and the same data in `report.json`; every field escaped; without `intent` the HTML and JSON are unchanged; `make validate` passes |
-| **W-WIRE** | CLI switches, docs, sample (brief below) | agent, after W-SECTION and W-INTENT | `caxgauge check --intent FILE --section AXIS[@OFFSET]` works; a malformed intent file or axis exits 2; README's switch table, CONTRIBUTING, `viewer/README.md` and CHANGELOG describe both; `make site` builds the pipette-mount sample with both views |
+| **W-SECTION** | Section view in the viewer and the renderer (brief below) | agent | A viewer URL with `section=<axis>[@<offset>]` renders the part cut by one plane, the cut facing the camera; `render_views(..., section=...)` captures one extra PNG; a browser test on `feature_absorbed_buggy.stl` compares the part's pixels with the label's area left out (the label text changes with the cut, so a whole-image diff proves nothing) and shows the cut differs from the uncut preset and two offsets differ from each other; `make validate` passes and `make test_browser` ran and passed |
+| **W-INTENT** | Intent file model and the report table (brief below) | agent | `load_intent(path)` returns the parsed features or raises a clear error on a malformed file; `build_report(..., intent=...)` puts a table captioned "Claimed by the design, not checked" beside the views and the same data in `report.json`; every field escaped; without `intent` the JSON has no `intent` key and the HTML no intent markup or CSS; `make validate` passes |
+| **W-WIRE** | CLI switches, docs, sample (brief below) | agent, after W-SECTION and W-INTENT | A CLI test shows `--section` reaches `render_views` and the section figure appears in the report, and `--intent` puts the table in it; a malformed intent file or axis exits 2; README's switch table, CONTRIBUTING and CHANGELOG describe both; `make site` builds the pipette-mount sample with the intent table and a cut at the ejector cutout's height, and all four regenerated sample directories are committed; `make test_browser` (including the release-smoke test, which counts images) ran and passed |
 | **G1** | Owner looks at the pipette-mount sample | **owner** | The owner's answer is recorded in plan 001 row VIEWS, and that row is struck or reopened by it |
 
 ## Owner gates
 
 - **G1, after W-WIRE merges.** One AskUserQuestion. Summary: the pipette-mount report now shows
-  the design's claimed features and a cut through the bore; the defect the owner said would show
-  in both views is the ejector cutout that removes nothing inside the 20.6 mm bore. Ask: does the
+  the design's claimed features and a cut across the barrel at the ejector cutout's height; the
+  defect the owner said would show in both views is the ejector cutout that removes nothing
+  inside the 20.6 mm bore. Ask: does the
   report show it? Options: shows it in both views; shows it in one (which); shows it in neither.
   No "(Recommended)" and no suggested answer: this is a review answer, like the M3 asks. A
   timeout is not an answer; note it in the plan and ask again when the owner next writes.
@@ -99,8 +108,9 @@ override at G1.
   y ≥ offset), `z` uses `top` (keeps z ≤ offset). A cut on the far side would produce a PNG that
   looks like the uncut view, which is why the done-when compares the two.
 - **D4, a failed section capture:** it fails the render like any requested view that is missing
-  (the existing path in `render_views`). The section view adds no check, but a view the user asked
-  for and did not get must not pass quietly.
+  (the existing path in `render_views`), so the verdict becomes `fail`. This is the one exception
+  to "a view never touches the verdict", and it only ever makes the verdict worse: a view the
+  user asked for and did not get must not pass quietly.
 - **D5, not built:** ghost overlays of the claimed features in the viewer, and an interactive cut
   in the orbit. Trigger to reopen: the owner asks for one at G1.
 - **D6, who adopts the switches:** `make site` uses both for the pipette-mount sample only.
@@ -117,11 +127,13 @@ override at G1.
 | `src/caxgauge/intent.py` (new), `tests/test_intent.py` (new) | W-INTENT |
 | `src/caxgauge/report.py`, `tests/test_report.py` | W-INTENT |
 | `src/caxgauge/cli.py`, `tests/test_cli.py`, `Makefile`, `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md` | W-WIRE |
-| `tests/fixtures/pipette_mount.intent.json` (new), `site/so101-pipette-mount/` | W-WIRE |
-| `docs/plans/001-v0.md`, this plan | lead (each worker strikes only its own row here) |
+| `scripts/release_smoke.py`, `tests/test_release_smoke.py` | W-WIRE |
+| `tests/fixtures/pipette_mount.intent.json` (new); `site/good-box/`, `site/boss-intended/`, `site/boss-buggy/`, `site/so101-pipette-mount/` (all four, since `make site` rewrites them) | W-WIRE |
+| `docs/plans/001-v0.md`, this plan | lead only |
 
-W-WIRE adds a one-line note on `--section` to `viewer/README.md` only if W-SECTION's text does
-not already cover the CLI; otherwise that file stays W-SECTION's.
+The table keeps the two parallel workers apart. W-WIRE runs alone after both have merged, so it
+may also change wording in their files where the fifth image makes it wrong (for example "the
+four views" in `report.py` `_orbit_html`); it names each such change in its PR.
 
 ## Code, file and source map
 
@@ -137,11 +149,11 @@ Line numbers as of `9b97d08`. Re-check with `grep -n` before editing; they drift
 
 ### Report — `src/caxgauge/report.py` (277 lines)
 
-- `class Report` 34 (add `intent`), `build_report` 53-92 (keyword `source` is the pattern),
+- `class Report` 34 (add `intent`), `build_report` 53-91 (keyword `source` is the pattern),
   `write_report` 94, `_as_json` 121, `_source_html` 232-242 (the pattern for `_intent_html`:
   escaped, captioned "Not checked"), `_as_html` 245-277 (the views `div`, then the orbit, then
   the source, then the checks table).
-- Verdict logic is in `build_report` 77-81: any `FAIL` → `fail`; a skipped render →
+- Verdict logic is in `build_report` 78-82: any `FAIL` → `fail`; a skipped render →
   `preflight-only`; else `review`. Neither view may touch it.
 
 ### Render — `src/caxgauge/verify/render.py` (212 lines)
@@ -168,7 +180,7 @@ Line numbers as of `9b97d08`. Re-check with `grep -n` before editing; they drift
 - Constants 88-100 (`VIEW_PRESETS` 100), `parseParams` 113-133 (reads `mesh`, `view`, `w`, `h`,
   `orbit`; add `section`), `loadGeometry` 135, `frameCamera` 181, `buildScene` 241-269
   (`MeshStandardMaterial` 245, `EdgesGeometry` lines 255), `showLabel` 271, `startOrbit` 292,
-  `main` 408-438 (`WebGLRenderer` 418; one `render` call, then `data-state="rendered"`).
+  `main` 408-437 (`WebGLRenderer` 418; one `render` call, then `data-state="rendered"`).
 - Query-parameter contract and camera presets: `src/caxgauge/viewer/README.md` (§Camera
   presets 34, §Framing, §Determinism).
 - Vendored three.js r186 in `viewer/vendor/three.module.js`. Its shader code contains
@@ -177,22 +189,31 @@ Line numbers as of `9b97d08`. Re-check with `grep -n` before editing; they drift
 
 ### Tests and fixtures
 
-- `tests/test_cli.py`: `test_source_option_puts_the_design_script_in_the_report` 110 and
-  `test_orbit_switch_copies_the_viewer_beside_the_report_and_default_does_not` 136 (the
-  default-unchanged pattern); `test_usage_errors_exit_2` 130.
-- `tests/test_report.py` (23 tests), `tests/verify/test_render.py`, `test_substrate.py`,
-  `test_types.py`, `test_browser.py`.
-- Markers in `pyproject.toml` 83-86: `cad`, `browser`, `ifc`; `make test` excludes them.
+- `tests/test_cli.py`: the `rendered` fixture 24-36 fakes `render_views(mesh, out)` (it must
+  accept the new keyword once W-WIRE passes it);
+  `test_source_option_puts_the_design_script_in_the_report` 110; `test_usage_errors_exit_2` 130;
+  `test_orbit_switch_copies_the_viewer_beside_the_report_and_default_does_not` 136 (compares the
+  parsed JSON, not the HTML).
+- `tests/test_report.py` (23 tests; 190-193 compares `report.json` as text with and without
+  `--orbit`), `tests/verify/test_render.py` (`_decode_png` 224, for pixel comparisons),
+  `test_substrate.py`, `test_types.py`, `test_browser.py`.
+- `scripts/release_smoke.py` 71-76: `PAGES` fixes how many images each sample page shows (4 for
+  the pipette mount); `tests/test_release_smoke.py` runs it under the `browser` marker.
+- Markers in `pyproject.toml` 84-88: `cad`, `browser`, `ifc`; `make test` excludes them.
 - Fixtures: `tests/fixtures/feature_absorbed_buggy.stl` and `feature_absorbed_intended.stl` (a
   boss lost in a fusion; the buggy one is the cut-test case), built by `make_fixtures.py`.
 
 ### Build and samples
 
-- `Makefile`: `validate` 85, `test_browser` 68, `site` 120-135 (the pipette-mount line is the
-  last `expect`), `release_smoke` 149.
+- `Makefile`: `SO101 ?= ../so101-biolab-automation` 114 (relative, so `report.json` stays free of
+  machine paths), `validate` 85, `test_browser` 68, `site` 120-135 (it rewrites all four sample
+  directories; the pipette-mount line is the last `expect`), `release_smoke` 149.
 - `site/so101-pipette-mount/` is the sample W-WIRE extends. The so101 source is
   `../so101-biolab-automation/src/hardware/cad/so101/pipette_mount.py` (so101 at `6ca9ba0`): the
-  barrel axis is Z; `button_cut` at line 73 is the ejector cutout, inside the bore.
+  barrel axis is Z; the plate spans z -2.5 to 2.5 and the clamp reaches z 47.5, so the bbox
+  centre is z 22.5; `button_cut` at line 73, the ejector cutout, is centred at z 38.5 inside the
+  bore. A 2 mm split gap runs through x = 0 (lines 67-70). So neither default cut shows the
+  cutout: W-WIRE names the offset.
 - `bench/m3-so101.sh` builds the M3 reports; per D6 it is not changed.
 
 ### Prior notes
@@ -219,46 +240,59 @@ Branch `feat/section-view`, worktree `/tmp/caxgauge-wt/section`.
    untested; if it does not work, say so and propose another.
 2. RED: tests for `page_url(..., section=...)` (query carries it; absent when `None`), for
    `render_views(..., section=...)` (one extra requested view, file name per D2, a failed capture
-   fails the render per D4), and a `@pytest.mark.browser` test: the section PNG of
-   `feature_absorbed_buggy.stl` differs from the uncut PNG of the same preset.
+   fails the render per D4), and a `@pytest.mark.browser` test on `feature_absorbed_buggy.stl`:
+   decode the PNGs (`_decode_png`), leave the label's area out, and show the cut differs from
+   the uncut preset and two offsets differ from each other. A whole-image diff is not enough:
+   the label text changes with the cut even when nothing is clipped.
 3. Viewer: parse `section=<axis>[@<offset>]`; an invalid value calls `fail()` like an unknown
    view. Apply the plane per D3. The label names the cut (`section x @ 12.5 mm`). Without
    `section` the page renders exactly as before.
 4. `viewer/README.md`: document the parameter and the camera pairing.
-5. Run `make validate` and `make test_browser`; open the PR with the browser summary line.
+5. Run `make validate` and `make test_browser` (it must run and pass); open the PR with the
+   browser summary line.
 
 ### W-INTENT
 
 Branch `feat/intent-view`, worktree `/tmp/caxgauge-wt/intent`.
 
-1. RED: `tests/test_intent.py`: a valid file loads; a missing `name`, an unknown key, a
-   non-string value and invalid JSON each raise one error type with a message naming the
-   problem. `tests/test_report.py`: with `intent` the HTML has the table, escaped (test with
-   `<script>` in a value), captioned "Claimed by the design, not checked", and `report.json`
-   carries the features; the verdict is the same with and without `intent`; without it the HTML
-   and JSON are unchanged.
+1. RED: `tests/test_intent.py`: a valid file loads; a missing `name`, an unknown key (at the top
+   level, e.g. `featurs`, and inside a feature), a non-string value and invalid JSON each raise
+   one error type with a message naming the problem. `tests/test_report.py`: with `intent` the
+   HTML has the table, escaped (test with `<script>` in a value), captioned "Claimed by the
+   design, not checked", and `report.json` carries the features; the verdict is the same with
+   and without `intent`; without it `report.json` has no `intent` key and the HTML no intent
+   markup or CSS (emit any new CSS only when intent is given, as `_ORBIT_STYLE` is).
 2. `src/caxgauge/intent.py`: a pydantic model per D1 (`extra="forbid"`, strict strings) and
    `load_intent(path) -> Intent`. Raise `ValueError` with a short message; W-WIRE turns it into a
    usage error.
 3. `report.py`: `Report.intent`, `build_report(..., intent=None)`, `_intent_html` placed right
-   after the views, JSON in `_as_json`.
+   after the views, and an `intent` key in `_as_json` only when intent is given (unlike
+   `source`, which always writes a key).
 4. Run `make validate`; open the PR.
 
 ### W-WIRE
 
 Branch `feat/views-cli`, worktree `/tmp/caxgauge-wt/wire`, from `origin/main` after both merged.
 
-1. RED in `tests/test_cli.py`: `--intent` puts the table in the report; a malformed intent file
-   exits 2; `--section` with a bad axis exits 2 (add both to `test_usage_errors_exit_2`); with
-   neither switch the report is unchanged; `--section` with `--no-render` adds no PNG and says
-   nothing is rendered (the existing SKIP path).
+1. RED in `tests/test_cli.py`: `--intent` puts the table in the report; `--section z@5`
+   reaches `render_views` (extend the `rendered` fake to record its keyword) and the section
+   figure appears in the report; a malformed intent file exits 2; `--section` with a bad axis
+   exits 2 (add both to `test_usage_errors_exit_2`); with neither switch the report is
+   unchanged; `--section` with `--no-render` adds no PNG (the existing SKIP path).
 2. `cli.py`: `--intent FILE` (help: "Claimed features, listed beside the renders (not
    checked)"), `--section AXIS[@OFFSET]` (help: "Also render a cut through the part (not a
    check)"); parse both in argparse `type=` functions so errors exit 2.
 3. `tests/fixtures/pipette_mount.intent.json`: write the claimed features of
    `pipette_mount.py` in our own words (mount plate, clamp, barrel bore, clamp gap, ejector
-   cutout, screw holes). Add `--intent` and a `--section` through the bore to the pipette-mount
-   line of `make site`, run `make site`, commit the regenerated `site/so101-pipette-mount/`.
-4. Docs: README switch table (after `--source`), CONTRIBUTING if a command changed,
-   CHANGELOG one entry for both views, plan 001 row VIEWS points to this PR.
-5. Run the full gate plus `make test_browser`; open the PR. Then the lead asks G1.
+   cutout, screw holes). Check the STL's bbox first (z -2.5 to 47.5 expected, as in the code
+   map); then add `--intent` and `--section z@38.5`, a cut at the cutout's height, to the
+   pipette-mount line of `make site`. `make site` looks for so101 at `../so101-biolab-automation`
+   relative to the worktree; the lead creates a symlink `/tmp/caxgauge-wt/so101-biolab-automation`
+   to the real checkout (an absolute `SO101=` would put machine paths into `report.json`). Run
+   `make site` and commit all four regenerated sample directories.
+4. `scripts/release_smoke.py` `PAGES`: the pipette-mount page now shows 5 images. Fix "the four
+   views" wording where the fifth image makes it wrong (`report.py` `_orbit_html`, README).
+5. Docs: README switch table (after `--source`), CONTRIBUTING if a command changed, CHANGELOG
+   one entry for both views. The lead points plan 001 row VIEWS at the PR.
+6. Run the full gate plus `make test_browser` (it must run and pass, release smoke included);
+   open the PR. Then the lead asks G1.
