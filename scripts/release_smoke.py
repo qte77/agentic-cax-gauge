@@ -67,10 +67,10 @@ MATRIX: tuple[Cell, ...] = (
     Cell("iPad Mini landscape", device="iPad Mini landscape", viewport=None, touch=True),
 )
 
-# Page path under site/ -> how many images it must show (a report shows four views).
+# Page path under site/ -> how many images it must show (a report: four views and any cut).
 PAGES: dict[str, int] = {
     "index.html": 0,
-    "so101-pipette-mount/report.html": 4,
+    "so101-pipette-mount/report.html": 5,
     "m3/dpette_handle/report.html": 4,
     "graph/index.html": 0,
 }

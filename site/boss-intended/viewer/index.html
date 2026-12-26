@@ -61,6 +61,8 @@ import { STLLoader } from 'three/addons/loaders/STLLoader.js';
  *   ?orbit=1      optional — interactive orbit for a human (an aid, never a check): the
  *                 canvas fills the window, drag rotates, wheel/pinch zooms, double-click
  *                 resets. Renders on interaction only; ?view= sets the starting camera.
+ *   ?section=     optional — <x|y|z>[@<offset in mm>], one cut through the part (an aid,
+ *                 never a check). The axis picks the camera, whatever ?view= (known or absent) says.
  *
  * Success: document.body.dataset.state === "rendered", one render() call,
  * no animation loop (deterministic output for headless screenshot capture).
@@ -92,6 +94,11 @@ const DEFAULT_HEIGHT = 600;
 const MARGIN_FACTOR = 1.08;
 const EDGE_COLOR = 0x111111;
 const EDGE_THRESHOLD_DEG = 30;
+// Flat and unlit, unlike every part colour, so a cut face cannot be read as a surface.
+const CAP_COLOR = 0xd9822b;
+// The clip plane sits this share of the bbox radius inside the kept half: a face lying on the
+// asked offset is then removed whole, instead of speckling between cap and part colour.
+const CUT_NUDGE_FACTOR = 1e-4;
 
 // CAD convention, Z-up (build123d and most STL exports), not three.js's own
 // Y-up: `dir` is where the camera sits relative to the part. front = from -Y,
@@ -103,6 +110,15 @@ const VIEW_PRESETS = {
   top: { dir: new THREE.Vector3(0, 0, 1), up: new THREE.Vector3(0, 1, 0) },
   iso: { dir: new THREE.Vector3(1, -1, 1).normalize(), up: new THREE.Vector3(0, 0, 1) },
 };
+
+// One cut per axis: `keep` is the sign of the side that stays (-1 keeps <= offset), chosen
+// so the other half is the one nearer the paired camera and the cut face looks at it.
+const SECTION_AXES = {
+  x: { view: 'right', keep: -1 },
+  y: { view: 'front', keep: 1 },
+  z: { view: 'top', keep: -1 },
+};
+const SECTION_PATTERN = /^([xyz])(?:@([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?))?$/;
 
 /** Set the DOM failure marker and throw. Never returns. */
 function fail(message) {
@@ -129,7 +145,46 @@ function parseParams() {
     fail(`viewer: invalid canvas size ${width}x${height}`);
   }
 
-  return { mesh, viewName, width, height, orbit: params.get('orbit') === '1' };
+  const orbit = params.get('orbit') === '1';
+
+  let section = null;
+  const rawSection = params.get('section');
+  if (rawSection !== null) {
+    const match = SECTION_PATTERN.exec(rawSection);
+    if (!match) fail(`viewer: invalid section "${rawSection}" (expected x, y or z, optionally @<mm>)`);
+    if (orbit) fail('viewer: "section" cannot be combined with "orbit"');
+    section = { axis: match[1], offset: match[2] === undefined ? null : Number(match[2]) };
+  }
+
+  return {
+    mesh,
+    viewName: section ? SECTION_AXES[section.axis].view : viewName,
+    width,
+    height,
+    orbit,
+    section,
+  };
+}
+
+/**
+ * The cut's offset (the bbox centre when unsupplied) and its clipping plane. An offset
+ * that is not more than two nudges inside the part's bounding box fails: on or near a side the
+ * nudged plane would cut nothing or everything. The margin also covers float32 rounding of the
+ * mesh's bounds, so a typed side value never passes as inside.
+ */
+function resolveSection({ axis, offset }, bbox) {
+  const at = offset === null ? (bbox.min[axis] + bbox.max[axis]) / 2 : offset;
+  const nudge = CUT_NUDGE_FACTOR * (bbox.min.distanceTo(bbox.max) / 2);
+  if (!(at > bbox.min[axis] + 2 * nudge && at < bbox.max[axis] - 2 * nudge)) {
+    fail(
+      `viewer: section ${axis} @ ${at} is not inside the part by more than two nudges` +
+        ` (${bbox.min[axis]} to ${bbox.max[axis]}, nudge ${nudge})`,
+    );
+  }
+  const { keep } = SECTION_AXES[axis];
+  const normal = new THREE.Vector3();
+  normal[axis] = keep;
+  return { axis, offset: at, plane: new THREE.Plane(normal, -keep * at - nudge) };
 }
 
 async function loadGeometry(meshUrl) {
@@ -238,7 +293,7 @@ function frameCamera(bbox, dir, up, aspect) {
   return camera;
 }
 
-function buildScene(geometry) {
+function buildScene(geometry, cut) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(BACKGROUND_COLOR);
 
@@ -248,6 +303,14 @@ function buildScene(geometry) {
     roughness: 0.65,
   });
   scene.add(new THREE.Mesh(geometry, material));
+
+  // Looking into the cut, the nearest surface left is the inside of the far wall: paint
+  // those back faces and they read as the solid cut through. Only true for a closed mesh
+  // with consistent winding (viewer/README.md).
+  if (cut) {
+    const cap = new THREE.MeshBasicMaterial({ color: CAP_COLOR, side: THREE.BackSide });
+    scene.add(new THREE.Mesh(geometry, cap));
+  }
 
   // Feature edges: faces sharing a normal (a boss top and the plate top, both +Z) shade
   // identically, so without lines a feature can vanish from an axis view. 30° keeps real
@@ -268,13 +331,14 @@ function buildScene(geometry) {
   return scene;
 }
 
-function showLabel(viewName, bbox) {
+function showLabel(viewName, bbox, cut) {
   const size = new THREE.Vector3();
   bbox.getSize(size);
   const label = document.getElementById('label');
   label.hidden = false;
   label.textContent =
     `view=${viewName}\n` + `bbox (mm): ${size.x.toFixed(1)} x ${size.y.toFixed(1)} x ${size.z.toFixed(1)}`;
+  if (cut) label.textContent += `\nsection ${cut.axis} @ ${Number(cut.offset.toFixed(3))} mm`;
 }
 
 const ORBIT_ROTATE_RAD_PER_PX = 0.01;
@@ -406,12 +470,13 @@ function startOrbit(renderer, scene, bbox, preset) {
 }
 
 async function main() {
-  const { mesh, viewName, width, height, orbit } = parseParams();
+  const { mesh, viewName, width, height, orbit, section } = parseParams();
   const geometry = await loadGeometry(mesh);
   const bbox = geometry.boundingBox;
 
   const preset = VIEW_PRESETS[viewName];
-  const scene = buildScene(geometry);
+  const cut = section ? resolveSection(section, bbox) : null;
+  const scene = buildScene(geometry, cut);
 
   const canvas = document.createElement('canvas');
   document.body.appendChild(canvas);
@@ -421,6 +486,8 @@ async function main() {
     preserveDrawingBuffer: true,
   });
   renderer.setPixelRatio(1); // deterministic pixels regardless of host devicePixelRatio
+  // Global clipping: it takes the mesh, the cap and the edge lines alike.
+  if (cut) renderer.clippingPlanes = [cut.plane];
 
   if (orbit) {
     document.body.dataset.orbit = '';
@@ -432,7 +499,7 @@ async function main() {
     renderer.render(scene, camera); // once — no animation loop
   }
 
-  showLabel(viewName, bbox);
+  showLabel(viewName, bbox, cut);
   document.body.dataset.state = 'rendered';
 }
 
