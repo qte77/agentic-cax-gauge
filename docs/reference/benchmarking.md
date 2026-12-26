@@ -2,8 +2,8 @@
 title: Benchmark practice — what the literature and RDI ask of a benchmark, and where ours stands
 purpose: Evidence behind plan §5 BENCH-3 and the 2026-11-13 re-gating of the benchmark rows; not needed to build
 created: 2026-11-13
-updated: 2026-12-18
-validated_links: 2026-11-15
+updated: 2026-12-26
+validated_links: 2026-12-26
 status: reference
 ---
 
@@ -114,6 +114,45 @@ different, solvers that carry over poorly to new inputs. Both fit the held-out b
 already planned (BENCH-3, item 6). `bench/run.sh` already leaves a brief's bounds out of the
 prompt. **Effect on the plan:** none.
 
+**Added 2026-12-26: more CAD benchmarks, published or revised in 2026.** Figures and licences
+are as the authors state them; papers and pages were read in part and nothing was run here. The first five never let a model decide
+the result. Each entry is Rank: adjacent (low).
+
+| Benchmark | What it measures | Scoring and who decides | Size, licence |
+|---|---|---|---|
+| [Parametric CAD Bench v3][pcb3] ([validator][pcb3val]) | Agent in FreeCAD: text to part, create then edit, drawing to part | A programmatic verifier scores geometry similarity to a reference model and consistency with the specified parameters, as a continuous reward | 100 tasks; Apache-2.0 |
+| [cad-silent-failure-bench][silent] ([paper][silentp]) | Text specification to build123d part, including an edit tier | The geometry kernel measures each requirement against a published tolerance band | 13 tasks, 122 checks; code MIT, data CC BY 4.0 |
+| [CADEngBench][cadeng] | Parts from scratch, edits of supplied CAD, joints between two bodies | Deterministic: B-Rep validity, manufacturability checks, parameter changes, comparison with a reference linear-static analysis, joint kinematics; no LLM judge in the prompts we read | 300 parts (600 tasks) and 150 body pairs; benchmark licence and download not found in the paper |
+| [Hephaestus-CCX][heph] | Engineering brief to a STEP file (20 single-part, 30 multi-part cases) | Typed geometry and FEA (CalculiX) requirements, each pass or fail; no reference match needed | 50 cases; new code and assets MIT (public location not found) |
+| [neuralCAD-Edit][nce] ([data][ncedata]) | Editing a STEP model from video, speech, pointing and drawing | Human-judged: five CAD experts per edit, acceptance is primary. Also shape metrics against the requester's edit, and a model's ratings | 192 requests; code MIT, data CC BY-NC 4.0 |
+| [Text2CAD-Bench][t2cb] ([data card][t2cbdata]) | Text to CadQuery, with fillets, shells, sweeps and lofts | Three tiers: shape and curvature metrics against a reference. Visual tier: **a vision-language model's rating is the score** | 600 tasks; CC BY 4.0 on the card, which releases 30% of prompts and no reference STEP files |
+| [MUSE][muse] ([data][musedata]) | Text to multi-part assembly | Deterministic B-Rep checks of components, connections and clearances against a reference graph. **A vision-language model decides the functional check**, which counts towards joint success | 106 cases; CC BY 4.0 |
+| [RealCADBench][realcad] | Part and assembly from text, drawing, product photo or render | Executability and two IoUs against a verified reference, plus **a model judge as one of four scores** | 12,632 tasks, 1,770 reported; licence follows the sources, download not found in the paper |
+
+Does any of them check geometry against intent, not only against a reference mesh?
+cad-silent-failure-bench and Hephaestus-CCX do, through written requirements. Parametric CAD
+Bench and CADEngBench do both. neuralCAD-Edit asks experts. MUSE compares with a reference
+graph. Text2CAD-Bench's visual tier has written requirements but a model reads them.
+
+**What this means for the gauge:**
+
+- **cad-silent-failure-bench is close to our check layer.** It counts "silent failures": a
+  valid solid, a claim of completion, and a failed requirement. Across four models, one-shot
+  agents were silently wrong on 14.1% of attempts, and a loop that made them measure before
+  claiming cut that to 3.2%. It is small, and its authors say so. It supports "green is
+  necessary, not sufficient": a valid solid says nothing about the requirements.
+- **Two results caution against a model as judge.** neuralCAD-Edit found its model ratings
+  overstate AI edits against expert ratings (0.50 against 0.10 acceptance for one model).
+  Text2CAD-Bench reports close model-to-human ranking agreement (Spearman 0.97), but weaker
+  agreement on fine detail (0.55). MUSE checked its judge on 20 cases. This project rules out
+  a model verdict either way (`.claude/rules/verification-honesty.md`).
+- **Ideas, recorded only:** CADEngBench perturbs a part's parameters and checks that it still
+  behaves, which is near the plan's regenerated-part case (§3). Hephaestus-CCX states
+  requirements as typed pass or fail items, much like a brief's bounds.
+
+**Effect on the plan:** none. Parametric CAD Bench (Apache-2.0) is a candidate external task
+set for `bench/`, beside CADGenBench, if BENCH-3 ever needs one.
+
 **Testing the checker itself.** cad-agent's checker must pass all 30 references and reject 61
 deliberately broken copies, each for the expected reason. Workflow-CAD's README describes the
 same for its graders: each altered reference must fail exactly the items it was altered to
@@ -196,3 +235,16 @@ left out.
 [caebench]: https://arxiv.org/abs/2611.21273
 [pyswbench]: https://arxiv.org/abs/2611.40526
 [locci]: https://www.linkedin.com/posts/dirk-molitor_if-you-thought-the-biggest-challenge-in-agentic-ugcPost-7538165792748568576-SxL7/
+[pcb3]: https://arxiv.org/abs/2611.02659
+[pcb3val]: https://github.com/gNucleus-AI/freecad-validator
+[silent]: https://github.com/rodriguescarson/cad-silent-failure-bench
+[silentp]: https://arxiv.org/abs/2611.10063
+[cadeng]: https://arxiv.org/abs/2608.09296
+[heph]: https://arxiv.org/abs/2605.17448
+[nce]: https://autodeskailab.github.io/neuralCAD-Edit
+[ncedata]: https://huggingface.co/datasets/autodesk/neuralCAD-Edit
+[t2cb]: https://arxiv.org/abs/2605.18430
+[t2cbdata]: https://huggingface.co/datasets/AICAD/Text2CAD-Bench
+[muse]: https://arxiv.org/abs/2605.28579
+[musedata]: https://huggingface.co/datasets/dongxiaoyu/MUSE
+[realcad]: https://arxiv.org/abs/2609.03773
