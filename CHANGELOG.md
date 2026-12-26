@@ -25,6 +25,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   them let a vision-language model decide part of the score, which this project rules out.
   Rank: adjacent (low); nothing changes for this project.
 
+- **BIM landscape refreshed (plan 008 row 5).** `docs/reference/landscape-bim.md` gets:
+  - the release status of the IFC toolchain (Bonsai and IfcOpenShell 0.9.0post1, ifc-lite, IDS);
+  - three Blender + Bonsai MCP bridges, MutinyBIM and flinker ifc-mcp;
+  - the buildingSMART Validation Service at v1.0.7.1;
+  - a dated line for the Moving Atoms post of 2026-12-25.
+
+  Everything new ranks adjacent (low), and nothing changes for this project. `make graph` leaves
+  `site/graph/` unchanged.
+
 - **Plan 008: refreshing the reference landscape (owner, 2026-12-26).**
   `docs/plans/008-landscape-refresh.md` plans one topic PR per reference doc: BIM vendors in
   `vendor-ai.md`, `cae.md`, a marketplace re-sweep in `landscape-adjacent.md`,
