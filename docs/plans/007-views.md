@@ -3,7 +3,7 @@ title: Plan 007 — the intent view and the section view
 purpose: Onboard the next session to build `--intent` and `--section` with workers in parallel worktrees, without re-mapping the code
 created: 2026-12-25
 updated: 2026-12-26
-status: approved — building since 2026-12-26; W-INTENT shipped (#210), W-SECTION in progress
+status: approved — building since 2026-12-26; W-INTENT (#210) and W-SECTION (#211) shipped, W-WIRE next
 ---
 
 # Plan 007: the intent view and the section view
@@ -22,7 +22,11 @@ AskUserQuestion, with a short summary and a to-do list. A worker never asks the 
 blocked it stops and reports to you.
 
 **State on 2026-12-26:** the owner answered "Build now, lead here (Recommended)", so this
-session leads. W-SECTION and W-INTENT started from `e3c0226`; nothing is merged yet.
+session leads. W-INTENT shipped in #210 and W-SECTION in #211; W-WIRE starts from the merge
+of #211. Notes for W-WIRE from W-SECTION: `render_views` raises `ValueError` on an axis other
+than x, y or z even when rendering is skipped, so the CLI turns that into exit 2; a bad or
+out-of-bounds offset is caught only by the page (render `FAIL`; unnoticed when render is
+`SKIP`); `page_url` takes `view=None` with a section.
 Open PR: #187 (dark orbit canvas), **on hold by the owner**; it edits
 `src/caxgauge/viewer/index.html` and `viewer/README.md`, W-SECTION's files, and the site viewer
 copies, so expect a conflict there later. Leave #187 alone.
@@ -76,7 +80,7 @@ copies, so expect a conflict there later. Leave #187 alone.
 
 | # | Item | Gate | Done-when |
 |---|---|---|---|
-| **W-SECTION** | Section view in the viewer and the renderer (brief below) | agent | A viewer URL with `section=<axis>[@<offset>]` renders the part cut by one plane, the cut facing the camera; `render_views(..., section=...)` captures one extra PNG; a browser test on `feature_absorbed_buggy.stl` compares the part's pixels with the label's area left out (the label text changes with the cut, so a whole-image diff proves nothing) and shows the cut differs from the uncut preset and two offsets differ from each other; `make validate` passes and `make test_browser` ran and passed |
+| ~~**W-SECTION**~~ | ~~Section view in the viewer and the renderer (brief below)~~ | agent | **Shipped in #211:** the viewer takes `section=<axis>[@<offset>]`, clips with one plane and draws the cut as an unlit `BackSide` cap facing the camera (D3); `render_views(..., section=...)` captures one extra PNG named as D2 and D8 say; an offset on, outside or within two nudges of the bounding box, a non-number, or `section` with `orbit=1` fails the page (D7, D10), so the render fails (D4); browser tests cover all three axes, the cap and part pixels with the label left out, the coplanar case, the bbox margin and float32 bounds; `make test_browser` ran and passed; the four uncut presets rendered byte-identical on main and the branch (D9 lead check) |
 | ~~**W-INTENT**~~ | ~~Intent file model and the report table (brief below)~~ | agent | **Shipped in #210:** `load_intent` raises one `ValueError` naming the file and the problem (missing or empty `name`, no features, unknown or duplicate keys, non-strings, bad JSON or text); `build_report(..., intent=...)` puts the escaped table captioned "Claimed by the design, not checked" after the views, and `report.json` gets an `intent` key; without `intent` the JSON and HTML are unchanged (a test compares them as text); the verdict is the same either way |
 | **W-WIRE** | CLI switches, docs, sample (brief below) | agent, after W-SECTION and W-INTENT | A CLI test shows `--section` reaches `render_views` and the section figure appears in the report, and `--intent` puts the table in it; a malformed intent file or axis exits 2; README's switch table, CONTRIBUTING and CHANGELOG describe both; `make site` builds the pipette-mount sample with the intent table and a cut at the ejector cutout's height, and all four regenerated sample directories are committed; `make test_browser` (including the release-smoke test, which counts images) ran and passed |
 | **G1** | Owner looks at the pipette-mount sample | **owner** | The owner's answer is recorded in plan 001 row VIEWS, and that row is struck or reopened by it |
@@ -121,7 +125,7 @@ override at G1.
   bounding box on that axis (`offset <= min` or `offset >= max`), or `section` together with
   `orbit=1`, makes the viewer call `fail()`. The
   capture then fails and D4 applies. A section that shows the uncut part or nothing would
-  otherwise pass under a label that says it was cut.
+  otherwise pass under a label that says it was cut. D10 tightens the bound.
 - **D8, the cut is named in the report (lead, 2026-12-26):** `render_views` names the section
   view after the switch as given: `section-z` for a cut through the bounding-box centre,
   `section-z@38.5` with an offset. The report's caption and `report.json` already show a
@@ -134,6 +138,14 @@ override at G1.
   renders one preset without `section` on `main` and on the branch and checks the pixels match.
   The cap is a second, unlit `BackSide` mesh. The viewer README says it reads true only when
   the watertight check passes, and how feature edges on the far wall show across it.
+- **D10, a face on the cut (lead, 2026-12-26, from the W-SECTION spike):** a face lying
+  exactly on the cut speckled between cap and part colour, showing material that is not
+  there. The clip plane sits one nudge (1e-4 of the bounding-box radius) inside the kept
+  half, so such a face is removed whole; the label and file name keep the asked offset.
+  An offset must lie more than two nudges inside the bounding box, else D7 applies: nearer a
+  side the nudged plane would cut nothing or everything, and STL's float32 storage can round
+  a typed side value to just inside the stored bound. A part thinner than four nudges on the
+  cut's axis therefore fails even at its centre; it fails loudly, never as a blank pass.
 
 ## File ownership
 
