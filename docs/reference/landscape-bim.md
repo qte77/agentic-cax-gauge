@@ -212,8 +212,8 @@ dependency bumps, going by their titles. The repo has 3,126 stars (read 2026-12-
 - **[ifc-lite][ifclite]** (MPL-2.0, 555 stars, release v19.1.0 on 2026-12-26, read
   2026-12-26). Its README lists IDS validation (`ifc-lite ids model.ifc
   requirements.ids`), an MCP server (`ifc-lite mcp`) and a Python wheel for its geometry
-  kernel. It says the geometry is verified element by element against IfcOpenShell (vendor
-  claim). It could be a second IDS checker beside IfcTester for MB; not run, and how
+  kernel. It says the geometry is verified element by element against IfcOpenShell on the
+  public benchmark corpus (vendor claim). It could be a second IDS checker beside IfcTester for MB; not run, and how
   independent the two are wasn't checked.
 - **IDS.** The standard is still v1.0.0. Its [repo][ids] was reorganised on 2026-12-11, with
   no new release. buildingSMART's [IDS-Audit-tool][idsaudit] (MIT) checks IDS files
@@ -225,12 +225,12 @@ drive a running Blender, so none is the headless route above. None was pushed af
 2026-11-15 (stars and pushes read 2026-12-26).
 
 - [Show2Instruct/bonsai-mcp][bonsaimcp] (23 stars, pushed 2026-08-20) says it supersedes
-  `ifc-bonsai-mcp`, named above. It swaps a large fixed tool set for a few guarded
-  code-execution tools.
+  `ifc-bonsai-mcp`, named above. Its README lists 14 tools, two of them for code execution,
+  which it calls guarded; `execute_blender_code` runs arbitrary Python in Blender.
 - [ifc-bonsai-mcp][ifcbonsaimcp] (76 stars, pushed 2026-07-10) lists over 50 tools and
   stays online to reproduce the [MCP4IFC][mcp4ifc] paper.
-- [Bonsai_mcp][bonsaimcpjr] (78 stars, pushed 2026-09-06), a fork of BlenderMCP, adds eleven
-  IFC tools and keeps its arbitrary code execution tool.
+- [Bonsai_mcp][bonsaimcpjr] (78 stars, pushed 2026-09-06), a fork of BlenderMCP, adds IFC tools
+  (its README says eleven) and keeps its arbitrary code execution tool.
 
 **Effect on the plan:** none.
 

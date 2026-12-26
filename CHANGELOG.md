@@ -31,7 +31,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   - the buildingSMART Validation Service at v1.0.7.1;
   - a dated line for the Moving Atoms post of 2026-12-25.
 
-  Everything new ranks adjacent (low), and nothing changes for this project. `make graph` leaves
+  The new entries rank adjacent (low), and nothing changes for this project. `make graph` leaves
   `site/graph/` unchanged.
 
 - **Plan 008: refreshing the reference landscape (owner, 2026-12-26).**
