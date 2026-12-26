@@ -27,8 +27,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 - **BIM vendors in the vendor AI reference (plan 008 row 2).** `docs/reference/vendor-ai.md`
   gets sections on Bentley, the Nemetschek brands (Archicad, Allplan, Vectorworks, Solibri) and
-  Trimble (SketchUp, Tekla), read on vendor pages on 2026-12-26. It also fixes moved links.
-  Several now let outside agents edit the native model over MCP. None of the pages read shows
+  Trimble (SketchUp, Tekla), read on vendor pages on 2026-12-26. It also adds Autodesk's
+  Inventor MCP Server, Siemens' Teamcenter Product Cost Management MCP server and PTC's
+  Onshape agents and MCP servers, and fixes moved links.
+  Several now let outside agents into their tools over MCP, most as previews or betas. None of the pages read shows
   an independent check of what the agent wrote. Nothing changes for this project.
 
 - **Plan 008: refreshing the reference landscape (owner, 2026-12-26).**

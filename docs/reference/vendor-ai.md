@@ -33,7 +33,7 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
    touch geometry.
 2. **Geometry generation is mostly announced, not shipped.** Autodesk Neural CAD
    (announced Sept 2025) is still "evolving" a year later; AutoAssemble and agentic PLM carry
-   "forward-looking" disclaimers; Onshape AI Agents are "expected soon"; Ansys GeomAI shipped
+   "forward-looking" disclaimers; Onshape AI Agents are "expected soon" (introduced 2026-12-01, see PTC below); Ansys GeomAI shipped
    but with no stated maturity label.
 3. **The real shipped route for agents is MCP and API scripting.** Fusion MCP (desktop),
    Fusion Data MCP, Fusion Compute MCP (cloud, public beta), Autodesk Assistant's script
@@ -83,6 +83,10 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
   said Aug 2026): "a BOM-aware agentic experience that is embedded in PLM. It can understand
   bill of materials (BOM) structures, analyze impact, and execute changes within governed
   workflows", with human confirmation for BOM updates. PLM data, not geometry.
+- **Added 2026-12-26: Teamcenter Product Cost Management MCP server** — described in the
+  [release 2612 blog][s-tcpcm] (2026-11-23, read 2026-12-26). Model-agnostic; an agent can
+  search parts and build bills of materials and process, under role-based permissions.
+  Costing data, not geometry.
 
 - **Designcenter 2612: MCP server and Validation Agent** — Siemens' [release blog][s-2612]
   (2026-12-03, read 2026-12-18; vendor claims):
@@ -116,6 +120,12 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
   forum (cadforum.cz, second-party) warns generated scripts can call API methods that don't
   exist. Assistant went GA on 2026-09-15; its documented loop is ask → confirm → execute — a
   human approves the *plan*, nobody checks the *result*.
+- **Added 2026-12-26: Inventor MCP Server** — a local server for a running, signed-in
+  Inventor, documented for [Inventor 2027.2][a-inv] and later (read 2026-12-26). It reads and edits parts and assemblies, and its
+  [tool reference][a-invt] lists `execute_python_script` and `execute_ilogic_code`. Autodesk
+  says these run with the user's Windows permissions and that the Python screening "is not a
+  sandbox". **Relevance:** drives a desktop, Windows, licensed tool; approval depends on the
+  AI client, and nothing described checks the resulting model.
 - **Neural CAD** — announced 2025-09-16 as "upcoming commercial availability"; the Fusion
   roadmap (2026-02-12) says "working toward"; Autodesk Research (2026-06-16) "still evolving".
   The AU 2026 roundup drops the name. DEVELOP3D: "cannot yet guarantee perfect precision".
@@ -141,7 +151,17 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
   compared it with Gemini and found Gemini better on one question — the only hands-on
   comparison found in this survey.
 - **Onshape FeatureScript MCP Server** — shipped 2026-08-13 (`landscape.md` §3.2). **Onshape
-  AI Agents** — announced 2026-07-14 under Onshape Labs as "expected soon"; not shipped.
+  AI Agents** — announced 2026-07-14 under Onshape Labs as "expected soon".
+- **Added 2026-12-26: Onshape Agents and more MCP servers** — PTC NEXT [release][p-next]
+  (2026-12-01, read 2026-12-26; vendor claims). Onshape "introduces" agents that build and
+  test custom features and automate import and export, with permission controls and audit
+  trails, plus MCP servers for metadata, import/export, drawings and rendering. No
+  availability date is stated. **Relevance:** more routes to drive Onshape; any test runs
+  inside PTC's own tool.
+- **Added 2026-12-26: Codebeamer and Arena over MCP** — both read-only, under existing user
+  permissions ([release][p-next2], 2026-12-01). Arena MCP comes with Arena Intelligence.
+  The Codebeamer AI MCP Server is a preview there; a PTC [session][p-cb] puts its first
+  version in Codebeamer AI 1.3, December 2026. Requirements and PLM data, not geometry.
 - **Onshape's own "5 Ways Teams Can Leverage the Onshape FeatureScript MCP Server"**
   (2026-09-30, read directly — corrects an earlier search-synthesis date of 2026-08-20).
   Five use cases for the same MCP server above (text → FeatureScript): standards-encoded
@@ -172,10 +192,10 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
   applications through their Python or command APIs. It lists STAAD.Pro, STAAD Foundation
   Advanced, MicroStation, SACS (tech preview), iTwin IoT, AssetWise ALIM, ProjectWise,
   PLS-CADD, TOWER and PLS-POLE. PLS-CADD's is read-only. Several are on request.
-- **MicroStation MCP** — opened to all MicroStation 2026.2 users as a preview, ahead of a
-  commercial release planned with MicroStation 2027 ([blog][b-ms], 2026-11-18). It reads,
-  creates and changes DGN elements through the Python API. The preview label and a caveat are
-  on the [MCP servers page][b-mcp]: scripts can't reach files or the internet, but
+- **MicroStation MCP** — opened to all MicroStation 2026.2 users as a preview; the [blog][b-ms]
+  (2026-11-18) says Bentley had planned the commercial release for MicroStation 2027. The
+  [MCP servers page][b-mcp] says it reads, creates and changes DGN elements through the Python
+  API, and carries the preview label and a caveat: scripts can't reach files or the internet, but
   MicroStation key-ins run over MCP may write files.
 - **Relevance:** an agent can write infrastructure models here, inside a licensed application.
   The blog says the AI helps users check its own work and the engineer still checks every
@@ -185,8 +205,8 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
 
 **Added 2026-12-26.**
 
-- **Archicad 30 MCP (beta)** — released in 2026 (the exact day was not read at a first-party
-  source). The built-in AI Assistant and a [public MCP server][g-pub] for
+- **Archicad 30 MCP (beta)** — no release date is given on the Graphisoft pages read. The
+  built-in AI Assistant and a [public MCP server][g-pub] for
   desktop AI clients, on the Collaborate and Max plans ([AI solutions page][g-ai], read
   2026-12-26). The [tool groups][g-tools] cover querying, data extraction, inspection, batch
   property edits with preview and confirm, model health checks and running menu commands. No
@@ -201,12 +221,14 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
 - **Vectorworks MCP server** — a public beta for subscription customers, on request
   ([2027 Update 2][vw-u2], 2026-11-24). It runs locally and lets an AI application read the
   open file, create and edit objects and run commands.
-- **Solibri AI assistant (beta)** — in Solibri 26.6.0 for Premium customers ([release
-  notes][so-rel], 2026-06-30). It helps set up rules, run checks, query components and work
-  with issues. The notes describe a built-in chat; the two pages read name no MCP server or
-  agent API.
-- **Relevance:** Archicad, Allplan and Vectorworks now give outside agents a route into the
-  native model. The pages read don't show an independent check of what the agent wrote, or
+- **Solibri AI assistant** — introduced as a beta in Solibri 26.6.0 for Premium customers
+  ([release notes][so-rel], 2026-06-30). It helps set up rules, run checks, query components
+  and work with issues. In 26.12.0 ([release notes][so-rel2], 2026-12-16) it can draft a
+  scriptable Python checking rule, and it comes to the IDS Editor. The notes describe a
+  built-in assistant; neither names an MCP server or agent API.
+- **Relevance:** Archicad and Vectorworks (both in beta) and Allplan now give outside agents
+  a route into their tools; Allplan's page says only "access to Allplan tools and
+  projects". The pages read don't show an independent check of what the agent wrote, or
   MCP tools for IFC. In Solibri, rules check the model, but a model helps choose and set them
   up, the same caveat as Siemens above.
 
@@ -216,7 +238,7 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
 
 - **SketchUp Connector for Claude** — an MCP connector that builds `.skp` models from text,
   sketches or floor plans in a cloud SketchUp session ([SketchUp blog][t-su], 2026-05-08; read
-  2026-12-26). It needs a Claude account and a Trimble ID. Trimble says Claude verifies the
+  2026-12-26). It is for SketchUp subscribers and needs a Claude account and a Trimble ID. Trimble says Claude verifies the
   geometry step by step, which is the generator checking itself. The post doesn't mention IFC.
 - **Tekla Structures** — at Trimble Dimensions ([press release][t-dim], 2025-11-10) the User
   Assistant, Developer Assistant and AI Cloud Fabrication Drawings were announced as
@@ -257,7 +279,17 @@ Second-party: [DEVELOP3D on CATIA R2026x][2-d3d], [GoEngineer on AI in CATIA][2-
 Graphisoft — [AI solutions][g-ai], [public MCP connection][g-pub], [MCP tools][g-tools],
 [limitations][g-lim]. Allplan — [Max 2027 release][al-pr], [AI Center
 help][al-help]. Vectorworks — [2027 Update 2][vw-u2]. Solibri — [June 2026 release
-notes][so-rel]. Trimble — [SketchUp Connector][t-su], [Dimensions 2025][t-dim].
+notes][so-rel], [26.12.0 notes][so-rel2]. Trimble — [SketchUp Connector][t-su], [Dimensions 2025][t-dim].
+Autodesk — [Inventor MCP Server][a-inv], [its tools][a-invt].
+Siemens — [Product Cost Management 2612][s-tcpcm]. PTC — [PTC NEXT, Onshape][p-next],
+[PTC NEXT, portfolio][p-next2], [Codebeamer AI session][p-cb].
+
+[a-inv]: https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-InventorMcp/files/ADSKMCP_InventorMcp_autodesk_inventor_mcp_html.html
+[a-invt]: https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-InventorMcp/files/inventormcp_tools.html
+[s-tcpcm]: https://blogs.sw.siemens.com/teamcenter/whats-new-teamcenter-product-cost-management-2612/
+[p-next]: https://www.ptc.com/en/news/2026/ptc-advances-the-future-of-ai-driven-product-design-at-ptc-next
+[p-next2]: https://www.ptc.com/en/news/2026/ptc-next-delivers-new-wave-of-products-and-ai-capabilities
+[p-cb]: https://www.ptc.com/en/resources/ptc-next-on-demand/codebeamer-2027-in-focus-codebeamer-ai
 
 [b-mcp]: https://www.bentley.com/en/infrastructure-ai/mcp-servers/
 [b-ms]: https://www.bentley.com/en/blog/microstation-mcp-ai/
@@ -270,6 +302,7 @@ notes][so-rel]. Trimble — [SketchUp Connector][t-su], [Dimensions 2025][t-dim]
 [vw-u2]: https://www.vectorworks.net/en-US/newsroom/2027-update-2
 [so-rel]: https://www.solibri.com/articles/solibri-release-notes-june-2026
 [t-su]: https://sketchup.trimble.com/en/blog/article/sketchup-claude-connector
+[so-rel2]: https://www.solibri.com/articles/solibri-release-notes-december-2026
 [t-dim]: https://www.prnewswire.com/news-releases/trimble-highlights-ai-strategy-and-innovation-at-dimensions-user-conference-302609896.html
 
 [d-catia]: https://www.3ds.com/products/catia/blog/industrial-ai-arrives-catia-virtual-companions-and-generative-experiences-r2026x-fd03/
@@ -304,7 +337,7 @@ notes][so-rel]. Trimble — [SketchUp Connector][t-su], [Dimensions 2025][t-dim]
 ## Not verified
 
 - The six unnamed Siemens copilots; Linux support for every product above; STL/STEP export
-  for Neural CAD and GeomAI output; Onshape AI Agents' permission model; a "Creo AI
+  for Neural CAD and GeomAI output; the detail of Onshape Agents' permission model; a "Creo AI
   Automate" tier (secondhand only); any dated, hands-on user report for Neural CAD, GeomAI,
   Fusion Compute MCP or Fusion Data MCP (none found).
 - **Added 2026-12-26:** Tekla's AI features after the 2025-11-10 announcement; whether any of
