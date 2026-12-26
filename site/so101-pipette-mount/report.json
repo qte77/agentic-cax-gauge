@@ -78,15 +78,15 @@
       },
       {
         "name": "Barrel bore",
-        "kind": "through bore",
-        "where": "along the clamp's axis (z)",
+        "kind": "blind bore",
+        "where": "along the clamp's axis (z), open at the top, ending on the mount plate at z = 2.5",
         "size": "20.6 mm diameter",
         "note": "holds a 20 mm pipette barrel; the design calls that size approximate"
       },
       {
         "name": "Clamp gap",
         "kind": "slit",
-        "where": "at x = 0, through the clamp wall over its whole length",
+        "where": "at x = 0, through the clamp wall over its whole length, not into the mount plate",
         "size": "2 mm wide",
         "note": "lets the clamp close on the barrel"
       },
