@@ -3,7 +3,7 @@ title: Plan 007 — the intent view and the section view
 purpose: Onboard the next session to build `--intent` and `--section` with workers in parallel worktrees, without re-mapping the code
 created: 2026-12-25
 updated: 2026-12-26
-status: approved — building since 2026-12-26; W-SECTION and W-INTENT in progress
+status: approved — building since 2026-12-26; W-INTENT shipped (#210), W-SECTION in progress
 ---
 
 # Plan 007: the intent view and the section view
@@ -77,7 +77,7 @@ copies, so expect a conflict there later. Leave #187 alone.
 | # | Item | Gate | Done-when |
 |---|---|---|---|
 | **W-SECTION** | Section view in the viewer and the renderer (brief below) | agent | A viewer URL with `section=<axis>[@<offset>]` renders the part cut by one plane, the cut facing the camera; `render_views(..., section=...)` captures one extra PNG; a browser test on `feature_absorbed_buggy.stl` compares the part's pixels with the label's area left out (the label text changes with the cut, so a whole-image diff proves nothing) and shows the cut differs from the uncut preset and two offsets differ from each other; `make validate` passes and `make test_browser` ran and passed |
-| **W-INTENT** | Intent file model and the report table (brief below) | agent | `load_intent(path)` returns the parsed features or raises a clear error on a malformed file; `build_report(..., intent=...)` puts a table captioned "Claimed by the design, not checked" beside the views and the same data in `report.json`; every field escaped; without `intent` the JSON has no `intent` key and the HTML no intent markup or CSS; `make validate` passes |
+| ~~**W-INTENT**~~ | ~~Intent file model and the report table (brief below)~~ | agent | **Shipped in #210:** `load_intent` raises one `ValueError` naming the file and the problem (missing or empty `name`, no features, unknown or duplicate keys, non-strings, bad JSON or text); `build_report(..., intent=...)` puts the escaped table captioned "Claimed by the design, not checked" after the views, and `report.json` gets an `intent` key; without `intent` the JSON and HTML are unchanged (a test compares them as text); the verdict is the same either way |
 | **W-WIRE** | CLI switches, docs, sample (brief below) | agent, after W-SECTION and W-INTENT | A CLI test shows `--section` reaches `render_views` and the section figure appears in the report, and `--intent` puts the table in it; a malformed intent file or axis exits 2; README's switch table, CONTRIBUTING and CHANGELOG describe both; `make site` builds the pipette-mount sample with the intent table and a cut at the ejector cutout's height, and all four regenerated sample directories are committed; `make test_browser` (including the release-smoke test, which counts images) ran and passed |
 | **G1** | Owner looks at the pipette-mount sample | **owner** | The owner's answer is recorded in plan 001 row VIEWS, and that row is struck or reopened by it |
 
