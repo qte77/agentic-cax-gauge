@@ -2,8 +2,8 @@
 title: Incumbent CAD vendors' AI features — what shipped, how it is used, what it checks
 purpose: Reference for the vendor AI tools named in the 2026-10-23 "vendor war" timeline; not needed to build
 created: 2026-10-23
-updated: 2026-12-18
-validated_links: 2026-11-12
+updated: 2026-12-26
+validated_links: 2026-12-26
 status: reference
 ---
 
@@ -20,6 +20,10 @@ before writing; the rest are the agents' first-party reads with URL and date, no
 Second-party sources (trade press, resellers, forums) are labelled. Vendor figures (speed-ups,
 "30 %") are marketing claims with no published method. Dates in the timeline video were
 approximate; corrected dates below come from first-party sources.
+
+**Added 2026-12-26:** the BIM vendors the timeline left out (Bentley, the Nemetschek brands,
+Trimble). Their sections rest on vendor pages read that day, not on the timeline, and carry no
+✓ marks. All claims in them are the vendors' own; nothing was installed or run.
 
 ## The pattern across all five vendors
 
@@ -159,6 +163,64 @@ approximate; corrected dates below come from first-party sources.
   Community, 2026-06-15 ✓ (second-party): "Only Creo AI Advise is going to work. The Creo AI
   Assist is not ready yet and still not accessible".
 
+## Bentley
+
+**Added 2026-12-26.**
+
+- **MCP servers across the engineering products** — the [MCP servers page][b-mcp] (read
+  2026-12-26) says they let any MCP client, such as Claude or GitHub Copilot, drive Bentley
+  applications through their Python or command APIs. It lists STAAD.Pro, STAAD Foundation
+  Advanced, MicroStation, SACS (tech preview), iTwin IoT, AssetWise ALIM, ProjectWise,
+  PLS-CADD, TOWER and PLS-POLE. PLS-CADD's is read-only. Several are on request.
+- **MicroStation MCP** — opened to all MicroStation 2026.2 users as a preview, ahead of a
+  commercial release planned with MicroStation 2027 ([blog][b-ms], 2026-11-18). It reads,
+  creates and changes DGN elements through the Python API. The page says scripts can't reach
+  files or the internet, but MicroStation key-ins run over MCP may write files.
+- **Relevance:** an agent can write infrastructure models here, inside a licensed application.
+  The blog says the AI helps users check its own work and the engineer still checks every
+  result: a self-check, not an independent one. Neither page read mentions IFC.
+
+## Nemetschek: Graphisoft, Allplan, Vectorworks, Solibri
+
+**Added 2026-12-26.**
+
+- **Archicad 30 MCP (beta)** — the built-in AI Assistant and a [public MCP server][g-pub] for
+  desktop AI clients, on the Collaborate and Max plans ([AI solutions page][g-ai], read
+  2026-12-26). The [tool groups][g-tools] cover querying, data extraction, inspection, batch
+  property edits with preview and confirm, model health checks and running menu commands. No
+  group for creating walls, slabs or other elements is listed. The server can only do what the
+  [Archicad API exposes][g-lim], and a modal dialog blocks it until a person clicks.
+- **Allplan 2027 and Allplan Max** ([press release][al-pr], 2026-10-28) — the [AI Center
+  help][al-help] lists two MCP servers. Workflow Builder gives outside AI agents controlled
+  access to Allplan tools and projects. Feature Builder builds custom PythonParts from an AI
+  IDE. The same page lists AI BIM Modeler (native BIM elements from images or PDFs) and AI BIM
+  Analyst (data completeness, element validation, quantities). It gives no tool list for
+  Workflow Builder.
+- **Vectorworks MCP server** — a public beta for subscription customers, on request
+  ([2027 Update 2][vw-u2], 2026-11-24). It runs locally and lets an AI application read the
+  open file, create and edit objects and run commands.
+- **Solibri AI assistant (beta)** — in Solibri 26.6.0 for Premium customers ([release
+  notes][so-rel], 2026-06-30). It helps set up rules, run checks, query components and work
+  with issues. The notes describe a built-in chat, not an MCP server or an API for outside
+  agents.
+- **Relevance:** Archicad, Allplan and Vectorworks now give outside agents a route into the
+  native model. The pages read don't show an independent check of what the agent wrote, or
+  MCP tools for IFC. Solibri is the closest to a gate on the BIM side: rules check the model,
+  but here a model helps choose and set them up, the same caveat as Siemens above.
+
+## Trimble: SketchUp and Tekla
+
+**Added 2026-12-26.**
+
+- **SketchUp Connector for Claude** — an MCP connector that builds `.skp` models from text,
+  sketches or floor plans in a cloud SketchUp session ([SketchUp blog][t-su], 2026-05-08; read
+  2026-12-26). It needs a Claude account and a Trimble ID. Trimble says Claude verifies the
+  geometry step by step, which is the generator checking itself. The post doesn't mention IFC.
+- **Tekla Structures** — at Trimble Dimensions ([press release][t-dim], 2025-11-10) the User
+  Assistant, Developer Assistant and AI Cloud Fabrication Drawings were announced as
+  available, and the Tekla Model Assistant as due in Trimble Labs in Q4 2025. The release
+  names no MCP server for Tekla. Its current state was not read at source.
+
 ## What this means for this project
 
 - **Nothing here replaces an independent check** of generated geometry. Most vendors put a human
@@ -169,6 +231,9 @@ approximate; corrected dates below come from first-party sources.
   OpenSCAD tracks. Needs a Fusion licence; the beta caps concurrency. Not started — see plan
   §5 BENCH.
 - **Everything else is information, not a dependency.**
+- **Added 2026-12-26:** the BIM vendors ship routes for agents to write native models (DGN,
+  Archicad, Allplan, Vectorworks, SketchUp). None of the pages read adds an independent check
+  of an exported IFC file.
 
 ## Sources
 
@@ -186,9 +251,28 @@ Server 5 use cases][p-mcp5] ✓, [Onshape × Isaac Sim multi-agent orchestration
 Second-party: [DEVELOP3D on CATIA R2026x][2-d3d], [GoEngineer on AI in CATIA][2-goeng],
 [Onshape forum, in-model Advisor][2-onforum], [PTC Community, Creo AI beta][2-creo] ✓.
 
-[d-catia]: https://blog.3ds.com/brands/catia/industrial-ai-catia-r2026x-fd03/
-[d-sw]: https://blogs.solidworks.com/products/solidworks/meet-the-solidworks-ai-design-companions
-[d-delmia]: https://blog.3ds.com/brands/delmia/how-delmia-machining-delivers-ai-assisted-programming/
+**Added 2026-12-26**, first-party: Bentley — [MCP servers][b-mcp], [MicroStation MCP][b-ms].
+Graphisoft — [AI solutions][g-ai], [public MCP connection][g-pub], [MCP tools][g-tools],
+[limitations][g-lim]. Allplan — [Max 2027 release][al-pr], [AI Center
+help][al-help]. Vectorworks — [2027 Update 2][vw-u2]. Solibri — [June 2026 release
+notes][so-rel]. Trimble — [SketchUp Connector][t-su], [Dimensions 2025][t-dim].
+
+[b-mcp]: https://www.bentley.com/en/infrastructure-ai/mcp-servers/
+[b-ms]: https://www.bentley.com/en/blog/microstation-mcp-ai/
+[g-ai]: https://www.graphisoft.com/en-us/plans-and-products/ai-solutions/
+[g-pub]: https://help.graphisoft.com/AC/30/INT/Topics/001_GettingHelp/AI_Assistant/public_mcp_connection.html
+[g-tools]: https://help.graphisoft.com/AC/30/INT/Topics/001_GettingHelp/AI_Assistant/SupportedMCPTools.html
+[g-lim]: https://help.graphisoft.com/AC/30/INT/Topics/001_GettingHelp/AI_Assistant/LimitationsMCP.html
+[al-pr]: https://www.mynewsdesk.com/de/allplan/pressreleases/nemetschek-group-unveils-allplan-max-2027-a-new-standard-for-ai-driven-engineering-3474668
+[al-help]: https://help.allplan.com/Allplan/2027-0/1033/AICenter/500.htm
+[vw-u2]: https://www.vectorworks.net/en-US/newsroom/2027-update-2
+[so-rel]: https://www.solibri.com/articles/solibri-release-notes-june-2026
+[t-su]: https://sketchup.trimble.com/en/blog/article/sketchup-claude-connector
+[t-dim]: https://www.prnewswire.com/news-releases/trimble-highlights-ai-strategy-and-innovation-at-dimensions-user-conference-302609896.html
+
+[d-catia]: https://www.3ds.com/products/catia/blog/industrial-ai-arrives-catia-virtual-companions-and-generative-experiences-r2026x-fd03/
+[d-sw]: https://blogs.solidworks.com/products/solidworks/meet-the-solidworks-ai-design-companions/
+[d-delmia]: https://www.3ds.com/products/delmia/blog/how-reduce-cnc-programming-time-ai-assisted-cam-software/
 [d-ci]: https://3dswym.3dexperience.3ds.com/post/catia-user-community/command-intelligence-r2026x_vI6xhOylQFywZV_sjCaq3Q
 [d-3dx]: https://www.3ds.com/products/3dexperience
 [s-nx]: https://news.siemens.com/fr-ca/siemens-designcenter-nx-summer-2025/
@@ -221,4 +305,7 @@ Second-party: [DEVELOP3D on CATIA R2026x][2-d3d], [GoEngineer on AI in CATIA][2-
   for Neural CAD and GeomAI output; Onshape AI Agents' permission model; a "Creo AI
   Automate" tier (secondhand only); any dated, hands-on user report for Neural CAD, GeomAI,
   Fusion Compute MCP or Fusion Data MCP (none found).
+- **Added 2026-12-26:** Tekla's AI features after the 2025-11-10 announcement; whether any of
+  the BIM vendors' MCP servers writes or exports IFC; Archicad element creation over MCP;
+  Allplan Workflow Builder's tool list. No BIM vendor server was installed or run.
 - The timeline dates not re-checked per vendor (see `landscape.md` §3.2).
