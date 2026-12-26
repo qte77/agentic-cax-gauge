@@ -72,6 +72,8 @@ The framing is that of the uncut preset (the full bounding box), so the two line
 label gains a line naming the cut (`section x @ 12.5 mm`). The page fails (`data-state="error"`)
 on any other axis, on an offset that is not a number, is outside the mesh's bounding box on
 that axis, lies on it or within two nudges of it, and on `section` together with `orbit=1`.
+A part thinner than four nudges on the cut's axis (2e-4 of the bounding-box diagonal, about
+0.28 mm for a 1 m square sheet) therefore fails even at its centre.
 
 The plane is clipped one nudge (1e-4 of the bounding-box radius) inside the kept half, so a
 face lying on the offset is removed whole instead of speckling; the label keeps the asked

@@ -168,7 +168,7 @@ function parseParams() {
 
 /**
  * The cut's offset (the bbox centre when unsupplied) and its clipping plane. An offset
- * that is not at least two nudges inside the part's bounding box fails: on or near a side the
+ * that is not more than two nudges inside the part's bounding box fails: on or near a side the
  * nudged plane would cut nothing or everything. The margin also covers float32 rounding of the
  * mesh's bounds, so a typed side value never passes as inside.
  */
@@ -177,7 +177,8 @@ function resolveSection({ axis, offset }, bbox) {
   const nudge = CUT_NUDGE_FACTOR * (bbox.min.distanceTo(bbox.max) / 2);
   if (!(at > bbox.min[axis] + 2 * nudge && at < bbox.max[axis] - 2 * nudge)) {
     fail(
-      `viewer: section ${axis} @ ${at} is outside the part (${bbox.min[axis]} to ${bbox.max[axis]})`,
+      `viewer: section ${axis} @ ${at} is not inside the part by more than two nudges` +
+        ` (${bbox.min[axis]} to ${bbox.max[axis]}, nudge ${nudge})`,
     );
   }
   const { keep } = SECTION_AXES[axis];

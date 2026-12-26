@@ -125,7 +125,7 @@ override at G1.
   bounding box on that axis (`offset <= min` or `offset >= max`), or `section` together with
   `orbit=1`, makes the viewer call `fail()`. The
   capture then fails and D4 applies. A section that shows the uncut part or nothing would
-  otherwise pass under a label that says it was cut.
+  otherwise pass under a label that says it was cut. D10 tightens the bound.
 - **D8, the cut is named in the report (lead, 2026-12-26):** `render_views` names the section
   view after the switch as given: `section-z` for a cut through the bounding-box centre,
   `section-z@38.5` with an offset. The report's caption and `report.json` already show a
@@ -142,9 +142,10 @@ override at G1.
   exactly on the cut speckled between cap and part colour, showing material that is not
   there. The clip plane sits one nudge (1e-4 of the bounding-box radius) inside the kept
   half, so such a face is removed whole; the label and file name keep the asked offset.
-  An offset must lie at least two nudges inside the bounding box, else D7 applies: nearer a
+  An offset must lie more than two nudges inside the bounding box, else D7 applies: nearer a
   side the nudged plane would cut nothing or everything, and STL's float32 storage can round
-  a typed side value to just inside the stored bound.
+  a typed side value to just inside the stored bound. A part thinner than four nudges on the
+  cut's axis therefore fails even at its centre; it fails loudly, never as a blank pass.
 
 ## File ownership
 
