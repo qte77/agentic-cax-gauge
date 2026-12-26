@@ -19,6 +19,19 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   removes nothing inside the bore shows in both views (plan 007 gate G1, #214): the owner's
   reading of one sample, not a check.
 
+- **More CAD benchmarks in the reference (plan 008 row 6).** `docs/reference/benchmarking.md`
+  §2 has a table of eight 2026 CAD generation, editing and verification benchmarks. For each it
+  gives what the benchmark measures, who decides the score, its size and its licence. Three of
+  them let a vision-language model decide part of the score, which this project rules out.
+  Rank: adjacent (low); nothing changes for this project.
+
+- **Plan 008: refreshing the reference landscape (owner, 2026-12-26).**
+  `docs/plans/008-landscape-refresh.md` plans one topic PR per reference doc: BIM vendors in
+  `vendor-ai.md`, `cae.md`, a marketplace re-sweep in `landscape-adjacent.md`,
+  `landscape-bim.md`, `benchmarking.md`, then the `landscape.md` hub, index and graph. It changes
+  docs only, adds no check, and every new claim is read at source. PR 1 (#216) updated
+  `rendering-libraries.md`: it said the section view was not built, and it gave old page sizes.
+
 - **EPLAN in the landscape (owner lead, 2026-12-24).** `docs/reference/landscape-adjacent.md`
   §3.2 has an entry on EPLAN's download and app pages, its file formats (we found no
   published spec for the native files; there is an `.epj` XML export), its command line and
