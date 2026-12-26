@@ -2,12 +2,13 @@
 title: Rendering libraries — what the pages use, what was weighed
 purpose: Record which browser libraries the orbit viewer and the docs graph ship, their licences and current releases, and why the alternatives were not taken
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 validated_links: 2026-12-19
 status: reference — read 2026-12-19; no library change planned
 ---
 
-Read on 2026-12-19. Versions and sizes come from the files in this repo; licences and latest
+Read on 2026-12-19; page sizes, graph counts and the section view updated 2026-12-26 after
+plan 007. Versions and sizes come from the files in this repo; licences and latest
 releases come from each project's own GitHub repo (`gh api repos/<owner>/<repo>/license` and
 `.../releases/latest`).
 
@@ -15,8 +16,8 @@ releases come from each project's own GitHub repo (`gh api repos/<owner>/<repo>/
 
 | Page | Library | Pinned | Notes |
 |---|---|---|---|
-| Orbit viewer, [`src/caxgauge/viewer/index.html`](../../src/caxgauge/viewer/index.html) (15,514 B) | [three.js](https://github.com/mrdoob/three.js) | r186 (`REVISION = '186'` in the vendored file; the vendor README records npm `0.186.1`) | `three.module.js` 662,772 B and `three.core.js` 1,458,113 B, unminified. The `STLLoader` add-on is vendored too. |
-| Docs graph, [`site/graph/index.html`](../../site/graph/index.html) (8,534 B) | [vis-network](https://github.com/visjs/vis-network) | 9.1.6 (`@version` in the file header) | `vis-network.min.js`, 702,611 B. The data, `doc-graph.json`, holds 123 nodes and 123 edges. |
+| Orbit viewer, [`src/caxgauge/viewer/index.html`](../../src/caxgauge/viewer/index.html) (18,652 B) | [three.js](https://github.com/mrdoob/three.js) | r186 (`REVISION = '186'` in the vendored file; the vendor README records npm `0.186.1`) | `three.module.js` 662,772 B and `three.core.js` 1,458,113 B, unminified. The `STLLoader` add-on is vendored too. |
+| Docs graph, [`site/graph/index.html`](../../site/graph/index.html) (12,130 B) | [vis-network](https://github.com/visjs/vis-network) | 9.1.6 (`@version` in the file header) | `vis-network.min.js`, 702,611 B. The data, `doc-graph.json`, holds 124 nodes and 124 edges. |
 
 The orbit is hand-written pointer code in `index.html` (`pointerdown` with pinch handling).
 `OrbitControls` does not appear in the page or in the vendored tree, which holds only
@@ -52,9 +53,9 @@ This is the project's own assessment, not a benchmark.
 - **D3.** Would mean writing the layout ourselves.
 - **A 3D force graph (3d-force-graph).** Dropped: nodes occlude each other, and it reads
   poorly on a phone at this size.
-- **Section view: not built.** Plan 001 row VIEWS decides it from the M3 review (#17). If one is built, the route is
-  three.js clipping planes. The vendored r186 source contains `clippingPlanes` and
-  `localClippingEnabled`, which is what was checked. The current API docs were not read.
+- **Section view: built 2026-12-26** ([plan 007](../plans/007-views.md), #211) with a
+  three.js clipping plane on the renderer (`renderer.clippingPlanes` in the viewer page), no
+  new library. The current three.js API docs were not read.
 
 ## Upgrade notes
 
