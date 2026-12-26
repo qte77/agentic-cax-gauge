@@ -408,6 +408,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Fixed
 
+- **The orbit canvas follows the page's dark theme (owner 2026-12-19).** In dark mode it stayed
+  light grey. Orbit mode now wears `html[data-theme]` of the embedding page, else
+  `prefers-color-scheme`, and follows a change while open; the render gate's pages stay light.
+  The four committed sample viewers are re-copied, and a test keeps them equal to the source.
 - **The published orbits had no mesh (ORBIT, #171).** `.gitignore`'s `*.stl` kept each sample
   report's `mesh.stl` out of git, and Pages deploys the committed `site/` only, so the orbit on
   the live reports had nothing to load; the local smoke passed only because `make site` had
