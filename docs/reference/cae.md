@@ -104,13 +104,13 @@ regime the literature below shows agents handling with any consistency.
 Read at each project's own site on 2026-12-26:
 
 - [Gmsh][gmshrel] 5.0.0 (2026-12-18), a new major version. Its changelog makes a new parallel
-  3D Delaunay mesher the default; what changed for API users was not read.
+  3D Delaunay mesher the default and lists incompatible changes, to the API among them.
 - [CalculiX][ccxhome] 2.24. The home page announces it without a date.
 - [OpenFOAM][oforgdl] 14 from the OpenFOAM Foundation (2026-07-14, patch releases since).
 - [OpenFOAM][ofcomnews] v2606 from Keysight OpenCFD (2026-06-26).
-- [code_aster][astertags]: on the project's GitLab, the `stable` tag sits on 17.6.0
-  (2026-12-11) and the `testing` tag on 18.2.0 (2026-12-09); the newest tag is 18.2.2
-  (2026-12-24). The project website showed only a "site has moved" notice and is not cited.
+- [code_aster][astertags]: on the project's GitLab tags page, the `stable` tag sits on 17.6.0
+  and the `testing` tag on 18.2.0; the newest tag is 18.2.2. The dates shown there are commit
+  dates: 2026-12-11, 2026-12-09 and 2026-12-24. No release was read on the project website.
 
 ## 3. LLM-driven CAE — what the reliability numbers actually say
 
