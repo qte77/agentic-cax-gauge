@@ -2,8 +2,8 @@
 title: Plan 007 — the intent view and the section view
 purpose: Onboard the next session to build `--intent` and `--section` with workers in parallel worktrees, without re-mapping the code
 created: 2026-12-25
-updated: 2026-12-25
-status: approved — not started; W-SECTION and W-INTENT can start in parallel
+updated: 2026-12-26
+status: approved — building since 2026-12-26; W-SECTION and W-INTENT in progress
 ---
 
 # Plan 007: the intent view and the section view
@@ -21,10 +21,11 @@ commits and pushes its own branch and never merges. Only you ask the owner, thro
 AskUserQuestion, with a short summary and a to-do list. A worker never asks the owner: when it is
 blocked it stops and reports to you.
 
-**State on 2026-12-25:** nothing is built. Main is at `9b97d08`. Open PR: #187 (dark orbit
-canvas), **on hold by the owner**; it edits `src/caxgauge/viewer/index.html` and
-`viewer/README.md`, W-SECTION's files, and the site viewer copies, so expect a conflict there
-later. Leave #187 alone.
+**State on 2026-12-26:** the owner answered "Build now, lead here (Recommended)", so this
+session leads. W-SECTION and W-INTENT started from `e3c0226`; nothing is merged yet.
+Open PR: #187 (dark orbit canvas), **on hold by the owner**; it edits
+`src/caxgauge/viewer/index.html` and `viewer/README.md`, W-SECTION's files, and the site viewer
+copies, so expect a conflict there later. Leave #187 alone.
 
 **Do this, in order:**
 
