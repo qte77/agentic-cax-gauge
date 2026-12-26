@@ -193,7 +193,7 @@ and describe what each project says about itself. None was run here.
 | [MATLAB MCP server][matlabmcp] (v0.18.0, 2026-12-23) | From MathWorks: runs code and test files, static code analysis. The licence allows use only with MathWorks products, so this project can't adopt it |
 | [Simcenter STAR-CCM+ 2612][starccm] (vendor blog, 2026-12-02, read 2026-12-26) | Siemens says it has native MCP servers through which agents summarise and edit a simulation setup. Commercial solver |
 | [SimScale MCP server][simscalemcp] (read 2026-12-26) | Hosted, commercial: CAD preparation, meshing, solving and results. The page says every plan has it, and also invites readers to ask about enterprise access |
-| [COMSOL MCP Server][comsolmcp] (announced 2026-09-16, read 2026-12-26) | For version 2027: geometry to results through the COMSOL API, with a [setup guide][comsolsetup]. The [announcement][comsolpr] scheduled the release for later in the autumn; we did not confirm it has shipped |
+| [COMSOL MCP Server][comsolmcp] (announced 2026-09-16, read 2026-12-26) | New in version 2027: geometry to results through the COMSOL API, with a [setup guide][comsolsetup]. Announced [on 2026-09-16][comsolpr]; the [download page][comsoldl] lists version 2027.0 dated 2026-12-16. Commercial solver |
 | [openPASO][openpaso], formerly OASiS (read 2026-12-26) | MIT. One MCP server, 28 tools, nine solvers including FEniCSx, NGSolve, Kratos and deal.II. v1.4.0, last commit 2026-12-09. Its "checks the answer" is the project's claim |
 | [openfoam-mcp][ofmcp32] (read 2026-12-26) | MIT, 32 tools: cases, meshing, runs, convergence reading, renders. Its README says it is not a sandbox. v0.3.0, last commit 2026-12-24 |
 | [Foam-Agent][foamagentrepo] (read 2026-12-26) | MIT. The §3 system now lists MCP tools. v3.0.0, last commit 2026-12-25 |
@@ -281,6 +281,7 @@ leaderboard, not a CI-viable tool, and doesn't change §2's reliability verdict.
 [comsolmcp]: https://www.comsol.com/release/v2027
 [comsolsetup]: https://www.comsol.com/support/learning-center/article/setting-up-the-comsol-mcp-server-to-integrate-ai-agents-168382
 [comsolpr]: https://www.comsol.com/press-release/system-level-modeling-and-agentic-ai-take-the-spotlight-in-comsol-multiphysics-version-2027-14722
+[comsoldl]: https://www.comsol.com/product-download
 [moosenger]: https://arxiv.org/abs/2608.15881
 [matlabmcp]: https://github.com/matlab/matlab-mcp-server
 [vv20]: https://www.osti.gov/servlets/purl/1368927
