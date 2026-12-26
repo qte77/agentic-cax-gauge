@@ -2,8 +2,13 @@
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
+import pytest
+
+from caxgauge import report as report_module
+from caxgauge.intent import Intent, load_intent
 from caxgauge.report import build_report, write_report
 from caxgauge.verify.types import (
     NECESSARY_NOT_SUFFICIENT,
@@ -291,3 +296,91 @@ def test_an_unreadable_mesh_path_records_no_hash_rather_than_a_fake_one(tmp_path
     json_path, html_path = write_report(report, tmp_path)
     assert json.loads(json_path.read_text())["mesh_sha256"] is None
     assert "not available" in html_path.read_text()
+
+
+# MARK: intent (the design's claimed features, listed, never checked)
+
+
+def _intent(tmp_path: Path, **feature: str) -> Intent:
+    path = tmp_path / "part.intent.json"
+    path.write_text(json.dumps({"features": [feature or {"name": "barrel bore"}]}))
+    return load_intent(path)
+
+
+def test_intent_table_follows_the_views_and_json_carries_only_what_the_file_says(tmp_path: Path):
+    intent = _intent(tmp_path, name="barrel bore", size="20.6 mm")
+    report = build_report(
+        _mesh_file(tmp_path), _ALL_PASS, _BROWSER_OK, _render(tmp_path), intent=intent
+    )
+    out = tmp_path / "out"
+    json_path, html_path = write_report(report, out, orbit=True)
+    assert json.loads(json_path.read_text())["intent"] == {
+        "features": [{"name": "barrel bore", "size": "20.6 mm"}]
+    }
+    text = html_path.read_text()
+    section = text[text.index('<section class="intent"') :].split("</section>")[0]
+    assert "Claimed by the design, not checked" in section
+    assert "barrel bore" in section
+    assert "20.6 mm" in section
+    assert "None" not in section
+    for forbidden in ("Verdict", "PASS", "FAIL", "verified"):
+        assert forbidden not in section
+    assert (
+        text.index("part-iso.png")
+        < text.index('<section class="intent"')
+        < text.index('<section class="orbit"')
+    )
+
+
+def test_every_intent_field_is_escaped(tmp_path: Path):
+    fields = ("name", "kind", "where", "size", "note")
+    intent = _intent(tmp_path, **{f: f"<script>{f}</script>" for f in fields})
+    report = build_report(MESH, _ALL_PASS, _BROWSER_OK, _render(tmp_path), intent=intent)
+    text = write_report(report, tmp_path)[1].read_text()
+    assert "<script>" not in text
+    for field in fields:
+        assert f"&lt;script&gt;{field}&lt;/script&gt;" in text
+
+
+@pytest.mark.parametrize(
+    ("preflight", "browser", "render_skipped", "verdict"),
+    [
+        (_ALL_PASS, _BROWSER_OK, False, "review"),
+        (_preflight(("watertight", Status.FAIL, "open")), _BROWSER_OK, False, "fail"),
+        (_ALL_PASS, _NO_BROWSER, True, "preflight-only"),
+    ],
+)
+def test_intent_never_touches_the_verdict(
+    tmp_path: Path,
+    preflight: PreflightResult,
+    browser: BrowserResult,
+    render_skipped: bool,
+    verdict: str,
+):
+    render = _NO_RENDER if render_skipped else _render(tmp_path)
+    plain = build_report(MESH, preflight, browser, render)
+    claimed = build_report(MESH, preflight, browser, render, intent=_intent(tmp_path))
+    assert plain.verdict == claimed.verdict == verdict
+    assert plain.checks == claimed.checks
+
+
+def test_without_intent_the_output_is_exactly_the_old_one(tmp_path: Path):
+    mesh = _mesh_file(tmp_path)
+    plain = build_report(mesh, _ALL_PASS, _BROWSER_OK, _render(tmp_path))
+    claimed = build_report(
+        mesh, _ALL_PASS, _BROWSER_OK, _render(tmp_path), intent=_intent(tmp_path)
+    )
+    plain_json, plain_html = write_report(plain, tmp_path / "plain")
+    claimed_json, claimed_html = write_report(claimed, tmp_path / "claimed")
+
+    data = json.loads(claimed_json.read_text())
+    del data["intent"]  # KeyError if the claims never reached the JSON
+    assert json.dumps(data, indent=2) + "\n" == plain_json.read_text()
+
+    # Removing the intent section and its CSS from the page leaves the plain page, byte for byte.
+    stripped, sections = re.subn(
+        r'<section class="intent">.*?</section>', "", claimed_html.read_text(), flags=re.DOTALL
+    )
+    assert sections == 1
+    assert report_module._INTENT_STYLE in stripped
+    assert stripped.replace(report_module._INTENT_STYLE, "") == plain_html.read_text()

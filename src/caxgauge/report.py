@@ -17,6 +17,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
+from caxgauge.intent import Intent
 from caxgauge.verify.substrate import VIEWER_DIR
 from caxgauge.verify.types import (
     NECESSARY_NOT_SUFFICIENT,
@@ -43,6 +44,7 @@ class Report(BaseModel):
     views: tuple[RenderedView, ...]
     render_skipped: bool
     source: Path | None = None
+    intent: Intent | None = None
 
     @property
     def skipped(self) -> tuple[CheckResult, ...]:
@@ -57,6 +59,7 @@ def build_report(
     render: RenderResult,
     *,
     source: Path | None = None,
+    intent: Intent | None = None,
 ) -> Report:
     """Combine all results into a verdict.
 
@@ -65,6 +68,7 @@ def build_report(
 
     `source` is the part's design script, shown beside the renders so the human can compare
     intent with result. It informs the review only: it is never a check and never gates.
+    The same holds for `intent`, the features the design claims the part has.
     """
     # Hashed after preflight and render read the same path: a file identity only, it says nothing
     # about whether the part is right.
@@ -88,6 +92,7 @@ def build_report(
         views=render.views,
         render_skipped=render_skipped,
         source=source,
+        intent=intent,
     )
 
 
@@ -119,7 +124,7 @@ def _rel(path: Path, out_dir: Path) -> str:
 
 
 def _as_json(report: Report, out_dir: Path) -> dict[str, object]:
-    return {
+    data: dict[str, object] = {
         "mesh": report.mesh.as_posix(),
         "mesh_sha256": report.mesh_sha256,
         "verdict": report.verdict,
@@ -131,6 +136,10 @@ def _as_json(report: Report, out_dir: Path) -> dict[str, object]:
         "views": [{"name": v.name, "path": _rel(v.path, out_dir)} for v in report.views],
         "source": report.source.as_posix() if report.source else None,
     }
+    # Only when given, and only the fields the file states.
+    if report.intent is not None:
+        data["intent"] = report.intent.model_dump(mode="json", exclude_unset=True)
+    return data
 
 
 def _hash_html(sha256: str | None) -> str:
@@ -195,14 +204,20 @@ _ORBIT_STYLE = """
 """
 
 
-def _style_elements(orbit: bool = False) -> str:
+_INTENT_STYLE = """
+.intent { overflow-x: auto; }
+.intent caption { text-align: left; font-weight: 600; }
+"""
+
+
+def _style_elements(*, orbit: bool = False, intent: bool = False) -> str:
     """The unedited brand kit in its own `<style>`, then this report's rules in a second one.
 
     Two elements keep the kit byte-identical to the vendored file, keep the cascade order, and
     keep each stylesheet free of a repeated selector (the kit and `_STYLE` both set `:root`).
     """
     kit = _BRAND_CSS.read_text(encoding="utf-8")
-    own = _STYLE + _ORBIT_STYLE if orbit else _STYLE
+    own = _STYLE + (_ORBIT_STYLE if orbit else "") + (_INTENT_STYLE if intent else "")
     return f"<style>{kit}</style><style>{own}</style>"
 
 
@@ -226,6 +241,25 @@ def _orbit_html() -> str:
         '<p class="orbit-note">The orbit needs this page served over HTTP with JavaScript on. '
         "Opened from a file (file://), this report shows the four views only.</p>"
         f"<script>{_ORBIT_SCRIPT}</script></section>"
+    )
+
+
+def _intent_html(intent: Intent | None) -> str:
+    """The claimed features as escaped text, for the human to look for in the renders."""
+    if intent is None:
+        return ""
+    esc = html.escape
+    rows = "".join(
+        "<tr>"
+        + "".join(f"<td>{esc(v)}</td>" for v in (f.name, f.kind, f.where, f.size, f.note))
+        + "</tr>"
+        for f in intent.features
+    )
+    return (
+        '<section class="intent"><table>'
+        "<caption>Claimed by the design, not checked</caption>"
+        "<tr><th>Feature</th><th>Kind</th><th>Where</th><th>Size</th><th>Note</th></tr>"
+        f"{rows}</table></section>"
     )
 
 
@@ -264,12 +298,13 @@ def _as_html(report: Report, out_dir: Path, *, orbit: bool = False) -> str:
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f"<title>caxgauge: {esc(report.mesh.name)}</title>"
-        f"{_style_elements(orbit)}</head><body>"
+        f"{_style_elements(orbit=orbit, intent=report.intent is not None)}</head><body>"
         f"<h1>{esc(report.mesh.name)}</h1>"
         f"{_hash_html(report.mesh_sha256)}"
         f'<p class="verdict {report.verdict}">Verdict: {report.verdict}</p>'
         f'<p class="label">{esc(NECESSARY_NOT_SUFFICIENT)}</p>{norender}'
-        f'<div class="views">{views}</div>{_orbit_html() if orbit else ""}'
+        f'<div class="views">{views}</div>{_intent_html(report.intent)}'
+        f"{_orbit_html() if orbit else ''}"
         f"{_source_html(report.source)}"
         f'<div class="checks"><table><tr><th>Check</th><th>Status</th><th>Detail</th></tr>'
         f"{rows}</table></div>"
