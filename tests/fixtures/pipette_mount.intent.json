@@ -3,42 +3,42 @@
     {
       "name": "Mount plate",
       "kind": "square plate",
-      "where": "base, centred on z = 0; mates with the tool cone base",
+      "where": "base, centred on z = 0; bolts to the tool cone male base",
       "size": "36 x 36 x 5 mm"
     },
     {
       "name": "Clamp",
-      "kind": "cylindrical sleeve",
+      "kind": "cylinder around the pipette barrel",
       "where": "on top of the plate, z 2.5 to 47.5",
       "size": "28.6 mm outside diameter, 45 mm long"
     },
     {
       "name": "Barrel bore",
-      "kind": "blind bore",
-      "where": "along the clamp's axis (z), open at the top, ending on the mount plate at z = 2.5",
+      "kind": "barrel hole",
+      "where": "cut along the clamp's axis (z) over the clamp's whole length",
       "size": "20.6 mm diameter",
-      "note": "holds a 20 mm pipette barrel; the design calls that size approximate"
+      "note": "20 mm barrel plus 0.3 mm clearance a side; the design calls the barrel size approximate"
     },
     {
       "name": "Clamp gap",
-      "kind": "slit",
-      "where": "at x = 0, through the clamp wall over its whole length, not into the mount plate",
+      "kind": "split",
+      "where": "at x = 0, along the clamp's whole length",
       "size": "2 mm wide",
-      "note": "lets the clamp close on the barrel"
+      "note": "for tightening the clamp around the barrel"
     },
     {
       "name": "Ejector cutout",
       "kind": "rectangular cut",
-      "where": "upper part of the clamp, centred on the axis at z = 38.5",
+      "where": "at the top of the clamp, centred on the axis at z = 38.5",
       "size": "12 x 8 x 18 mm",
-      "note": "meant to keep the top push button reachable"
+      "note": "so the ejector button stays accessible, for the tip ejection post or manual use"
     },
     {
       "name": "Screw holes",
       "kind": "two M3 clearance holes",
       "where": "along y, through the clamp at z = 13.75 and z = 31.75",
       "size": "3.2 mm diameter",
-      "note": "for tightening the clamp"
+      "note": "for clamp tightening"
     }
   ]
 }
