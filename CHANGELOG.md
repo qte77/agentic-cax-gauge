@@ -8,6 +8,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **`--intent` and `--section` in `caxgauge check` (#17).** `--intent FILE` lists the features
+  the design claims the part has in a table captioned "Claimed by the design, not checked";
+  `report.json` gets an `intent` key. `--section AXIS[@OFFSET]` renders one more image, the
+  part cut by one plane. Both are optional and off by default, neither is a check, and without
+  them the report has no new key, table or image. When the render runs, a section that was asked
+  for and is not captured fails it; with `--no-render` or no polyfetch the render is `SKIP` and the
+  section is not checked at all. The pipette-mount sample now has the table and a cut at z = 38.5,
+  the ejector cutout's height.
+
 - **EPLAN in the landscape (owner lead, 2026-12-24).** `docs/reference/landscape-adjacent.md`
   §3.2 has an entry on EPLAN's download and app pages, its file formats (we found no
   published spec for the native files; there is an `.epj` XML export), its command line and

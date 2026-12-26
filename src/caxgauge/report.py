@@ -235,11 +235,11 @@ def _orbit_html() -> str:
         '<section class="orbit"><h2>Interactive orbit (an aid)</h2>'
         "<p>An aid for looking around the part: drag to rotate, scroll or pinch to zoom, "
         "double-click to reset. On touch screens, scroll beside the view. It is not a check "
-        "and shows no verdict; the four views above are what a human decides from.</p>"
+        "and shows no verdict; the views above are what a human decides from.</p>"
         '<iframe title="Interactive orbit of the part" loading="lazy" '
         'data-src="viewer/index.html?mesh=../mesh.stl&amp;orbit=1"></iframe>'
         '<p class="orbit-note">The orbit needs this page served over HTTP with JavaScript on. '
-        "Opened from a file (file://), this report shows the four views only.</p>"
+        "Opened from a file (file://), this report shows the still views only.</p>"
         f"<script>{_ORBIT_SCRIPT}</script></section>"
     )
 

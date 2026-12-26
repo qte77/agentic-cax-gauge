@@ -7,6 +7,8 @@ import pytest
 import trimesh
 
 from caxgauge import cli
+from caxgauge.report import build_report, write_report
+from caxgauge.verify.preflight import preflight
 from caxgauge.verify.substrate import POLYFETCH_ENV
 from caxgauge.verify.types import BrowserResult, RenderedView, RenderResult, Status
 
@@ -21,19 +23,26 @@ def _no_polyfetch(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.fixture
-def rendered(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Stand in for a working browser + render, for tests about the rest of the run."""
+def rendered(monkeypatch: pytest.MonkeyPatch) -> list[str | None]:
+    """Stand in for a working browser + render; returns the `section` of each render call."""
+    sections: list[str | None] = []
 
-    def render(mesh: Path, out: Path) -> RenderResult:
-        view = RenderedView(name="iso", path=out / f"{mesh.stem}-iso.png")
+    def render(mesh: Path, out: Path, *, section: str | None = None) -> RenderResult:
+        sections.append(section)
+        names = ("iso",) if section is None else ("iso", f"section-{section}")
+        views = tuple(RenderedView(name=n, path=out / f"{mesh.stem}-{n}.png") for n in names)
         return RenderResult(
-            status=Status.PASS, detail="1 view(s)", requested_views=("iso",), views=(view,)
+            status=Status.PASS,
+            detail=f"{len(views)} view(s)",
+            requested_views=names,
+            views=views,
         )
 
     monkeypatch.setattr(cli, "render_views", render)
     monkeypatch.setattr(
         cli, "browser_load_check", lambda _mesh: BrowserResult(status=Status.PASS, detail="ok")
     )
+    return sections
 
 
 def _report(out: Path) -> dict[str, object]:
@@ -124,6 +133,13 @@ def test_source_option_puts_the_design_script_in_the_report(tmp_path: Path):
         ["check", str(GOOD), "--envelope", "a,b,c"],
         ["check", str(GOOD), "--volume-band", "10,1"],
         ["check", "does-not-exist.stl"],
+        ["check", str(GOOD), "--intent", "does-not-exist.json"],
+        ["check", str(GOOD), "--intent", str(GOOD)],
+        ["check", str(GOOD), "--section", "w"],
+        ["check", str(GOOD), "--section", "Z@5"],
+        ["check", str(GOOD), "--section", "z@"],
+        ["check", str(GOOD), "--section", "z@nan"],
+        ["check", str(GOOD), "--section", "z@1_0"],
         [],
     ],
 )
@@ -143,3 +159,81 @@ def test_orbit_switch_copies_the_viewer_beside_the_report_and_default_does_not(t
     assert (orbit / "mesh.stl").read_bytes() == GOOD.read_bytes()
     assert _report(plain) == _report(orbit)
     assert "<iframe" in (orbit / "report.html").read_text()
+
+
+def _intent_file(tmp_path: Path) -> Path:
+    path = tmp_path / "intent.json"
+    path.write_text('{"features": [{"name": "Lid seat", "where": "top face"}]}')
+    return path
+
+
+@pytest.mark.usefixtures("rendered")
+def test_intent_option_puts_the_claimed_features_in_the_report(tmp_path: Path):
+    out = tmp_path / "report"
+    intent = _intent_file(tmp_path)
+    assert cli.main(["check", str(GOOD), "--intent", str(intent), "--out", str(out)]) == 0
+    assert _report(out)["intent"] == {"features": [{"name": "Lid seat", "where": "top face"}]}
+    html = (out / "report.html").read_text()
+    assert "Claimed by the design, not checked" in html
+    assert "Lid seat" in html
+
+
+def test_a_malformed_intent_file_is_a_usage_error_that_names_it(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    path = tmp_path / "typo.json"
+    path.write_text('{"featurs": []}')
+    with pytest.raises(SystemExit) as exc:
+        cli.main(["check", str(GOOD), "--intent", str(path), "--out", str(tmp_path / "out")])
+    assert exc.value.code == 2
+    err = capsys.readouterr().err
+    assert "typo.json" in err
+    assert "featurs" in err
+    assert not (tmp_path / "out").exists()
+
+
+@pytest.mark.parametrize("section", ["x", "y@-2.5", "z@5", "z@+.5e1"])
+def test_section_option_reaches_the_render_and_the_report(
+    tmp_path: Path, rendered: list[str | None], section: str
+):
+    assert cli.main(["check", str(GOOD), "--section", section, "--out", str(tmp_path)]) == 0
+    assert rendered == [section]
+    html = (tmp_path / "report.html").read_text()
+    assert f"<figcaption>section-{section}</figcaption>" in html
+
+
+def test_without_the_view_switches_the_report_is_unchanged(
+    tmp_path: Path, rendered: list[str | None]
+):
+    plain, expected = tmp_path / "cli", tmp_path / "expected"
+    assert cli.main(["check", str(GOOD), "--out", str(plain)]) == 0
+    assert rendered == [None]
+    # The same run built without either keyword, as before the switches existed.
+    report = build_report(
+        GOOD,
+        preflight(GOOD),
+        cli.browser_load_check(GOOD),
+        cli.render_views(GOOD, expected),
+    )
+    write_report(report, expected)
+    for name in ("report.json", "report.html"):
+        assert (plain / name).read_text() == (expected / name).read_text()
+
+
+def test_section_with_no_render_adds_no_png(tmp_path: Path):
+    args = ["check", str(GOOD), "--no-render", "--section", "z@5", "--out", str(tmp_path)]
+    assert cli.main(args) == 3
+    assert _report(tmp_path)["views"] == []
+    assert not list(tmp_path.glob("*.png"))
+
+
+@pytest.mark.parametrize("switch", ["--intent", "--section"])
+def test_view_switch_help_says_it_is_not_a_check(switch: str, capsys: pytest.CaptureFixture[str]):
+    with pytest.raises(SystemExit):
+        cli.main(["check", "--help"])
+    text = " ".join(capsys.readouterr().out.split())
+    wording = {
+        "--intent": "Claimed features, listed beside the renders (not checked)",
+        "--section": "Also render a cut through the part (not a check)",
+    }[switch]
+    assert wording in text
