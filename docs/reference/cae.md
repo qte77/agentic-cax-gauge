@@ -189,8 +189,11 @@ and describe what each project says about itself. None was run here.
 | [openfoam-mcp-server][ofmcp] | ~75% operational by its own notes; OpenFOAM 12 integration incomplete; framed as education, not production. Apache-2.0, last commit 2026-01-18 |
 | [CFD-copilot][cfdcopilot] | Peer-reviewed; MCP used to separate LLM reasoning from tool execution |
 | Marketplace "CFD/FEA skills" (mcpmarket, SkillsMP, skills.rest) | **UNVERIFIED** whether these execute a solver or are prompt scaffolding — a fetch was rate-limited before confirmation |
-| [PyAnsys MCP servers][pyfluentmcp] (read 2026-12-18) | Apache-2.0, from Ansys: nine product servers (Fluent, Mechanical, AEDT, MAPDL, CFX and others) on a shared base. Only PyFluent's README was read: 20 tools, solver changes only through validated tools, Python only in a sandbox, and a mesh-quality tool. Live sessions need a licensed Fluent |
+| [PyAnsys MCP servers][pyfluentmcp] (read 2026-12-18) | Apache-2.0, from Ansys: nine product servers (Fluent, Mechanical, AEDT, MAPDL, CFX and others) on a shared base. Only PyFluent's README was read: 20 tools, solver changes only through validated tools, Python only in a sandbox, and a mesh-quality tool. Live sessions need a licensed Fluent. The shared base, [pyansys-common-mcp][ansyscommon], was at v0.4.0 (2026-12-22, read 2026-12-26) |
 | [MATLAB MCP server][matlabmcp] (v0.18.0, 2026-12-23) | From MathWorks: runs code and test files, static code analysis. The licence allows use only with MathWorks products, so this project can't adopt it |
+| [Simcenter STAR-CCM+ 2612][starccm] (vendor blog, 2026-12-02, read 2026-12-26) | Siemens says it has native MCP servers through which agents summarise and edit a simulation setup. Commercial solver |
+| [SimScale MCP server][simscalemcp] (read 2026-12-26) | Hosted, commercial: CAD preparation, meshing, solving and results. The page says every plan has it, and also invites readers to ask about enterprise access |
+| [COMSOL MCP Server][comsolmcp] (announced 2026-09-16, read 2026-12-26) | For version 2027: geometry to results through the COMSOL API, with a [setup guide][comsolsetup]. The [announcement][comsolpr] scheduled the release for later in the autumn; we did not confirm it has shipped |
 | [openPASO][openpaso], formerly OASiS (read 2026-12-26) | MIT. One MCP server, 28 tools, nine solvers including FEniCSx, NGSolve, Kratos and deal.II. v1.4.0, last commit 2026-12-09. Its "checks the answer" is the project's claim |
 | [openfoam-mcp][ofmcp32] (read 2026-12-26) | MIT, 32 tools: cases, meshing, runs, convergence reading, renders. Its README says it is not a sandbox. v0.3.0, last commit 2026-12-24 |
 | [Foam-Agent][foamagentrepo] (read 2026-12-26) | MIT. The §3 system now lists MCP tools. v3.0.0, last commit 2026-12-25 |
@@ -202,7 +205,7 @@ build123d and CalculiX over MCP, v0.1.0-alpha.6) shows an example that asks the 
 of two loads passes a deflection limit. By §1, that answer informs a human who has checked the
 setup. It is not a gate.
 
-**Added 2026-12-26: three papers on runs that finish but are wrong** (abstracts only, Rank:
+**Added 2026-12-26: papers on agents and runs that finish but are wrong** (abstracts only, Rank:
 adjacent (low)):
 
 - [MooseBench][moosebench] (220 multiphysics cases): 41-60% of the runnable MOOSE inputs from
@@ -213,6 +216,9 @@ adjacent (low)):
 - [GeoFEM-Bench][geofem] (54 geotechnical tasks, some referenced to field measurements): one
   agent scored 0.79 overall and 0.56 on the field cases, in a single run on one FEM
   program.
+- [MOOSEnger][moosenger] (Idaho National Laboratory, a MOOSE assistant): the authors report
+  90% success with their agent harness around GPT-5.2 and 5% for the model alone, over
+  categories of 25 cases each. The abstract does not say what counts as success.
 
 Method note, consistent with [`landscape.md`](landscape.md) §3.0: marketplace listings
 surfaced FEA/CFD tools that arXiv and GitHub searches did not. Search them every time.
@@ -266,6 +272,13 @@ leaderboard, not a CI-viable tool, and doesn't change §2's reliability verdict.
 [falsesummit]: https://arxiv.org/abs/2606.21841
 [geofem]: https://arxiv.org/abs/2612.09252
 [pdeagents]: https://arxiv.org/abs/2606.07850
+[ansyscommon]: https://github.com/ansys/pyansys-common-mcp
+[starccm]: https://blogs.sw.siemens.com/simcenter/whats-new-simcenter-star-ccm-2612/
+[simscalemcp]: https://www.simscale.com/technology/mcp/
+[comsolmcp]: https://www.comsol.com/release/v2027
+[comsolsetup]: https://www.comsol.com/support/learning-center/article/setting-up-the-comsol-mcp-server-to-integrate-ai-agents-168382
+[comsolpr]: https://www.comsol.com/press-release/system-level-modeling-and-agentic-ai-take-the-spotlight-in-comsol-multiphysics-version-2027-14722
+[moosenger]: https://arxiv.org/abs/2608.15881
 [matlabmcp]: https://github.com/matlab/matlab-mcp-server
 [vv20]: https://www.osti.gov/servlets/purl/1368927
 [mms]: https://inis.iaea.org/records/2z3a8-jfr18
