@@ -35,7 +35,7 @@ vendor beyond Autodesk, and some lines contradict each other (below).
 | Row | Doc (worker owns only this file) | Scope | Gate | Done when |
 |---|---|---|---|---|
 | ~~1~~ | `rendering-libraries.md` | **Done (#216):** section view built, page sizes, graph counts | agent | merged |
-| 2 | `vendor-ai.md` | BIM vendors' AI and MCP offerings (Bentley, Graphisoft/Nemetschek, Trimble); re-check the existing vendor entries' links | agent; a high-rank candidate goes to the owner | PR merged with green CI |
+| ~~2~~ | `vendor-ai.md` | BIM vendors' AI and MCP offerings (Bentley, Graphisoft/Nemetschek, Trimble); re-check the existing vendor entries' links | agent; a high-rank candidate goes to the owner | PR merged with green CI |
 | 3 | `cae.md` | Current solver releases and CAE MCP servers, in §2, §5 and §7; a link run. §1 and §4 stay | agent; a high-rank candidate goes to the owner | PR merged with green CI |
 | 4 | `landscape-adjacent.md` | Re-sweep the marketplace channel named in `landscape.md` §3.0; fix the frontmatter date (it holds a 2026-12-24 entry); settle the Revit 2027 MCP wording at §3.2 (a quoted post says read-only, `landscape.md` §3.5 says "element ops") from Autodesk's docs | agent; a high-rank candidate goes to the owner | PR merged with green CI |
 | 5 | `landscape-bim.md` | New BIM tooling; a dated line for the 2026-12-25 Moving Atoms post | agent; a high-rank candidate goes to the owner | PR merged with green CI |
