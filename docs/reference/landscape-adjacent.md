@@ -49,6 +49,8 @@ sweeps up to 2026-07-25; no full sweep has run since, and whether that channel l
 own checks this way was not checked. *Later the same day:* matchline (§3.2) blocks a publish
 on a check it could not run, the same idea as `SKIP`, never `PASS`, built independently. What is
 left unmatched is labelling passing checks necessary, not sufficient.
+*Scoped 2026-12-26:* two skills in the 2026-12-26 re-sweep below state close versions of that
+too.
 
 Note the population splits cleanly into render-only skills and check-only skills, with
 `agentcad` and `cad-skill` the only two doing both. That combination — not the checks, not
@@ -714,10 +716,10 @@ method, so every count is the account's own. A post it quotes (2026-08-01) says 
 three server configurations. The [Revit Public MCP Servers][revitmcp] are a Technical Preview
 for Revit 2027.2 or later: Read does not modify the model, Write and Experimental can. The
 [tool table][revitmcptools] lists 8 tools for Read. Write adds 3 (change element parameters,
-move, rotate), which fits the "element ops" group reported in §3.5. Experimental has all 39,
-including deleting elements and creating views, sheets
-and schedules; none of them creates a wall or other building element. The pages don't say what
-the server offered when the post was written.
+move, rotate). Experimental has all 39, including deleting elements and creating views, sheets
+and schedules; none of them creates a wall or other building element. Revit 2027's own help page
+lists only querying, finding, reporting, exporting and navigating tasks. §3.5 has the server's
+entry.
 
 Our reading: as the post describes it, the review pass is the same model checking its own
 work, which plan §3.1 calls
@@ -779,38 +781,44 @@ own.
 **Added 2026-12-26: marketplace re-sweep, agent skills that check geometry.** All ranked
 adjacent (low). Nothing was installed or run, and results quoted are the authors' own.
 
-- **[agent-cad-skill][acikyol]** (Rank: adjacent (low); MIT, created 2026-11-19, 0 stars read
-  2026-12-26). A CadQuery skill that checks solid validity, collisions and clearances, checks
-  that the STL is watertight, and renders. Its build script never reports an overall pass:
-  the result is `FAIL` or `NOT_VERIFIED`, and missing checks or clearances are `NOT_VERIFIED`
-  ([its semantics][acikyolverify]).
-- **[cad-agent by A-G0D][ag0d]** (Rank: adjacent (low); MIT, created 2026-11-25, 0 stars read
-  2026-12-26; not the `cad-agent` in the table above). Measures the built solid against a
-  spec (size, holes, volume) and marks each check pass, warn, fail or unchecked. Its
-  [verifier][ag0dverify] says the same model writes the spec and the code, so a pass means
-  the solid is what the model said, not that the request was understood. It lists what it
-  does not cover.
+- **[agent-cad-skill][acikyol]** (Rank: adjacent (low); MIT, created 2026-11-19, last push
+  2026-12-14, 0 stars read 2026-12-26). A CadQuery skill that checks solid validity, collisions
+  and clearances, checks that the STL is watertight, and renders. Its build script never reports
+  an overall pass: the result is `FAIL` or `NOT_VERIFIED`, and missing checks or clearances are
+  `NOT_VERIFIED` ([its semantics][acikyolverify]).
+- **[cad-agent by A-G0D][ag0d]** (Rank: adjacent (low); MIT, created 2026-11-25, last push
+  2026-12-12, 0 stars read 2026-12-26; not the `cad-agent` in the table above). Measures the
+  built solid against a spec (size, holes, volume) and marks each check pass, warn, fail or
+  unchecked. Its [verifier][ag0dverify] says the same model writes the spec and the code, so a
+  pass means the solid is what the model said, not that the request was understood. It lists
+  what it does not cover.
 - **[agentcad by AryaVora621][vora]** (Rank: adjacent (low); PolyForm Noncommercial, created
-  2026-11-07, 0 stars read 2026-12-26; not the `agentcad` in the table above). A skill and MCP
-  server with gates for watertightness, wall thickness, overhang and interference, each with
-  the measured number and limit. A disabled wall-thickness gate is reported as `SKIP`. The
-  licence rules out reuse of its code here.
-- **[nurb][nurb]** (Rank: adjacent (low); FSL-1.1-MIT, created 2026-07-25, 742 stars read
-  2026-12-26; also listed on the `skills` registry). A design app driven by the user's AI.
-  Its [checks][nurbchecks] cover open meshes, thin walls, overhangs, sealed cavities and
-  moving joints. Findings don't block anything, and the page says a clean result only means
+  2026-11-07, last push 2026-11-08, 0 stars read 2026-12-26; not the `agentcad` in the table
+  above). A skill and MCP server with gates for watertightness, wall thickness, overhang and
+  interference, each with the measured number and limit. A disabled wall-thickness gate is
+  reported as `SKIP`. The licence rules out reuse of its code here.
+- **[nurb][nurb]** (Rank: adjacent (low); FSL-1.1-MIT, created 2026-07-25, last push 2026-12-25,
+  742 stars read 2026-12-26; also listed on the `skills` registry). A design app driven by the
+  user's AI. Its [checks][nurbchecks] cover open meshes, thin walls, overhangs, sealed cavities
+  and moving joints. Findings don't block anything, and the page says a clean result only means
   no problem was found.
 
-**Our reading:** §12 item 7 of the plan says nobody else states the honesty framing. The
-first two state close versions of it, as matchline above already did for `SKIP`. **Effect on
-the plan:** no decision changes; that sentence should not be repeated as current.
+**Our reading:** the first two come close to the one thing §12 item 7 of the plan still
+counted as unmatched after matchline: not letting a passing check read as proof. One never
+reports an overall pass, the other says what a pass does not mean. **Effect on the plan:** no
+decision changes; the honesty rules stay.
 
-**Sweep record, 2026-12-26.** Searched: the `skills` registry ([skills.sh][skillssh]; `cad`,
-`stl`, `bim`, `fea`), the OpenClaw registry ([ClawHub][clawhub]; `cad`) and GitHub repository
-search. `fea` returned no CAE skill; not every other hit was opened. **Not read at source, so
-nothing is concluded:** `lobehub.com/skills`, `skillsmp.com`, `mcpmarket.com`,
-`claudemarketplaces.com`, `claudeskills.info`, `explainx.ai`, `cursor.directory` and Product
-Hunt. NVIDIA `skills` and awesome-list aggregators were not re-swept.
+**Sweep record, 2026-12-26.** Three of the four entries came from GitHub repository and web
+search leads; `nurb` also shows on the `skills` registry.
+
+- **Searched, read:** the `skills` registry ([skills.sh][skillssh]; `cad`, `stl`, `bim`,
+  `fea`), [ClawHub][clawhub] (`cad`) and `explainx.ai` (`cad`). The `fea` results held no CAE
+  skill, and the `explainx.ai` results read no CAD skill that was new. Not every hit was
+  opened.
+- **Page read, search not confirmed:** `claudemarketplaces.com`, `claudeskills.info`.
+- **Not read at source, so nothing is concluded:** `lobehub.com/skills`, `skillsmp.com`,
+  `mcpmarket.com`, `cursor.directory`, Product Hunt.
+- **Not re-swept:** NVIDIA `skills`, awesome-list aggregators.
 
 [cadassistant]: https://arxiv.org/abs/2412.13810
 [zoo]: https://zoo.dev
