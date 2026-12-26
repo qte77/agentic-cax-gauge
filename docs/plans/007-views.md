@@ -3,7 +3,7 @@ title: Plan 007 — the intent view and the section view
 purpose: Onboard the next session to build `--intent` and `--section` with workers in parallel worktrees, without re-mapping the code
 created: 2026-12-25
 updated: 2026-12-26
-status: approved — built 2026-12-26; W-INTENT (#210), W-SECTION (#211) and W-WIRE (#212) shipped; owner gate G1 asked 2026-12-26, not answered yet
+status: done — built 2026-12-26; W-INTENT (#210), W-SECTION (#211) and W-WIRE (#212) shipped; owner gate G1 answered 2026-12-26 (#214)
 ---
 
 # Plan 007: the intent view and the section view
@@ -22,9 +22,9 @@ AskUserQuestion, with a short summary and a to-do list. A worker never asks the 
 blocked it stops and reports to you.
 
 **State on 2026-12-26:** the owner answered "Build now, lead here (Recommended)", so this
-session leads. W-INTENT shipped in #210, W-SECTION in #211 and W-WIRE in #212; only G1 is
-left. G1 was asked on 2026-12-26 once the sample was live, and the question timed out
-unanswered: that is not an answer, so ask it again, unchanged, when the owner next writes.
+session leads. W-INTENT shipped in #210, W-SECTION in #211 and W-WIRE in #212. G1 was asked
+once the sample was live; the first ask timed out, and on the second the owner answered
+"Shows in both views" (recorded in plan 001 row VIEWS, #214). Nothing in this plan is open.
 Notes for W-WIRE from W-SECTION: `render_views` raises `ValueError` on an axis other
 than x, y or z even when rendering is skipped, so the CLI turns that into exit 2; a bad or
 out-of-bounds offset is caught only by the page (render `FAIL`; unnoticed when render is
@@ -85,7 +85,7 @@ copies, so expect a conflict there later. Leave #187 alone.
 | ~~**W-SECTION**~~ | ~~Section view in the viewer and the renderer (brief below)~~ | agent | **Shipped in #211:** the viewer takes `section=<axis>[@<offset>]`, clips with one plane and draws the cut as an unlit `BackSide` cap facing the camera (D3); `render_views(..., section=...)` captures one extra PNG named as D2 and D8 say; an offset on, outside or within two nudges of the bounding box, a non-number, or `section` with `orbit=1` fails the page (D7, D10), so the render fails (D4); browser tests cover all three axes, the cap and part pixels with the label left out, the coplanar case, the bbox margin and float32 bounds; `make test_browser` ran and passed; the four uncut presets rendered byte-identical on main and the branch (D9 lead check) |
 | ~~**W-INTENT**~~ | ~~Intent file model and the report table (brief below)~~ | agent | **Shipped in #210:** `load_intent` raises one `ValueError` naming the file and the problem (missing or empty `name`, no features, unknown or duplicate keys, non-strings, bad JSON or text); `build_report(..., intent=...)` puts the escaped table captioned "Claimed by the design, not checked" after the views, and `report.json` gets an `intent` key; without `intent` the JSON and HTML are unchanged (a test compares them as text); the verdict is the same either way |
 | ~~**W-WIRE**~~ | ~~CLI switches, docs, sample (brief below)~~ | agent | **Shipped in #212:** `--intent FILE` and `--section AXIS[@OFFSET]`, both parsed in argparse so a malformed intent file, axis or offset exits 2; CLI tests show `--section` reaches `render_views` and its figure lands in the report, `--intent` adds the table, and without either switch `report.json` and `report.html` are equal to the old output; README switch table, CONTRIBUTING and CHANGELOG describe both; `make site` builds the pipette-mount sample with the claims table (D11) and a cut at z 38.5, all four sample directories regenerated; `make test_browser` ran and passed, release smoke included (5 images on the pipette-mount page) |
-| **G1** | Owner looks at the pipette-mount sample | **owner** | The owner's answer is recorded in plan 001 row VIEWS, and that row is struck or reopened by it |
+| ~~**G1**~~ | ~~Owner looks at the pipette-mount sample~~ | owner | **Answered 2026-12-26 (#214):** "Shows in both views"; recorded in plan 001 row VIEWS, which is struck |
 
 ## Owner gates
 

@@ -1,7 +1,7 @@
 # Docs map
 
 M2 is closed (`caxgauge check`: preflight, browser load, render, report); the M3 review is
-done, and the two views it chose are next (plan 007) — see plan 001's opening status. The reference docs are research you do not need to
+done, and the two views it chose are built (plan 007) — see plan 001's opening status. The reference docs are research you do not need to
 build.
 Development workflow lives in [`../CONTRIBUTING.md`](../CONTRIBUTING.md), agent rules in
 [`../AGENTS.md`](../AGENTS.md).
@@ -10,7 +10,7 @@ Development workflow lives in [`../CONTRIBUTING.md`](../CONTRIBUTING.md), agent 
 |---|---|---|
 | [`../README.md`](../README.md) | Live | What this is and why, in one screen |
 | [`plans/001-v0.md`](plans/001-v0.md) | **Live** | The plan **and** the handoff — one file. Opens with a Handoff section (state, execution model, commands, non-negotiables, owner gates, traps), then Part I (§1-§5: goal, locked decisions, approach, architecture, roadmap), then Part II (§6-§13: executable detail, substrate traps, tests, reuse, risks, BIM preflight) |
-| [`plans/007-views.md`](plans/007-views.md) | **Live** | Build the intent view and the section view the M3 rule chose. Opens with its own handoff; two workers build in parallel worktrees, then one wires the CLI |
+| [`plans/007-views.md`](plans/007-views.md) | Closed | Build the intent view and the section view the M3 rule chose. Opens with its own handoff; two workers build in parallel worktrees, then one wires the CLI |
 | [`plans/006-m3-orbit.md`](plans/006-m3-orbit.md) | Closed | The M3 reports rebuilt with the orbit, and the rest of the owner's M3 review. Opens with its own handoff; a worker builds in a worktree beside the lead |
 | [`plans/005-doc-graph.md`](plans/005-doc-graph.md) | Closed | Doc graph, ORBIT, THEME and the upstream watch, built by parallel workers in worktrees |
 | [`plans/004-landscape-split.md`](plans/004-landscape-split.md) | Closed | A short docs arc: split `reference/landscape.md` by topic, add an entry index, fold in an ECAD lead. Opens with its own handoff; three workers run in parallel worktrees |
