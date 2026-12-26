@@ -115,8 +115,8 @@ already planned (BENCH-3, item 6). `bench/run.sh` already leaves a brief's bound
 prompt. **Effect on the plan:** none.
 
 **Added 2026-12-26: more CAD benchmarks, published or revised in 2026.** Figures and licences
-are as the authors state them; papers and pages were read in part and nothing was run here. The first five never let a model decide
-the result. Each entry is Rank: adjacent (low).
+are as the authors state them; papers and pages were read in part and nothing was run here.
+The first five never let a model decide the result. Each entry is Rank: adjacent (low).
 
 | Benchmark | What it measures | Scoring and who decides | Size, licence |
 |---|---|---|---|
@@ -132,7 +132,8 @@ the result. Each entry is Rank: adjacent (low).
 Does any of them check geometry against intent, not only against a reference mesh?
 cad-silent-failure-bench and Hephaestus-CCX do, through written requirements. Parametric CAD
 Bench and CADEngBench do both. neuralCAD-Edit asks experts. MUSE compares with a reference
-graph. Text2CAD-Bench's visual tier has written requirements but a model reads them.
+graph. RealCADBench compares with a reference and adds a model judge. Text2CAD-Bench's visual
+tier has written requirements but a model reads them.
 
 **What this means for the gauge:**
 
@@ -142,7 +143,8 @@ graph. Text2CAD-Bench's visual tier has written requirements but a model reads t
   claiming cut that to 3.2%. It is small, and its authors say so. It supports "green is
   necessary, not sufficient": a valid solid says nothing about the requirements.
 - **Two results caution against a model as judge.** neuralCAD-Edit found its model ratings
-  overstate AI edits against expert ratings (0.50 against 0.10 acceptance for one model).
+  overstate AI edits against expert ratings (quality 0.50 against 0.10 for one model;
+  acceptance 0.15 against 0.05).
   Text2CAD-Bench reports close model-to-human ranking agreement (Spearman 0.97), but weaker
   agreement on fine detail (0.55). MUSE checked its judge on 20 cases. This project rules out
   a model verdict either way (`.claude/rules/verification-honesty.md`).
