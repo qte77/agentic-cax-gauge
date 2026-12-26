@@ -179,12 +179,13 @@ built, that is an unsolved area, not an oversight in this sweep.
 ## 5. Agent-facing simulation tooling
 
 Thin and immature in mid-2026, and still no dependency candidate. By December 2026 there are
-more servers, including some for open solvers. Entries added 2026-12-26 are Rank: adjacent (low),
+more servers, including some for open solvers; the vendor servers still need their licensed
+products. Entries added 2026-12-26 are Rank: adjacent (low),
 and describe what each project says about itself. None was run here.
 
 | Project | State |
 |---|---|
-| [FEA-MCP][feamcp] | MIT, Windows-only, ETABS/LUSAS, geometry only. Superseded (read 2026-12-26): its README points to [LUSAS-MCP-Server][lusasmcp], a proprietary-licence server from the LUSAS vendor that needs a LUSAS licence (v1.0.2, last commit 2026-11-27) |
+| [FEA-MCP][feamcp] | MIT, Windows-only, ETABS/LUSAS. Its own roadmap admits materials, loads, BCs and analysis execution are missing — geometry only. Superseded (read 2026-12-26): its README points to [LUSAS-MCP-Server][lusasmcp], a proprietary-licence server from the LUSAS vendor that needs a LUSAS licence (v1.0.2, last commit 2026-11-27) |
 | [openfoam-mcp-server][ofmcp] | ~75% operational by its own notes; OpenFOAM 12 integration incomplete; framed as education, not production. Apache-2.0, last commit 2026-01-18 |
 | [CFD-copilot][cfdcopilot] | Peer-reviewed; MCP used to separate LLM reasoning from tool execution |
 | Marketplace "CFD/FEA skills" (mcpmarket, SkillsMP, skills.rest) | **UNVERIFIED** whether these execute a solver or are prompt scaffolding — a fetch was rate-limited before confirmation |
@@ -232,10 +233,12 @@ leaderboard, not a CI-viable tool, and doesn't change §2's reliability verdict.
 
 ## 7. Unverified — do not cite these as settled
 
-- **FoamGPT**'s reported numbers — repo and title confirmed, paper content not fetched
-  ([repo][foamgpt]).
-- **PDE-Agents** ~60% one-shot rising to 97.8% with self-correction — secondary summary
-  only, primary PDF 404'd.
+- **FoamGPT**, resolved in part 2026-12-26: the [repo][foamgpt] reports 47.5% for its best
+  adapter on 33 held-out cases, where success means the solver finishes with finite fields.
+  Its workshop paper covers an earlier study and was not read.
+- **PDE-Agents**, corrected 2026-12-26: the [paper's][pdeagents] abstract reports 85.4%
+  first-try and 97.8% overall success over 1,369 runs. The ~60% one-shot figure this list
+  carried from a secondary summary is not in the abstract.
 - **code_aster / Salome-Meca** container size — no figure found.
 - Whether **marketplace CFD/FEA skills** run a solver or only scaffold prompts — fetch
   rate-limited.
@@ -262,6 +265,7 @@ leaderboard, not a CI-viable tool, and doesn't change §2's reliability verdict.
 [moosebench]: https://arxiv.org/abs/2605.09360
 [falsesummit]: https://arxiv.org/abs/2606.21841
 [geofem]: https://arxiv.org/abs/2612.09252
+[pdeagents]: https://arxiv.org/abs/2606.07850
 [matlabmcp]: https://github.com/matlab/matlab-mcp-server
 [vv20]: https://www.osti.gov/servlets/purl/1368927
 [mms]: https://inis.iaea.org/records/2z3a8-jfr18
