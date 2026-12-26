@@ -59,7 +59,8 @@ detect a mirrored view). Machine-frame vs. CAD-frame `+Y` remains a consumer-rep
 One plane through the part, so an internal feature can be seen. An aid for the human, never a
 check. `offset` is in mm in model coordinates; without it the plane goes through the
 bounding-box centre. The half nearer the camera is removed, and the axis picks the camera
-(`view` is ignored):
+(a `view` in the URL does not change the camera, but it must still be a known preset name, or
+absent):
 
 | `section` | Camera preset | Keeps |
 |---|---|---|

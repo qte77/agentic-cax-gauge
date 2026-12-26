@@ -62,7 +62,7 @@ import { STLLoader } from 'three/addons/loaders/STLLoader.js';
  *                 canvas fills the window, drag rotates, wheel/pinch zooms, double-click
  *                 resets. Renders on interaction only; ?view= sets the starting camera.
  *   ?section=     optional — <x|y|z>[@<offset in mm>], one cut through the part (an aid,
- *                 never a check). The axis picks the camera; ?view= is ignored.
+ *                 never a check). The axis picks the camera, whatever ?view= (known or absent) says.
  *
  * Success: document.body.dataset.state === "rendered", one render() call,
  * no animation loop (deterministic output for headless screenshot capture).
