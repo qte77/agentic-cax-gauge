@@ -25,6 +25,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   them let a vision-language model decide part of the score, which this project rules out.
   Rank: adjacent (low); nothing changes for this project.
 
+- **BIM vendors in the vendor AI reference (plan 008 row 2).** `docs/reference/vendor-ai.md`
+  gets sections on Bentley, the Nemetschek brands (Archicad, Allplan, Vectorworks, Solibri) and
+  Trimble (SketchUp, Tekla), read on vendor pages on 2026-12-26. It also adds Autodesk's
+  Inventor MCP Server, Siemens' Teamcenter Product Cost Management MCP server and PTC's
+  Onshape agents and MCP servers, and fixes moved links.
+  Several now let outside agents into their tools over MCP, some as previews or betas. None of the pages read shows
+  an independent check of what the agent wrote. Nothing changes for this project.
+
 - **BIM landscape refreshed (plan 008 row 5).** `docs/reference/landscape-bim.md` gets:
   - the release status of the IFC toolchain (Bonsai and IfcOpenShell 0.9.0post1, ifc-lite, IDS);
   - three Blender + Bonsai MCP bridges, MutinyBIM and flinker ifc-mcp;
