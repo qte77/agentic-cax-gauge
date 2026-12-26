@@ -56,8 +56,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   `site/graph/` unchanged.
 
 - **Adjacent landscape re-swept (plan 008 row 4).** `docs/reference/landscape-adjacent.md` gets:
-  - four agent skills that check geometry, from a re-sweep of the skill marketplaces, with a
-    record of what was searched and what was not read;
+  - four agent skills that check geometry, found through GitHub and web search leads during a
+    re-sweep of the skill marketplaces, with a record of what was searched and what was not
+    read;
   - the Revit 2027 MCP wording settled from Autodesk's help: the server has three
     configurations, and only one of them is read-only;
   - current frontmatter dates.

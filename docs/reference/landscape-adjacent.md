@@ -712,14 +712,15 @@ describes it as a simulation without load calculations or duct sizing. It claims
 
 The post's evidence is a 28-second video. It links no model file, clash export or checking
 method, so every count is the account's own. A post it quotes (2026-08-01) says Revit
-2027's MCP server is read-only. Autodesk's help, read 2026-12-26, says that holds for one of
-three server configurations. The [Revit Public MCP Servers][revitmcp] are a Technical Preview
-for Revit 2027.2 or later: Read does not modify the model, Write and Experimental can. The
+2027's MCP server is read-only. Autodesk's help, read 2026-12-26, describes three server
+configurations, and only one of them is read-only. The [Revit Public MCP Servers][revitmcp] are
+a Technical Preview for Revit 2027.2 or later: Read does not modify the model, Write and
+Experimental can. The
 [tool table][revitmcptools] lists 8 tools for Read. Write adds 3 (change element parameters,
 move, rotate). Experimental has all 39, including deleting elements and creating views, sheets
-and schedules; none of them creates a wall or other building element. Revit 2027's own help page
-lists only querying, finding, reporting, exporting and navigating tasks. §3.5 has the server's
-entry.
+and schedules; none of them creates a wall or other building element. Revit 2027's own [help page][revit27]
+describes querying the model, retrieving element properties, navigating to views and elements,
+and automating common tasks with the supported tools. §3.5 has the server's entry.
 
 Our reading: as the post describes it, the review pass is the same model checking its own
 work, which plan §3.1 calls
@@ -785,7 +786,8 @@ adjacent (low). Nothing was installed or run, and results quoted are the authors
   2026-12-14, 0 stars read 2026-12-26). A CadQuery skill that checks solid validity, collisions
   and clearances, checks that the STL is watertight, and renders. Its build script never reports
   an overall pass: the result is `FAIL` or `NOT_VERIFIED`, and missing checks or clearances are
-  `NOT_VERIFIED` ([its semantics][acikyolverify]).
+  `NOT_VERIFIED`. A separate numeric status can read `PASS`, which the authors say is not a
+  design approval ([its semantics][acikyolverify]).
 - **[cad-agent by A-G0D][ag0d]** (Rank: adjacent (low); MIT, created 2026-11-25, last push
   2026-12-12, 0 stars read 2026-12-26; not the `cad-agent` in the table above). Measures the
   built solid against a spec (size, holes, volume) and marks each check pass, warn, fail or
@@ -800,8 +802,9 @@ adjacent (low). Nothing was installed or run, and results quoted are the authors
 - **[nurb][nurb]** (Rank: adjacent (low); FSL-1.1-MIT, created 2026-07-25, last push 2026-12-25,
   742 stars read 2026-12-26; also listed on the `skills` registry). A design app driven by the
   user's AI. Its [checks][nurbchecks] cover open meshes, thin walls, overhangs, sealed cavities
-  and moving joints. Findings don't block anything, and the page says a clean result only means
-  no problem was found.
+  and moving joints. Design findings don't block anything; a cutting file that doesn't match
+  the design is withheld with the reason. The page says a clean result means no problem was
+  found, and that the wall check samples points and can miss a pinch between them.
 
 **Our reading:** the first two come close to the one thing §12 item 7 of the plan still
 counted as unmatched after matchline: not letting a passing check read as proof. One never
@@ -935,6 +938,7 @@ search leads; `nurb` also shows on the `skills` registry.
 [qetimport]: https://github.com/qelectrotech/qelectrotech-source-mirror/blob/master/tools/eplan_import/README.md
 [revitmcp]: https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-RevitMcp/files/ADSKMCP_RevitMcp_revit_mcp_server_html.html
 [revitmcptools]: https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-RevitMcp/files/revitmcp_tools.html
+[revit27]: https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-80B05F4F-1642-46BD-ACED-699D3125AEB9.htm
 [acikyol]: https://github.com/acikyol/agent-cad-skill
 [acikyolverify]: https://github.com/acikyol/agent-cad-skill/blob/main/docs/verification.md
 [ag0d]: https://github.com/A-G0D/cad-agent
