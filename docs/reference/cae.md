@@ -101,8 +101,16 @@ regime the literature below shows agents handling with any consistency.
 - [pycalculix][pycalculixrepo] is archived, and its README says it is no longer maintained.
   Don't pick it up for the CalculiX route in the table above.
 
-Releases of Gmsh, CalculiX, OpenFOAM and code_aster were not read at source for this update and
-are not cited.
+Read at each project's own site on 2026-12-26:
+
+- [Gmsh][gmshrel] 5.0.0 (2026-12-18), a new major version. Its changelog makes a new parallel
+  3D Delaunay mesher the default; what changed for API users was not read.
+- [CalculiX][ccxhome] 2.24. The home page announces it without a date.
+- [OpenFOAM][oforgdl] 14 from the OpenFOAM Foundation (2026-07-14, patch releases since).
+- [OpenFOAM][ofcomnews] v2606 from Keysight OpenCFD (2026-06-26).
+- [code_aster][astertags]: on the project's GitLab, the `stable` tag sits on 17.6.0
+  (2026-12-11) and the `testing` tag on 18.2.0 (2026-12-09); the newest tag is 18.2.2
+  (2026-12-24). The project website showed only a "site has moved" notice and is not cited.
 
 ## 3. LLM-driven CAE — what the reliability numbers actually say
 
@@ -264,6 +272,11 @@ leaderboard, not a CI-viable tool, and doesn't change §2's reliability verdict.
 [foamlibrel]: https://github.com/gerlero/foamlib/releases
 [pyelmerrel]: https://github.com/nemocrys/pyelmer/releases
 [pycalculixrepo]: https://github.com/spacether/pycalculix
+[gmshrel]: https://gmsh.info/CHANGELOG.txt
+[ccxhome]: http://www.dhondt.de/
+[oforgdl]: https://openfoam.org/download/
+[ofcomnews]: https://www.openfoam.com/news/main-news
+[astertags]: https://gitlab.com/codeaster/src/-/tags
 [lusasmcp]: https://github.com/LUSAS-Software/LUSAS-MCP-Server
 [openpaso]: https://github.com/open-PASO/openPASO
 [ofmcp32]: https://github.com/0xFFD/openfoam-mcp

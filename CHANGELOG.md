@@ -67,6 +67,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   a passing check is not proof; no decision changes. `make graph` leaves `site/graph/`
   unchanged.
 
+- **CAE solver releases read at source (plan 008 follow-up, owner OK 2026-12-26).**
+  `docs/reference/cae.md` §2 replaces its "not read at source" note with the current
+  releases of Gmsh (5.0.0), CalculiX (2.24, undated), OpenFOAM (Foundation 14, Keysight
+  OpenCFD v2606) and code_aster (GitLab `stable` and `testing` tags), each linked to the
+  project's own page. The code_aster website is not cited. Nothing changes for this project.
 - **Plan 008: refreshing the reference landscape (owner, 2026-12-26).**
   `docs/plans/008-landscape-refresh.md` plans one topic PR per reference doc: BIM vendors in
   `vendor-ai.md`, `cae.md`, a marketplace re-sweep in `landscape-adjacent.md`,
