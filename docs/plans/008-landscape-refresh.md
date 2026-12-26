@@ -3,7 +3,7 @@ title: Plan 008 — refresh the reference landscape (CAD, CAE, BIM, benchmarks)
 purpose: Onboard the lead session to refresh six reference docs with workers in parallel worktrees, one topic PR per doc
 created: 2026-12-26
 updated: 2026-12-26
-status: done — rows 1-7 shipped 2026-12-26 (#216, #218-#222, row 7); landscape.md §3.6 not re-read; the four CAE solver releases follow in their own PR (owner OK 2026-12-26)
+status: done — rows 1-7 shipped 2026-12-26 (#216, #218-#223); landscape.md §3.6 not re-read; the four CAE solver releases shipped in #224 (owner OK 2026-12-26)
 ---
 
 # Plan 008: refresh the reference landscape
@@ -23,8 +23,8 @@ summary and a to-do list. A worker that is blocked stops and reports to you.
 (Recommended)"; disk "I'll free space later".
 
 **State on 2026-12-26:** PR 1 (rendering libraries, the section view and the page sizes) shipped
-in #216. Rows 2-7 shipped the same day (#218-#223). Another of the owner's sessions was asked for its landscape
-findings; its reply is a lead list like any other, read at source before use.
+in #216. Rows 2-7 shipped the same day (#218-#223). Another of the owner's sessions sent its landscape
+findings; they were used as leads like any other and read at source before use.
 
 **Why now:** an inventory on 2026-12-26 found the last full marketplace sweep is from 2026-07-25
 (`landscape.md` §3.0), `cae.md` links were last checked 2026-09-10, `vendor-ai.md` covers no BIM
