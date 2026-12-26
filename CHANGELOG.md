@@ -19,6 +19,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   removes nothing inside the bore shows in both views (plan 007 gate G1, #214): the owner's
   reading of one sample, not a check.
 
+- **More CAD benchmarks in the reference (plan 008 row 6).** `docs/reference/benchmarking.md`
+  §2 has a table of eight 2026 CAD generation, editing and verification benchmarks. For each it
+  gives what the benchmark measures, who decides the score, its size and its licence. Three of
+  them let a vision-language model decide part of the score, which this project rules out.
+  Rank: adjacent (low); nothing changes for this project.
+
 - **Plan 008: refreshing the reference landscape (owner, 2026-12-26).**
   `docs/plans/008-landscape-refresh.md` plans one topic PR per reference doc: BIM vendors in
   `vendor-ai.md`, `cae.md`, a marketplace re-sweep in `landscape-adjacent.md`,
