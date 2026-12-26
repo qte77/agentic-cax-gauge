@@ -61,4 +61,7 @@ exclude = [
     # 403 to the CI runner's lychee on two of three attempts on PR #145 (2026-11-26); confirmed
     # live the same day by a local lychee run (200). Exact URL only
     "^https://adsknews\\.autodesk\\.com/en/news/upcoming-3d-generative-ai-foundation-models/$",
+    # 403 to the CI runner's lychee on PR #220 (2026-12-26); the local `make check_links`
+    # passed and polyfetch read it (200) the same day. Exact URL only
+    "^https://www\\.prnewswire\\.com/news-releases/trimble-highlights-ai-strategy-and-innovation-at-dimensions-user-conference-302609896\\.html$",
 ]

@@ -2,8 +2,8 @@
 title: Landscape — BIM (§3.7)
 purpose: Section 3.7 of landscape.md, split out of it on 2026-11-24 so the hub stays navigable
 created: 2026-11-24
-updated: 2026-12-18
-validated_links: 2026-11-15
+updated: 2026-12-26
+validated_links: 2026-12-26
 status: reference — dated, not needed to build
 ---
 
@@ -188,6 +188,11 @@ services of an eight-storey office and a sixth reviewed them, in 4.5 hours. The 
 371 issues found were resolved. The reviewer is another agent, and the post describes no
 fixed check and no engineer's sign-off, so "all resolved" is the system's word about itself.
 
+**2026-12-26:** a second [post][movingatomsscan] speaking for Moving Atoms, dated 2026-12-25,
+says their Atom model automates scan-to-BIM and rebuilt murals from a point cloud into Revit
+and IFC, under the line "the end of BIM". It states no accuracy figure or check (text read,
+video not watched). Rank stays adjacent (low).
+
 **Added 2026-12-18 — [Gradon][gradon]** (Rank: adjacent (low)). An assistant for civil and
 building firms that works inside Revit, AutoCAD, Civil 3D and similar tools; closed, offered
 as a paid pilot. The vendor labels every output as AI-made and requires review by a
@@ -197,6 +202,48 @@ licensed professional. It lists clash and code checks without a method.
 **Added 2026-12-18 — [Awesome-AECO][awesomeaeco]**, a maintained CC0 list of open-source
 building and construction tools. A place to look before the next BIM search; its entries weren't
 reviewed.
+
+**Added 2026-12-26 — release status of the IFC toolchain.** The latest stable Bonsai and
+`ifcopenshell-python` [releases][ifcosrel] are 0.9.0post1 (2026-10-15). Bonsai 0.9.1 exists
+only as pre-release alphas, the newest dated 2026-12-26. On the v0.9.0 branch, `ifcmcp` was
+last changed on 2026-11-13, and the `ifctester` commits since 2026-11-15 are web-app
+dependency bumps, going by their titles. The repo has 3,126 stars (read 2026-12-26).
+
+- **[ifc-lite][ifclite]** (MPL-2.0, 555 stars, release v19.1.0 on 2026-12-26, read
+  2026-12-26). Its README lists IDS validation (`ifc-lite ids model.ifc
+  requirements.ids`), an MCP server (`ifc-lite mcp`) and a Python wheel for its geometry
+  kernel. It says the geometry is verified element by element against IfcOpenShell on the
+  public benchmark corpus (vendor claim). It could be a second IDS checker beside IfcTester for MB; not run, and how
+  independent the two are wasn't checked.
+- **IDS.** The standard is still v1.0.0. Its [repo][ids] was reorganised on 2026-12-11, with
+  no new release. buildingSMART's [IDS-Audit-tool][idsaudit] (MIT) checks IDS files
+  themselves, not models; it gained .NET 10 support on 2026-12-09, without a new release
+  (read 2026-12-26).
+
+**Added 2026-12-26 — Blender + Bonsai MCP bridges** (Rank: adjacent (low)). All are MIT and
+drive a running Blender, so none is the headless route above. None was pushed after
+2026-11-15 (stars and pushes read 2026-12-26).
+
+- [Show2Instruct/bonsai-mcp][bonsaimcp] (23 stars, pushed 2026-08-20) says it supersedes
+  `ifc-bonsai-mcp`, named above. Its README lists 14 tools, two of them for code execution,
+  which it calls guarded; `execute_blender_code` runs arbitrary Python in Blender.
+- [ifc-bonsai-mcp][ifcbonsaimcp] (76 stars, pushed 2026-07-10) lists over 50 tools and
+  stays online to reproduce the [MCP4IFC][mcp4ifc] paper.
+- [Bonsai_mcp][bonsaimcpjr] (78 stars, pushed 2026-09-06), a fork of BlenderMCP, adds IFC tools
+  (its README says eleven) and keeps its arbitrary code execution tool.
+
+**Effect on the plan:** none.
+
+**Added 2026-12-26 — [MutinyBIM][mutinybim]** (Rank: adjacent (low); Apache-2.0, 241 stars,
+read 2026-12-26). Browser BIM software with its own TypeScript kernel and IFC 4.3 export,
+maintained by an MEP engineering firm. An assistant connects over MCP and writes a script;
+the user sees a preview and approves it before the model changes. Its README says the
+software is not engineering judgment. It is a place to author models, not an IFC checker.
+**Effect on the plan:** none.
+
+**Added 2026-12-26 — [flinker ifc-mcp][flinkermcp]** (Rank: adjacent (low); Apache-2.0,
+15 stars, pushed 2026-12-09, read 2026-12-26). A local MCP server that runs IfcOpenShell in
+Pyodide, to inspect and create IFC files without Blender. **Effect on the plan:** none.
 
 **Added 2026-11-15 — [ArchLang][archlang]** (Rank: adjacent (low); [repo][archlanggh], MIT,
 TypeScript, single maintainer, release v1.62.0 on 2026-11-15). It's a text DSL for 2D floor
@@ -232,7 +279,7 @@ verified a second time. **E** = verified empirically by installing the packages 
 | Licences: ifcopenshell, ifcclash, ifctester are **LGPLv3+**; **ifctester hard-depends on `bcf-client` (GPLv3) and Flask**. Compatibility with this repo's Apache-2.0 is an owner decision, not settled here | E (package metadata) |
 | trimesh: only hard dep `numpy`, MIT; `body_count` needs `scipy` at runtime | E |
 | [IDS][ids] 1.0 is a final buildingSMART standard (v1.0.0, 2024-06-03). It expresses information requirements only — no geometry or rule logic | S |
-| [buildingSMART Validation Service][bsivalidate]: MIT, Docker self-hostable, REST API — schema + normative rules | S |
+| [buildingSMART Validation Service][bsivalidate]: MIT, Docker self-hostable, REST API — schema + normative rules. **2026-12-26:** latest release v1.0.7.1 (2026-12-23); its rule catalogue now states that new rules wrap up each December ahead of the next major version | S |
 | Revit exports IFC4.3: [`Autodesk/revit-ifc`][revitifc] ships IFC4x3 entity code; release IFC_v25.4.40 (2026-01-14) adds IFC4.3 Reference View. The exporter is LGPLv2 + a proprietary DLL, with many open issues — exporter bugs surface as model "defects" | S |
 | Native `.rvt`: APS Model Derivative converts `.rvt` → IFC2x3/IFC4 over plain REST, no C# or Windows ([APS blog][apsifc]); APS Design Automation **requires** a compiled C# add-in; [`rvt-rs`][rvtrs] (Apache-2.0, Python bindings) is an open reader for Revit 2024–25, young and partial | S |
 | [`web-ifc-three`][webifcthree] is **deprecated** (pins three ^0.128); its successor `@thatopen/components` needs three ≥ 0.182. Exporting IFC → `.glb` for the existing three.js viewer avoids that constraint | S |
@@ -343,6 +390,14 @@ gain the export-log and `failedUploadOptional` points if it activates.
 [movingatomsmep]: https://www.linkedin.com/posts/ahmad-saroya-a05400237_ai-bim-vdc-ugcPost-7535786958099234816-rjhS/
 [gradon]: https://heygradon.com/
 [awesomeaeco]: https://github.com/awesome-aeco/Awesome-AECO
+[movingatomsscan]: https://www.linkedin.com/posts/ahmad-saroya-a05400237_bim-ai-aiscantobim-activity-7542377644160372737-852o
+[ifcosrel]: https://github.com/IfcOpenShell/IfcOpenShell/releases
+[idsaudit]: https://github.com/buildingSMART/IDS-Audit-tool
+[bonsaimcp]: https://github.com/Show2Instruct/bonsai-mcp
+[ifcbonsaimcp]: https://github.com/Show2Instruct/ifc-bonsai-mcp
+[bonsaimcpjr]: https://github.com/JotaDeRodriguez/Bonsai_mcp
+[mutinybim]: https://github.com/permitzip/mutinybim
+[flinkermcp]: https://github.com/flinker-app/ifc-mcp
 [archlang]: https://archlang.uk/
 [archlanggh]: https://github.com/ChanMeng666/archlang
 [archlangguide]: https://archlang.uk/guide
