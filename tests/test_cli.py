@@ -7,6 +7,8 @@ import pytest
 import trimesh
 
 from caxgauge import cli
+from caxgauge.report import build_report, write_report
+from caxgauge.verify.preflight import preflight
 from caxgauge.verify.substrate import POLYFETCH_ENV
 from caxgauge.verify.types import BrowserResult, RenderedView, RenderResult, Status
 
@@ -200,15 +202,22 @@ def test_section_option_reaches_the_render_and_the_report(
     assert f"<figcaption>section-{section}</figcaption>" in html
 
 
-def test_without_the_view_switches_the_report_has_neither(
+def test_without_the_view_switches_the_report_is_unchanged(
     tmp_path: Path, rendered: list[str | None]
 ):
-    assert cli.main(["check", str(GOOD), "--out", str(tmp_path)]) == 0
+    plain, expected = tmp_path / "cli", tmp_path / "expected"
+    assert cli.main(["check", str(GOOD), "--out", str(plain)]) == 0
     assert rendered == [None]
-    assert "intent" not in _report(tmp_path)
-    html = (tmp_path / "report.html").read_text()
-    assert "Claimed by the design" not in html
-    assert "section-" not in html
+    # The same run built without either keyword, as before the switches existed.
+    report = build_report(
+        GOOD,
+        preflight(GOOD),
+        cli.browser_load_check(GOOD),
+        cli.render_views(GOOD, expected),
+    )
+    write_report(report, expected)
+    for name in ("report.json", "report.html"):
+        assert (plain / name).read_text() == (expected / name).read_text()
 
 
 def test_section_with_no_render_adds_no_png(tmp_path: Path):
