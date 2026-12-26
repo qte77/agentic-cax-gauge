@@ -230,12 +230,6 @@
   },
   {
    "kind": "in-section",
-   "source": "entry:First-party MCP servers in `vendor-ai.md` and `cae.md` (pointer)",
-   "target": "3.5",
-   "weight": 1
-  },
-  {
-   "kind": "in-section",
    "source": "entry:Forgis, control programs written by Claude Code (LinkedIn)",
    "target": "3.2",
    "weight": 1
@@ -562,6 +556,12 @@
    "kind": "in-section",
    "source": "entry:USDCraft v2",
    "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Vendor and CAE agent tooling in `vendor-ai.md` and `cae.md` (pointer)",
+   "target": "3.5",
    "weight": 1
   },
   {
@@ -1167,14 +1167,6 @@
    "section": "3.2"
   },
   {
-   "date": "2026-12-26",
-   "id": "entry:First-party MCP servers in `vendor-ai.md` and `cae.md` (pointer)",
-   "kind": "entry",
-   "label": "First-party MCP servers in `vendor-ai.md` and `cae.md` (pointer)",
-   "rank": "adjacent (low)",
-   "section": "3.5"
-  },
-  {
    "date": "2026-12-18",
    "id": "entry:Forgis, control programs written by Claude Code (LinkedIn)",
    "kind": "entry",
@@ -1613,6 +1605,14 @@
    "label": "USDCraft v2",
    "rank": "adjacent (low)",
    "section": "3.2"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "entry:Vendor and CAE agent tooling in `vendor-ai.md` and `cae.md` (pointer)",
+   "kind": "entry",
+   "label": "Vendor and CAE agent tooling in `vendor-ai.md` and `cae.md` (pointer)",
+   "rank": "adjacent (low)",
+   "section": "3.5"
   },
   {
    "date": "2026-11-22 (section heading)",

@@ -839,7 +839,7 @@ search leads; `nurb` also shows on the `skills` registry.
 [mfrender]: https://github.com/mfranzon/render
 [mitsuhiko]: https://github.com/mitsuhiko/agent-stuff
 [printskill]: https://github.com/EdwinjJ1/3d-print-skill
-[blendermcp]: https://github.com/ahujasid/blender-mcp
+[blendermcp]: https://github.com/ahujasid/mcp-for-blender
 [cadfusion]: https://github.com/microsoft/CADFusion
 [cadjudge]: https://arxiv.org/abs/2508.04002
 [autobrep]: https://arxiv.org/abs/2512.03018

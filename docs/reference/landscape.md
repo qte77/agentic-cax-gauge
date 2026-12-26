@@ -157,7 +157,7 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 | Community Fusion-MCP servers (8+) | [§3.5](#35-cad-mcp-servers) | 2026-09-10 (same sweep) | not stated |
 | Claude for Manufacturing | [§3.5](#35-cad-mcp-servers) | 2026-11-14 | adjacent (low) |
 | Siemens Designcenter MCP server | [§3.5](#35-cad-mcp-servers) | 2026-12-18 | not stated |
-| First-party MCP servers in `vendor-ai.md` and `cae.md` (pointer) | [§3.5](#35-cad-mcp-servers) | 2026-12-26 | adjacent (low) |
+| Vendor and CAE agent tooling in `vendor-ai.md` and `cae.md` (pointer) | [§3.5](#35-cad-mcp-servers) | 2026-12-26 | adjacent (low) |
 | Revit 2027 MCP server and community Revit tools | [§3.5](#35-cad-mcp-servers) | 2026-09-19; wording settled 2026-12-26 | not stated |
 | revit-mcp / revit-mcp-server | [§3.5](#35-cad-mcp-servers) | 2026-09-19 (block date) | not stated |
 | Mira (pirros.com) | [§3.5](#35-cad-mcp-servers) | 2026-09-19 (block date) | not stated |
@@ -465,17 +465,18 @@ same generation-only shape as everything else here.
 96 engineering tools, not checked by us) lists 34 with an official server and 28 with
 community servers only.
 
-**Added 2026-12-26 — more first-party MCP servers, kept in their own docs** (Rank: adjacent
+**Added 2026-12-26 — vendor and CAE agent tooling, kept in its own docs** (Rank: adjacent
 (low)). [`vendor-ai.md`](vendor-ai.md) now covers [Bentley](vendor-ai.md#bentley),
 [Nemetschek](vendor-ai.md#nemetschek-graphisoft-allplan-vectorworks-solibri) (Archicad,
 Allplan, Vectorworks, Solibri) and [Trimble](vendor-ai.md#trimble-sketchup-and-tekla)
-(SketchUp, Tekla), with Autodesk's Inventor MCP Server and PTC's Onshape agents.
-[`cae.md`](cae.md#5-agent-facing-simulation-tooling) §5 lists CAE MCP servers, CalculiX and
-OpenFOAM among them, and vendor servers for STAR-CCM+, SimScale and COMSOL; its
+(SketchUp, Tekla), with Autodesk's Inventor MCP Server and PTC's Onshape agents. Not every
+product there has an MCP server (Solibri and Tekla do not), and that doc says which do.
+[`cae.md`](cae.md#5-agent-facing-simulation-tooling) §5 lists CAE MCP servers, community ones for
+CalculiX and OpenFOAM among them, and vendor servers for STAR-CCM+, SimScale and COMSOL; its
 [§2](cae.md#2-solver-feasibility--which-are-ci-viable) has Gmsh and CalculiX as the place to
-start if CAE is ever built. EPLAN and its MCP servers are in [§3.2](landscape-adjacent.md#32-adjacent-projects).
-None of the vendor pages read shows an independent check of what the agent wrote, so the
-verdict below stands.
+start if CAE is ever built. EPLAN, with two community MCP servers and no official one, is in
+[§3.2](landscape-adjacent.md#32-adjacent-projects). None of these entries describes an
+independent check of what the agent wrote, so the verdict below stands.
 
 The same sweep found **8+ independent community Fusion-MCP servers**, all generation/
 control-only (e.g. [frankhommers/autodesk-fusion-mcp][fusionmcp1],
@@ -516,14 +517,15 @@ and does not modify the model; Write adds changing element parameters, moving an
 Experimental has all, including deleting elements and creating views, sheets and schedules,
 but no wall or other building element. The fuller account is in [§3.2](landscape-adjacent.md#32-adjacent-projects). On 2026-09-19 this was the
 second confirmed instance of Autodesk opening first-party MCP access across its product line;
-the Inventor MCP Server in [`vendor-ai.md`](vendor-ai.md#autodesk) makes a third.
+Inventor, with its MCP Server in [`vendor-ai.md`](vendor-ai.md#autodesk), is a third product
+(Fusion alone has three servers there).
 
 Alongside it, a real community ecosystem exists, all generation/execution, not verification:
 
 | Project | What it does | Verification capability |
 |---|---|---|
 | `revit-mcp` / `revit-mcp-server` (multiple forks: 3d-mcp, ahmedovelyor-ai, GenproMM, Demolinator) | pyRevit-based MCP, 48 tools — design, editing, analysis, MEP, interop, documentation | Lists a `check_clashes` tool ("hard clashes between disciplines"). **Mechanism unconfirmed** — checked the README directly; it does not say whether this wraps Revit's own native Interference Check engine or is separate logic. Not verified either way |
-| Mira ([pirros.com](https://www.pirros.com/)) | Natural-language Revit automation (place walls, tag elements, set up sheets), trained on firm-specific workflows | None — generation/automation only. Notable: confirmed built on **Claude + MCP** (third confirmed instance of the Claude/MCP/Autodesk-product pattern, after Fusion's official connector and Revit 2027's native MCP) |
+| Mira ([pirros.com](https://www.pirros.com/)) | Natural-language Revit automation (place walls, tag elements, set up sheets), trained on firm-specific workflows | None — generation/automation only. Notable: confirmed built on **Claude + MCP** (third confirmed instance of the Claude/MCP/Autodesk-product pattern, after Fusion's official connector and Revit 2027's MCP servers) |
 | BIBIM ([SquareZero-Inc/bibim-revit](https://github.com/SquareZero-Inc/bibim-revit)) | Open-source, BYOK across 4 LLMs (Claude Sonnet 4.6/Opus 4.7, GPT-5.5, Gemini 3.1 Pro), natural-language → C# code for Revit/ArchiCAD | None on the *generated design* — but has a genuinely good safety pattern worth noting separately from the verification question: multi-step planner, dry-run mode, one-click rollback, confirmation before applying changes |
 | ArchiLabs ([archilabs.ai](https://archilabs.ai/sdk)) | Code-first Python SDK ("Studio Mode") mirroring every UI action; claims workflow checks beyond geometry clashes — computing derived metrics (Mechanical/Electrical Load Component) and generating compliance reports | **The one real exception found, still unconfirmed.** This is the most substantive verification-adjacent claim in the entire Revit ecosystem — but sourced from marketing-adjacent blog copy, not primary technical documentation. Whether the MLC/ELC computation is deterministic math over model data or LLM-estimated was not established. Flag for a follow-up technical-docs fetch before treating as settled — do not cite as a confirmed render+VLM-style analogue yet |
 

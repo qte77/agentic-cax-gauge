@@ -69,9 +69,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 - **Landscape hub refreshed (plan 008 row 7).** `docs/reference/landscape.md` gets:
   - the Entry index rows for the new entries from rows 4 and 5, the Siemens Designcenter MCP
-    server, and a §3.5 pointer to the MCP servers now in `vendor-ai.md` (Bentley, Nemetschek,
-    Trimble) and `cae.md` (CalculiX, OpenFOAM, COMSOL and others), to `cae.md`'s Gmsh and
-    CalculiX starting point, and to EPLAN in §3.2;
+    server, and a §3.5 pointer to the vendor and CAE agent tooling now in `vendor-ai.md`
+    (Bentley, Nemetschek, Trimble) and `cae.md` (CalculiX, OpenFOAM, COMSOL and others), to
+    `cae.md`'s Gmsh and CalculiX starting point, and to EPLAN in §3.2;
   - §3.5's Revit 2027 wording matched to Autodesk's help, as settled in row 4;
   - GitHub figures for §3.3-§3.5 read on 2026-12-26, including two renamed repositories;
   - §3.0 pointing to the new sweep record.
