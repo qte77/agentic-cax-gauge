@@ -54,6 +54,14 @@ def test_a_valid_file_loads_its_features_in_order(tmp_path: Path):
         ('{"features": {"name": "a"}}', "features"),
         ("[]", "object"),
         ('{"features": [', "JSON"),
+        ('{"features": []}', "features"),  # a file that claims nothing is a mistake
+        ('{"features": [{"name": ""}]}', "features.0.name"),
+        # A second key must not silently replace the first (D1: nothing dropped).
+        ('{"features": [{"name": "a"}], "features": []}', "duplicate"),
+        ('{"features": [{"name": "a", "name": "b"}]}', "duplicate"),
+        ('{"features": [{"name": "\\ud800"}]}', "Unicode"),  # breaks report.html
+        ("[" * 100_000 + "]" * 100_000, "JSON"),
+        ('{"features": [{"name": "a", "size": ' + "1" * 5000 + "}]}", "JSON"),
     ],
 )
 def test_a_malformed_file_raises_value_error_naming_the_problem(

@@ -7,7 +7,7 @@ geometry and never checked, so every value is a string.
 import json
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict, StrictStr, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError
 
 
 class Feature(BaseModel):
@@ -15,7 +15,7 @@ class Feature(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    name: StrictStr
+    name: StrictStr = Field(min_length=1)
     kind: StrictStr = ""
     where: StrictStr = ""
     size: StrictStr = ""
@@ -27,7 +27,35 @@ class Intent(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    features: tuple[Feature, ...]
+    features: tuple[Feature, ...] = Field(min_length=1)
+
+
+def _unique_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    keys = [key for key, _ in pairs]
+    for key in keys:
+        if keys.count(key) > 1:
+            msg = f"duplicate key {key!r}"
+            raise ValueError(msg)
+    return dict(pairs)
+
+
+def _read_json(path: Path) -> object:
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as error:
+        msg = f"{path}: can't read the intent file: {error}"
+        raise ValueError(msg) from error
+    try:
+        data = json.loads(text, object_pairs_hook=_unique_keys)
+        # A lone surrogate loads but can't be written into report.html.
+        json.dumps(data, ensure_ascii=False).encode("utf-8")
+    except UnicodeEncodeError as error:
+        msg = f"{path}: text that is not valid Unicode: {error}"
+        raise ValueError(msg) from error
+    except (ValueError, RecursionError) as error:
+        msg = f"{path}: not valid JSON: {error}"
+        raise ValueError(msg) from error
+    return data
 
 
 def load_intent(path: Path) -> Intent:
@@ -36,14 +64,7 @@ def load_intent(path: Path) -> Intent:
     Raises:
         ValueError: the file can't be read, is not JSON, or does not have the D1 shape.
     """
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError) as error:
-        msg = f"{path}: can't read the intent file: {error}"
-        raise ValueError(msg) from error
-    except json.JSONDecodeError as error:
-        msg = f"{path}: not valid JSON: {error}"
-        raise ValueError(msg) from error
+    data = _read_json(path)
     if not isinstance(data, dict):
         msg = f"{path}: the top level must be a JSON object"
         raise ValueError(msg)
