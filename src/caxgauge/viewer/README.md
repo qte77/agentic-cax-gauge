@@ -71,10 +71,12 @@ absent):
 The framing is that of the uncut preset (the full bounding box), so the two line up, and the
 label gains a line naming the cut (`section x @ 12.5 mm`). The page fails (`data-state="error"`)
 on any other axis, on an offset that is not a number, is outside the mesh's bounding box on
-that axis or lies on it, and on `section` together with `orbit=1`.
+that axis, lies on it or within two nudges of it, and on `section` together with `orbit=1`.
 
-The plane is clipped 1e-4 of the bounding-box radius inside the kept half, so a face lying on
-the offset is removed whole instead of speckling; the label keeps the asked offset.
+The plane is clipped one nudge (1e-4 of the bounding-box radius) inside the kept half, so a
+face lying on the offset is removed whole instead of speckling; the label keeps the asked
+offset. The two-nudge margin keeps the clipped plane inside the part, and also catches a
+typed side value that STL's float32 storage rounds to just inside.
 
 The cut face is drawn in one flat orange: a second, unlit mesh shows only back faces. Read it
 with these limits:
