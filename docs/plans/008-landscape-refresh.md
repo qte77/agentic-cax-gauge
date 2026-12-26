@@ -38,7 +38,7 @@ vendor beyond Autodesk, and some lines contradict each other (below).
 | 2 | `vendor-ai.md` | BIM vendors' AI and MCP offerings (Bentley, Graphisoft/Nemetschek, Trimble); re-check the existing vendor entries' links | agent; a high-rank candidate goes to the owner | PR merged with green CI |
 | 3 | `cae.md` | Current solver releases and CAE MCP servers, in §2, §5 and §7; a link run. §1 and §4 stay | agent; a high-rank candidate goes to the owner | PR merged with green CI |
 | 4 | `landscape-adjacent.md` | Re-sweep the marketplace channel named in `landscape.md` §3.0; fix the frontmatter date (it holds a 2026-12-24 entry); settle the Revit 2027 MCP wording at §3.2 (a quoted post says read-only, `landscape.md` §3.5 says "element ops") from Autodesk's docs | agent; a high-rank candidate goes to the owner | PR merged with green CI |
-| 5 | `landscape-bim.md` | New BIM tooling; a dated line for the 2026-12-25 Moving Atoms post | agent; a high-rank candidate goes to the owner | PR merged with green CI |
+| ~~5~~ | `landscape-bim.md` | New BIM tooling; a dated line for the 2026-12-25 Moving Atoms post | agent; a high-rank candidate goes to the owner | PR merged with green CI |
 | ~~6~~ | `benchmarking.md` | New CAD-generation benchmarks | agent; a high-rank candidate goes to the owner | PR merged with green CI |
 | 7 | `landscape.md` (lead, last, serial) | §3.0 sweep record, §3.3-§3.6, the Entry index rows for 4 and 5, the Siemens Designcenter MCP row (§3.5 has the entry, the index has no row), §3.5's Revit wording matched to row 4's finding, the text-to-cad star count (8.6k in Sources, 10,319 in §3.3), Sources, `make graph` | agent, after 4 and 5 | PR merged with green CI and a fresh graph |
 
