@@ -72,6 +72,20 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   releases of Gmsh (5.0.0), CalculiX (2.24, undated), OpenFOAM (Foundation 14, Keysight
   OpenCFD v2606) and code_aster (GitLab `stable` and `testing` tags), each linked to the
   project's own page. Nothing changes for this project.
+
+- **Landscape hub refreshed (plan 008 row 7).** `docs/reference/landscape.md` gets:
+  - the Entry index rows for the new entries from rows 4 and 5, the Siemens Designcenter MCP
+    server, and a §3.5 pointer to the vendor and CAE agent tooling now in `vendor-ai.md`
+    (Bentley, Nemetschek, Trimble) and `cae.md` (CalculiX, OpenFOAM, COMSOL and others), to
+    `cae.md`'s Gmsh and CalculiX starting point, and to EPLAN in §3.2;
+  - §3.5's Revit 2027 wording matched to Autodesk's help, as settled in row 4;
+  - GitHub figures for §3.3-§3.5 read on 2026-12-26, including two renamed repositories;
+  - §3.0 pointing to the new sweep record.
+
+  §3.6 (GUI automation) was not re-read and is carried to the next refresh. Nothing new ranks
+  high (owner, 2026-12-26), and nothing changes for this project. `make graph` rebuilds
+  `site/graph/`. This closes plan 008's seven rows.
+
 - **Plan 008: refreshing the reference landscape (owner, 2026-12-26).**
   `docs/plans/008-landscape-refresh.md` plans one topic PR per reference doc: BIM vendors in
   `vendor-ai.md`, `cae.md`, a marketplace re-sweep in `landscape-adjacent.md`,
