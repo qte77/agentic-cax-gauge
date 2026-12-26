@@ -23,7 +23,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   - current releases of six open solvers and solver bindings, read at their repositories;
   - five CAE MCP servers for open solvers in the §5 table, and a note on one more that offers
     a pass/fail answer;
-  - three 2026 papers on agents driving solvers, two of them on runs that finish with the
+  - vendor MCP servers for STAR-CCM+, SimScale and COMSOL (the last one announced for
+    version 2027), and Ansys' shared pyansys-common-mcp base;
+  - four 2026 papers on agents driving solvers, two of them on runs that finish with the
     wrong physics;
   - FoamGPT's figure resolved in part, and PDE-Agents' corrected.
 
