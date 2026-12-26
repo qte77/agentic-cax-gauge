@@ -19,6 +19,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   removes nothing inside the bore shows in both views (plan 007 gate G1, #214): the owner's
   reading of one sample, not a check.
 
+- **CAE reference refreshed (plan 008 row 3).** `docs/reference/cae.md` gets:
+  - current releases of six open solvers and solver bindings, read at their repositories;
+  - five CAE MCP servers for open solvers, among them two for CalculiX and two for OpenFOAM;
+  - three 2026 papers on simulations that run to the end but solve the wrong problem;
+  - corrected figures for FoamGPT and PDE-Agents.
+
+  Releases of Gmsh, CalculiX, OpenFOAM and code_aster were not read and are not cited. Rank:
+  adjacent (low); a solver still never gates, and nothing changes for this project.
+
 - **Plan 008: refreshing the reference landscape (owner, 2026-12-26).**
   `docs/plans/008-landscape-refresh.md` plans one topic PR per reference doc: BIM vendors in
   `vendor-ai.md`, `cae.md`, a marketplace re-sweep in `landscape-adjacent.md`,
