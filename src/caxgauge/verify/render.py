@@ -42,6 +42,7 @@ from caxgauge.verify.substrate import POLYFETCH_ENV, polyfetch_dir, serve_viewer
 from caxgauge.verify.types import RenderedView, RenderResult, Status
 
 DEFAULT_VIEWS = ("front", "iso", "top", "right")
+SECTION_AXES = ("x", "y", "z")
 
 _PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 _STDERR_EXCERPT_LIMIT = 200
@@ -58,6 +59,7 @@ def render_views(
     views: tuple[str, ...] = DEFAULT_VIEWS,
     size: tuple[int, int] = (800, 600),
     timeout: float = 60.0,
+    section: str | None = None,
 ) -> RenderResult:
     """Capture one PNG per named camera preset through polyfetch's patchright tier.
 
@@ -71,16 +73,31 @@ def render_views(
         timeout: Per-view seconds given to polyfetch's own `--timeout`. This function's
             own subprocess guard adds a further buffer on top so polyfetch's own
             timeout failure surfaces first, as a normal non-zero exit.
+        section: `<axis>[@<offset in mm>]` — one more view, `<mesh-stem>-section-<axis>.png`,
+            of the part cut by one plane (`viewer/README.md` → "Section view"). The viewer
+            rejects a bad or out-of-part offset, so that view is missing and the render fails.
 
     Returns:
         `SKIP` when polyfetch is unavailable (no `CAXGAUGE_POLYFETCH_DIR` checkout, or
         no `uv` on `PATH`) — never `PASS`. Otherwise `PASS` only when every requested
         view produced a real PNG; else `FAIL`, naming which views failed and why.
+
+    Raises:
+        ValueError: `section` names an axis other than x, y or z (it goes into a file name).
     """
+    shots: list[tuple[str, str | None, str | None]] = [(view, view, None) for view in views]
+    if section is not None:
+        axis = section.partition("@")[0]
+        if axis not in SECTION_AXES:
+            msg = f"section axis must be one of {', '.join(SECTION_AXES)}, not {axis!r}"
+            raise ValueError(msg)
+        shots.append((f"section-{axis}", None, section))
+    requested = tuple(name for name, _, _ in shots)
+
     pf_dir = polyfetch_dir()
     uv = shutil.which("uv")
     if pf_dir is None or uv is None:
-        return RenderResult(status=Status.SKIP, detail=_SKIP_DETAIL, requested_views=views)
+        return RenderResult(status=Status.SKIP, detail=_SKIP_DETAIL, requested_views=requested)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     produced: list[RenderedView] = []
@@ -88,10 +105,10 @@ def render_views(
 
     width, height = size
     with serve_viewer(mesh) as viewer:
-        for view in views:
-            page_url = viewer.page_url(view, width=width, height=height)
-            png = out_dir / f"{mesh.stem}-{view}.png"
-            outcome = _capture_view(uv, pf_dir, page_url, view, png, size, timeout)
+        for name, view, cut in shots:
+            page_url = viewer.page_url(view, width=width, height=height, section=cut)
+            png = out_dir / f"{mesh.stem}-{name}.png"
+            outcome = _capture_view(uv, pf_dir, page_url, name, png, size, timeout)
             if isinstance(outcome, RenderedView):
                 produced.append(outcome)
             else:
@@ -100,13 +117,13 @@ def render_views(
     if failures:
         detail = "render failed: " + "; ".join(failures)
         return RenderResult(
-            status=Status.FAIL, detail=detail, requested_views=views, views=tuple(produced)
+            status=Status.FAIL, detail=detail, requested_views=requested, views=tuple(produced)
         )
 
     return RenderResult(
         status=Status.PASS,
         detail=f"{len(produced)} view(s) captured at {width}x{height}",
-        requested_views=views,
+        requested_views=requested,
         views=tuple(produced),
     )
 
