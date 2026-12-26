@@ -174,8 +174,9 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
   PLS-CADD, TOWER and PLS-POLE. PLS-CADD's is read-only. Several are on request.
 - **MicroStation MCP** — opened to all MicroStation 2026.2 users as a preview, ahead of a
   commercial release planned with MicroStation 2027 ([blog][b-ms], 2026-11-18). It reads,
-  creates and changes DGN elements through the Python API. The page says scripts can't reach
-  files or the internet, but MicroStation key-ins run over MCP may write files.
+  creates and changes DGN elements through the Python API. The preview label and a caveat are
+  on the [MCP servers page][b-mcp]: scripts can't reach files or the internet, but
+  MicroStation key-ins run over MCP may write files.
 - **Relevance:** an agent can write infrastructure models here, inside a licensed application.
   The blog says the AI helps users check its own work and the engineer still checks every
   result: a self-check, not an independent one. Neither page read mentions IFC.
@@ -184,7 +185,8 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
 
 **Added 2026-12-26.**
 
-- **Archicad 30 MCP (beta)** — the built-in AI Assistant and a [public MCP server][g-pub] for
+- **Archicad 30 MCP (beta)** — released in 2026 (the exact day was not read at a first-party
+  source). The built-in AI Assistant and a [public MCP server][g-pub] for
   desktop AI clients, on the Collaborate and Max plans ([AI solutions page][g-ai], read
   2026-12-26). The [tool groups][g-tools] cover querying, data extraction, inspection, batch
   property edits with preview and confirm, model health checks and running menu commands. No
@@ -201,12 +203,12 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
   open file, create and edit objects and run commands.
 - **Solibri AI assistant (beta)** — in Solibri 26.6.0 for Premium customers ([release
   notes][so-rel], 2026-06-30). It helps set up rules, run checks, query components and work
-  with issues. The notes describe a built-in chat, not an MCP server or an API for outside
-  agents.
+  with issues. The notes describe a built-in chat; the two pages read name no MCP server or
+  agent API.
 - **Relevance:** Archicad, Allplan and Vectorworks now give outside agents a route into the
   native model. The pages read don't show an independent check of what the agent wrote, or
-  MCP tools for IFC. Solibri is the closest to a gate on the BIM side: rules check the model,
-  but here a model helps choose and set them up, the same caveat as Siemens above.
+  MCP tools for IFC. In Solibri, rules check the model, but a model helps choose and set them
+  up, the same caveat as Siemens above.
 
 ## Trimble: SketchUp and Tekla
 
@@ -231,9 +233,9 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
   OpenSCAD tracks. Needs a Fusion licence; the beta caps concurrency. Not started — see plan
   §5 BENCH.
 - **Everything else is information, not a dependency.**
-- **Added 2026-12-26:** the BIM vendors ship routes for agents to write native models (DGN,
-  Archicad, Allplan, Vectorworks, SketchUp). None of the pages read adds an independent check
-  of an exported IFC file.
+- **Added 2026-12-26:** the BIM vendors ship agent routes into native models (DGN,
+  Archicad, Allplan, Vectorworks, SketchUp). The pages read show no check that is independent
+  of the vendor's own tool, works on an exported file and needs no licence.
 
 ## Sources
 
