@@ -3,7 +3,7 @@ title: Plan 008 — refresh the reference landscape (CAD, CAE, BIM, benchmarks)
 purpose: Onboard the lead session to refresh six reference docs with workers in parallel worktrees, one topic PR per doc
 created: 2026-12-26
 updated: 2026-12-26
-status: done — rows 1-7 shipped 2026-12-26 (#216, #218-#222, row 7); landscape.md §3.6 not re-read; the four CAE solver releases follow in their own PR (owner OK 2026-12-26)
+status: done — rows 1-7 shipped 2026-12-26 (#216, #218-#223); landscape.md §3.6 not re-read; the four CAE solver releases shipped in #224 (owner OK 2026-12-26)
 ---
 
 # Plan 008: refresh the reference landscape
