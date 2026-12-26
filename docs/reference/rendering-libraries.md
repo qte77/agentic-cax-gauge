@@ -47,7 +47,7 @@ imports.
 This is the project's own assessment, not a benchmark.
 
 - **three.js, kept for the orbit.** It loads STL directly and the page needs only a camera
-  and pointer orbit.
+  and pointer orbit, plus one clipping plane for the section view.
 - **vis-network, kept for the graph.** It works out of the box at this size.
 - **Cytoscape.js and Sigma.js.** Viable embedded-graph options. Not needed.
 - **D3.** Would mean writing the layout ourselves.
