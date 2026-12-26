@@ -3,9 +3,8 @@
 Run once, not part of CI or `make validate` (committed STLs are the artifact; this
 script is how they were produced, for reproducibility):
 
-    UV_PROJECT_ENVIRONMENT=/tmp/claude-1000/venv-wave1-preflight uv sync --extra cad
-    UV_PROJECT_ENVIRONMENT=/tmp/claude-1000/venv-wave1-preflight uv run \
-        python tests/fixtures/make_fixtures.py
+    uv sync --extra cad
+    uv run python tests/fixtures/make_fixtures.py
 
 The headline feature-absorbed pair and the two benchmark control parts with holes need
 `build123d` (the `cad` extra); the other three fixtures are built directly from `trimesh`

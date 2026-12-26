@@ -241,7 +241,6 @@ def test_orbit_mesh_url_resolves_from_the_viewer_page_to_the_copied_mesh(tmp_pat
     # The viewer fetch()es `mesh` relative to the viewer page (`viewer/index.html`), not to
     # the report: a bare `mesh.stl` there 404s (seen in release_smoke on the real site).
     import html as html_module
-    import re
     import urllib.parse
 
     report = build_report(_mesh_file(tmp_path), _ALL_PASS, _BROWSER_OK, _render(tmp_path))
