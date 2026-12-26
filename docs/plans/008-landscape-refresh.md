@@ -23,8 +23,8 @@ summary and a to-do list. A worker that is blocked stops and reports to you.
 (Recommended)"; disk "I'll free space later".
 
 **State on 2026-12-26:** PR 1 (rendering libraries, the section view and the page sizes) shipped
-in #216. Rows 2-7 shipped the same day (#218-#223). Another of the owner's sessions was asked for its landscape
-findings; its reply is a lead list like any other, read at source before use.
+in #216. Rows 2-7 shipped the same day (#218-#223). Another of the owner's sessions sent its landscape
+findings; they were used as leads like any other and read at source before use.
 
 **Why now:** an inventory on 2026-12-26 found the last full marketplace sweep is from 2026-07-25
 (`landscape.md` §3.0), `cae.md` links were last checked 2026-09-10, `vendor-ai.md` covers no BIM
