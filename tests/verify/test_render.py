@@ -206,7 +206,7 @@ def test_partial_failure_still_reports_the_views_that_succeeded(
     assert [v.name for v in result.views] == ["front"]
 
 
-def test_section_is_one_more_requested_view_named_after_its_axis(
+def test_section_is_one_more_requested_view_named_after_the_switch(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ):
     _with_polyfetch_dir(monkeypatch, tmp_path)
@@ -221,11 +221,23 @@ def test_section_is_one_more_requested_view_named_after_its_axis(
     result = render_views(FIXTURE, tmp_path / "out", views=("front",), section="z@2.5")
 
     assert result.status is Status.PASS, result.detail
-    assert result.requested_views == ("front", "section-z")
-    assert [v.name for v in result.views] == ["front", "section-z"]
+    assert result.requested_views == ("front", "section-z@2.5")
+    assert [v.name for v in result.views] == ["front", "section-z@2.5"]
     assert result.views[1].path.name == "good-section-z.png"
     assert "section=" not in urls[0]
     assert "section=z%402.5" in urls[1]
+
+
+def test_section_without_an_offset_is_named_after_the_axis_alone(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+):
+    _with_polyfetch_dir(monkeypatch, tmp_path)
+    monkeypatch.setattr(render_module, "_run_polyfetch", _fake_success)
+
+    result = render_views(FIXTURE, tmp_path / "out", views=(), section="z")
+
+    assert [v.name for v in result.views] == ["section-z"]
+    assert result.views[0].path.name == "good-section-z.png"
 
 
 def test_failed_section_capture_fails_the_render(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
@@ -249,7 +261,7 @@ def test_skip_still_names_the_requested_section(monkeypatch: pytest.MonkeyPatch,
     monkeypatch.delenv(POLYFETCH_ENV, raising=False)
     result = render_views(FIXTURE, tmp_path / "out", views=("front",), section="y@1")
     assert result.status is Status.SKIP
-    assert result.requested_views == ("front", "section-y")
+    assert result.requested_views == ("front", "section-y@1")
 
 
 @pytest.mark.parametrize("section", ["q", "../x@1", ""])
@@ -412,7 +424,7 @@ def _count_part(pixels: list[tuple[int, int, int]]) -> int:
 )
 def test_real_section_cuts_the_part_and_caps_it(tmp_path: Path, preset: str, cut: str, other: str):
     mesh = FIXTURE.parent / "feature_absorbed_buggy.stl"
-    name = f"section-{cut[0]}"
+    name = f"section-{cut}"
 
     first = render_views(mesh, tmp_path / "first", views=(preset,), section=cut)
     second = render_views(mesh, tmp_path / "second", views=(), section=other)
@@ -430,7 +442,8 @@ def test_real_section_cuts_the_part_and_caps_it(tmp_path: Path, preset: str, cut
 
 
 @pytest.mark.browser
-@pytest.mark.parametrize("section", ["x@999", "z@-2.6", "y@abc", "x@"])
+# x@20, x@-20 and z@7.5 sit exactly on the bbox, where there is nothing to cut.
+@pytest.mark.parametrize("section", ["x@999", "x@20", "x@-20", "z@7.5", "y@abc", "x@"])
 def test_real_section_outside_the_part_or_malformed_fails(tmp_path: Path, section: str):
     mesh = FIXTURE.parent / "feature_absorbed_buggy.stl"
 
@@ -438,6 +451,21 @@ def test_real_section_outside_the_part_or_malformed_fails(tmp_path: Path, sectio
 
     assert result.status is Status.FAIL, result.detail
     assert result.views == ()
+
+
+@pytest.mark.browser
+def test_real_section_through_a_face_does_not_speckle(tmp_path: Path):
+    # The default z cut of this fixture runs through its bbox centre, z=2.5: the plate top.
+    # Left on the face, cap and part colour mix in streaks that show material that is not
+    # there. The cut face is the whole 40x40 plate, so no part colour may remain.
+    mesh = FIXTURE.parent / "feature_absorbed_buggy.stl"
+
+    result = render_views(mesh, tmp_path / "out", views=(), section="z")
+
+    assert result.status is Status.PASS, result.detail
+    pixels = _pixels_outside_label(result.views[0].path)
+    assert _count_part(pixels) == 0, "part colour speckles the cut face"
+    assert _count_cap(pixels) > 250_000, "the plate's cross-section is not capped"
 
 
 @pytest.mark.browser
