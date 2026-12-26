@@ -2,8 +2,8 @@
 title: CAE outlook — feasibility, trust boundary, and why the seam stays empty
 purpose: The owed CAE research, so the deferred verify/sim.py seam rests on evidence rather than assumption
 created: 2026-07-25
-updated: 2026-12-18
-validated_links: 2026-09-10
+updated: 2026-12-26
+validated_links: 2026-12-26
 status: reference — research complete, no CAE work authorised
 ---
 
@@ -90,6 +90,20 @@ paid licence.
 licence, and together they cover mesh generation plus linear-elastic FEA — which is the only
 regime the literature below shows agents handling with any consistency.
 
+**Added 2026-12-26: releases read at each project's repository.**
+
+- [FEniCSx][dolfinxrel] v0.12.0 (2026-12-11).
+- [SU2][su2rel] v8.6.0 (2026-10-30).
+- [Elmer][elmerrel] 26.2.1 (2026-04-29).
+- [PyMAPDL][pymapdlrel] v0.74.1 (2026-08-17).
+- [foamlib][foamlibrel] v1.10.7 (2026-12-01).
+- [pyelmer][pyelmerrel] v1.2.1 (2024-02-16), with no release since.
+- [pycalculix][pycalculixrepo] is archived, and its README says it is no longer maintained.
+  Don't pick it up for the CalculiX route in the table above.
+
+Releases of Gmsh, CalculiX, OpenFOAM and code_aster were not read at source for this update and
+are not cited.
+
 ## 3. LLM-driven CAE — what the reliability numbers actually say
 
 Capability is real and improving. Reliability is the problem, and the two papers that
@@ -164,17 +178,49 @@ built, that is an unsolved area, not an oversight in this sweep.
 
 ## 5. Agent-facing simulation tooling
 
-Thin and immature in mid-2026, and still no dependency candidate. The December 2026 rows come
-from the solver vendors themselves, but need their licensed products.
+Thin and immature in mid-2026, and still no dependency candidate. By December 2026 there are
+more servers, including some for open solvers; the vendor servers still need their licensed
+products. Entries added 2026-12-26 are Rank: adjacent (low),
+and describe what each project says about itself. None was run here.
 
 | Project | State |
 |---|---|
-| [FEA-MCP][feamcp] | MIT, Windows-only, ETABS/LUSAS. Its own roadmap admits materials, loads, BCs and analysis execution are missing — geometry only |
-| [openfoam-mcp-server][ofmcp] | ~75% operational by its own notes; OpenFOAM 12 integration incomplete; framed as education, not production |
+| [FEA-MCP][feamcp] | MIT, Windows-only, ETABS/LUSAS. Its own roadmap admits materials, loads, BCs and analysis execution are missing — geometry only. Superseded (read 2026-12-26): its README points to [LUSAS-MCP-Server][lusasmcp], a proprietary-licence server from the LUSAS vendor that needs a LUSAS licence (v1.0.2, last commit 2026-11-27) |
+| [openfoam-mcp-server][ofmcp] | ~75% operational by its own notes; OpenFOAM 12 integration incomplete; framed as education, not production. Apache-2.0, last commit 2026-01-18 |
 | [CFD-copilot][cfdcopilot] | Peer-reviewed; MCP used to separate LLM reasoning from tool execution |
 | Marketplace "CFD/FEA skills" (mcpmarket, SkillsMP, skills.rest) | **UNVERIFIED** whether these execute a solver or are prompt scaffolding — a fetch was rate-limited before confirmation |
-| [PyAnsys MCP servers][pyfluentmcp] (read 2026-12-18) | Apache-2.0, from Ansys: nine product servers (Fluent, Mechanical, AEDT, MAPDL, CFX and others) on a shared base. Only PyFluent's README was read: 20 tools, solver changes only through validated tools, Python only in a sandbox, and a mesh-quality tool. Live sessions need a licensed Fluent |
-| [MATLAB MCP server][matlabmcp] (v0.17.0, 2026-12-10) | From MathWorks: runs code and test files, static code analysis. The licence allows use only with MathWorks products, so this project can't adopt it |
+| [PyAnsys MCP servers][pyfluentmcp] (read 2026-12-18) | Apache-2.0, from Ansys: nine product servers (Fluent, Mechanical, AEDT, MAPDL, CFX and others) on a shared base. Only PyFluent's README was read: 20 tools, solver changes only through validated tools, Python only in a sandbox, and a mesh-quality tool. Live sessions need a licensed Fluent. The shared base, [pyansys-common-mcp][ansyscommon], was at v0.4.0 (2026-12-22, read 2026-12-26) |
+| [MATLAB MCP server][matlabmcp] (v0.18.0, 2026-12-23) | From MathWorks: runs code and test files, static code analysis. The licence allows use only with MathWorks products, so this project can't adopt it |
+| [Simcenter STAR-CCM+ 2612][starccm] (vendor blog, 2026-12-02, read 2026-12-26) | Siemens says it has native MCP servers through which agents summarise and edit a simulation setup. Commercial solver |
+| [SimScale MCP server][simscalemcp] (read 2026-12-26) | Hosted, commercial: CAD preparation, meshing, solving and results. The page says every plan has it, and also invites readers to ask about enterprise access |
+| [COMSOL MCP Server][comsolmcp] (announced 2026-09-16, read 2026-12-26) | New in version 2027: geometry to results through the COMSOL API, with a [setup guide][comsolsetup]. Announced [on 2026-09-16][comsolpr]; the [download page][comsoldl] lists version 2027.0 dated 2026-12-16. Commercial solver |
+| [openPASO][openpaso], formerly OASiS (read 2026-12-26) | MIT. One MCP server, 28 tools, nine solvers including FEniCSx, NGSolve, Kratos and deal.II. v1.4.0, last commit 2026-12-09. Its "checks the answer" is the project's claim |
+| [openfoam-mcp][ofmcp32] (read 2026-12-26) | MIT, 32 tools: cases, meshing, runs, convergence reading, renders. Its README says it is not a sandbox. v0.3.0, last commit 2026-12-24 |
+| [Foam-Agent][foamagentrepo] (read 2026-12-26) | MIT. The §3 system now lists MCP tools. v3.0.0, last commit 2026-12-25 |
+| [CAE-Agent-Hub, CalculiX server][ccxhub] (read 2026-12-26) | MIT. Parses and edits `.inp` decks, runs `ccx`, reads results, sizes shell and beam models. It notes that `ccx` can exit 0 after printing an error. Last commit to this server 2026-08-22 |
+| [calculix-mcp-rs][ccxrs] (read 2026-12-26) | AGPL-3.0, 20 tools: deck editing, mesh checks, solver jobs, convergence diagnosis, result queries. Last commit 2026-12-19 |
+
+**Added 2026-12-26: a pass/fail answer is already on offer.** [CAD/CAE Copilot][cadcae] (MIT,
+build123d and CalculiX over MCP, v0.1.0-alpha.6) shows an example that asks the agent which
+of two loads passes a deflection limit. By §1, that answer informs a human who has checked the
+setup. It is not a gate.
+
+**Added 2026-12-26: papers on agents and runs that finish but are wrong** (abstracts only, Rank:
+adjacent (low)):
+
+- [MooseBench][moosebench] (220 multiphysics cases): 41-60% of the runnable MOOSE inputs from
+  three models differed from the expert reference. The authors check the encoded equations
+  from the input file, without a solver run or an LLM judge.
+- [A graphene-growth case study in MOOSE][falsesummit]: staged prompting with literature guidance gave
+  converged, plausible-looking runs with wrong physics; in one of them the model defended the
+  result as valid.
+- [GeoFEM-Bench][geofem] (54 geotechnical tasks, some referenced to field measurements): one
+  agent scored 0.79 overall in a single run on one FEM program: 0.97 on the 44 tasks it
+  answered, while 10 ran out of time. The field cases, which leave engineering judgement to
+  the agent, scored 0.56.
+- [MOOSEnger][moosenger] (Idaho National Laboratory, a MOOSE assistant): the authors report
+  90% success with their agent harness around GPT-5.2 and 5% for the model alone, over
+  categories of 25 cases each. The abstract does not say what counts as success.
 
 Method note, consistent with [`landscape.md`](landscape.md) §3.0: marketplace listings
 surfaced FEA/CFD tools that arXiv and GitHub searches did not. Search them every time.
@@ -195,10 +241,13 @@ leaderboard, not a CI-viable tool, and doesn't change §2's reliability verdict.
 
 ## 7. Unverified — do not cite these as settled
 
-- **FoamGPT**'s reported numbers — repo and title confirmed, paper content not fetched
-  ([repo][foamgpt]).
-- **PDE-Agents** ~60% one-shot rising to 97.8% with self-correction — secondary summary
-  only, primary PDF 404'd.
+- **FoamGPT**, resolved in part 2026-12-26: the [repo][foamgpt] reports 47.5% for its best
+  adapter on 33 held-out cases (new parameter values of its 11 training case families), where
+  success means the solver finishes with finite fields within ten attempts.
+  Its workshop paper covers an earlier study and was not read.
+- **PDE-Agents**, corrected 2026-12-26: the [paper's][pdeagents] abstract reports 85.4%
+  first-try and 97.8% overall success over 1,369 runs. The ~60% one-shot figure this list
+  carried from a secondary summary is not in the abstract.
 - **code_aster / Salome-Meca** container size — no figure found.
 - Whether **marketplace CFD/FEA skills** run a solver or only scaffold prompts — fetch
   rate-limited.
@@ -208,6 +257,32 @@ leaderboard, not a CI-viable tool, and doesn't change §2's reliability verdict.
 [mistralcrash]: https://mistral.ai/news/mistral-crash-dynamics/
 [mistralcrashpaper]: https://arxiv.org/abs/2612.04257
 [pyfluentmcp]: https://github.com/ansys/pyfluent-mcp
+[dolfinxrel]: https://github.com/FEniCS/dolfinx/releases
+[su2rel]: https://github.com/su2code/SU2/releases
+[elmerrel]: https://github.com/ElmerCSC/elmerfem/releases
+[pymapdlrel]: https://github.com/ansys/pymapdl/releases
+[foamlibrel]: https://github.com/gerlero/foamlib/releases
+[pyelmerrel]: https://github.com/nemocrys/pyelmer/releases
+[pycalculixrepo]: https://github.com/spacether/pycalculix
+[lusasmcp]: https://github.com/LUSAS-Software/LUSAS-MCP-Server
+[openpaso]: https://github.com/open-PASO/openPASO
+[ofmcp32]: https://github.com/0xFFD/openfoam-mcp
+[foamagentrepo]: https://github.com/csml-rpi/Foam-Agent
+[ccxhub]: https://github.com/Cai-aa/CAE-Agent-Hub/tree/main/MCP/CalculiX
+[ccxrs]: https://github.com/carlomontec/calculix-mcp-rs
+[cadcae]: https://github.com/armpro24-blip/cad-cae-copilot
+[moosebench]: https://arxiv.org/abs/2605.09360
+[falsesummit]: https://arxiv.org/abs/2606.21841
+[geofem]: https://arxiv.org/abs/2612.09252
+[pdeagents]: https://arxiv.org/abs/2606.07850
+[ansyscommon]: https://github.com/ansys/pyansys-common-mcp
+[starccm]: https://blogs.sw.siemens.com/simcenter/whats-new-simcenter-star-ccm-2612/
+[simscalemcp]: https://www.simscale.com/technology/mcp/
+[comsolmcp]: https://www.comsol.com/release/v2027
+[comsolsetup]: https://www.comsol.com/support/learning-center/article/setting-up-the-comsol-mcp-server-to-integrate-ai-agents-168382
+[comsolpr]: https://www.comsol.com/press-release/system-level-modeling-and-agentic-ai-take-the-spotlight-in-comsol-multiphysics-version-2027-14722
+[comsoldl]: https://www.comsol.com/product-download
+[moosenger]: https://arxiv.org/abs/2608.15881
 [matlabmcp]: https://github.com/matlab/matlab-mcp-server
 [vv20]: https://www.osti.gov/servlets/purl/1368927
 [mms]: https://inis.iaea.org/records/2z3a8-jfr18

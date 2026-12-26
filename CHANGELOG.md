@@ -19,6 +19,19 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   removes nothing inside the bore shows in both views (plan 007 gate G1, #214): the owner's
   reading of one sample, not a check.
 
+- **CAE reference refreshed (plan 008 row 3).** `docs/reference/cae.md` gets:
+  - current releases of six open solvers and solver bindings, read at their repositories;
+  - five CAE MCP servers for open solvers in the §5 table, and a note on one more that offers
+    a pass/fail answer;
+  - vendor MCP servers for STAR-CCM+, SimScale and COMSOL (new in version 2027, released
+    2026-12-16), and Ansys' shared pyansys-common-mcp base;
+  - four 2026 papers on agents driving solvers, two of them on runs that finish with the
+    wrong physics;
+  - FoamGPT's figure resolved in part, and PDE-Agents' corrected.
+
+  Releases of Gmsh, CalculiX, OpenFOAM and code_aster were not read and are not cited. Rank:
+  adjacent (low); a solver still never gates, and nothing changes for this project.
+
 - **More CAD benchmarks in the reference (plan 008 row 6).** `docs/reference/benchmarking.md`
   §2 has a table of eight 2026 CAD generation, editing and verification benchmarks. For each it
   gives what the benchmark measures, who decides the score, its size and its licence. Three of
