@@ -47,6 +47,20 @@ def test_page_url_carries_mesh_view_and_size():
     assert "h=480" in url
 
 
+def test_page_url_carries_a_section_and_leaves_the_view_to_the_viewer():
+    with serve_viewer(FIXTURE) as viewer:
+        url = viewer.page_url(None, section="x@-12.5")
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    assert query["section"] == ["x@-12.5"]
+    assert "view" not in query
+
+
+def test_page_url_without_section_has_no_section_key():
+    with serve_viewer(FIXTURE) as viewer:
+        url = viewer.page_url("top")
+    assert "section" not in url
+
+
 def test_server_stops_on_exit():
     with serve_viewer(FIXTURE) as viewer:
         base = viewer.base

@@ -9,6 +9,7 @@ set to a real polyfetch-scrape checkout with Chromium installed).
 Strict TDD: written before `src/caxgauge/verify/render.py` exists.
 """
 
+import shutil
 import struct
 import subprocess
 import zlib
@@ -18,7 +19,7 @@ import pytest
 
 from caxgauge.verify import render as render_module
 from caxgauge.verify.render import render_views
-from caxgauge.verify.substrate import POLYFETCH_ENV
+from caxgauge.verify.substrate import POLYFETCH_ENV, polyfetch_dir, serve_viewer
 from caxgauge.verify.types import Status
 
 FIXTURE = Path(__file__).parent.parent / "fixtures" / "good.stl"
@@ -205,6 +206,58 @@ def test_partial_failure_still_reports_the_views_that_succeeded(
     assert [v.name for v in result.views] == ["front"]
 
 
+def test_section_is_one_more_requested_view_named_after_its_axis(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+):
+    _with_polyfetch_dir(monkeypatch, tmp_path)
+    urls: list[str] = []
+
+    def fake(cmd: list[str], timeout: float) -> subprocess.CompletedProcess[bytes]:
+        urls.extend(part for part in cmd if part.startswith("http://"))
+        return _fake_success(cmd, timeout)
+
+    monkeypatch.setattr(render_module, "_run_polyfetch", fake)
+
+    result = render_views(FIXTURE, tmp_path / "out", views=("front",), section="z@2.5")
+
+    assert result.status is Status.PASS, result.detail
+    assert result.requested_views == ("front", "section-z")
+    assert [v.name for v in result.views] == ["front", "section-z"]
+    assert result.views[1].path.name == "good-section-z.png"
+    assert "section=" not in urls[0]
+    assert "section=z%402.5" in urls[1]
+
+
+def test_failed_section_capture_fails_the_render(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    _with_polyfetch_dir(monkeypatch, tmp_path)
+
+    def fake(cmd: list[str], timeout: float) -> subprocess.CompletedProcess[bytes]:
+        if any("section=" in part for part in cmd):
+            return subprocess.CompletedProcess(cmd, 1, stdout=b"", stderr=b"fail")
+        return _fake_success(cmd, timeout)
+
+    monkeypatch.setattr(render_module, "_run_polyfetch", fake)
+
+    result = render_views(FIXTURE, tmp_path / "out", views=("front",), section="x")
+
+    assert result.status is Status.FAIL
+    assert "section-x" in result.detail
+    assert [v.name for v in result.views] == ["front"]
+
+
+def test_skip_still_names_the_requested_section(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    monkeypatch.delenv(POLYFETCH_ENV, raising=False)
+    result = render_views(FIXTURE, tmp_path / "out", views=("front",), section="y@1")
+    assert result.status is Status.SKIP
+    assert result.requested_views == ("front", "section-y")
+
+
+@pytest.mark.parametrize("section", ["q", "../x@1", ""])
+def test_section_axis_other_than_xyz_is_rejected(tmp_path: Path, section: str):
+    with pytest.raises(ValueError, match="axis"):
+        render_views(FIXTURE, tmp_path / "out", section=section)
+
+
 # -- Integration: real polyfetch + Chromium (pytest -m browser) --
 
 
@@ -319,3 +372,85 @@ def test_real_render_of_garbage_stl_fails_with_no_screenshot(tmp_path: Path):
 
     assert result.status is Status.FAIL
     assert list(out_dir.glob("*.png")) == []
+
+
+_CAP_RGB = (217, 130, 43)  # the viewer's flat cap colour, as it lands in the PNG
+
+
+def _pixels_outside_label(path: Path) -> list[tuple[int, int, int]]:
+    """RGB of every pixel outside the label box, whose text changes with the cut."""
+    width, height, channels, px = _decode_png(path)
+    found: list[tuple[int, int, int]] = []
+    for y in range(height):
+        for x in range(width):
+            if x < 320 and y < 90:
+                continue
+            i = (y * width + x) * channels
+            found.append((px[i], px[i + 1], px[i + 2]))
+    return found
+
+
+def _count_cap(pixels: list[tuple[int, int, int]]) -> int:
+    return sum(all(abs(c - want) <= 8 for c, want in zip(p, _CAP_RGB, strict=True)) for p in pixels)
+
+
+def _count_part(pixels: list[tuple[int, int, int]]) -> int:
+    return sum(b > r + 40 and b > g for r, g, b in pixels)
+
+
+@pytest.mark.browser
+@pytest.mark.parametrize(
+    ("preset", "cut", "other"),
+    [
+        # The plate is 40x40 about the origin with a d10 boss on top. Each `cut` leaves part
+        # surface behind the cut face; the signs differ on x and y, so a flipped plane loses
+        # the cap. No offset lies on a face (the z centre, 2.5, does: it speckles).
+        ("right", "x@10", "x@0"),
+        ("front", "y@-10", "y@0"),
+        ("top", "z@5", "z@0"),
+    ],
+)
+def test_real_section_cuts_the_part_and_caps_it(tmp_path: Path, preset: str, cut: str, other: str):
+    mesh = FIXTURE.parent / "feature_absorbed_buggy.stl"
+    name = f"section-{cut[0]}"
+
+    first = render_views(mesh, tmp_path / "first", views=(preset,), section=cut)
+    second = render_views(mesh, tmp_path / "second", views=(), section=other)
+
+    assert first.status is Status.PASS, first.detail
+    assert second.status is Status.PASS, second.detail
+    paths = {v.name: v.path for v in first.views}
+    uncut = _pixels_outside_label(paths[preset])
+    cut_px = _pixels_outside_label(paths[name])
+    assert _count_cap(uncut) == 0
+    assert _count_cap(cut_px) > 1000, "no cap on the cut face"
+    assert _count_part(cut_px) > 1000, "no part surface left beside the cap"
+    assert cut_px != uncut
+    assert cut_px != _pixels_outside_label(second.views[0].path)
+
+
+@pytest.mark.browser
+@pytest.mark.parametrize("section", ["x@999", "z@-2.6", "y@abc", "x@"])
+def test_real_section_outside_the_part_or_malformed_fails(tmp_path: Path, section: str):
+    mesh = FIXTURE.parent / "feature_absorbed_buggy.stl"
+
+    result = render_views(mesh, tmp_path / "out", views=(), section=section, timeout=20.0)
+
+    assert result.status is Status.FAIL, result.detail
+    assert result.views == ()
+
+
+@pytest.mark.browser
+def test_real_section_with_orbit_fails(tmp_path: Path):
+    mesh = FIXTURE.parent / "feature_absorbed_buggy.stl"
+    pf_dir, uv = polyfetch_dir(), shutil.which("uv")
+    assert pf_dir is not None, "needs polyfetch"
+    assert uv is not None, "needs uv"
+
+    with serve_viewer(mesh) as viewer:
+        url = viewer.page_url(None, section="x@10") + "&orbit=1"
+        outcome = render_module._capture_view(
+            uv, pf_dir, url, "orbit", tmp_path / "orbit.png", (800, 600), 20.0
+        )
+
+    assert isinstance(outcome, str), "section with orbit=1 must fail"
