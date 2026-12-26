@@ -2,8 +2,8 @@
 title: Plan 007 — the intent view and the section view
 purpose: Onboard the next session to build `--intent` and `--section` with workers in parallel worktrees, without re-mapping the code
 created: 2026-12-25
-updated: 2026-12-25
-status: approved — not started; W-SECTION and W-INTENT can start in parallel
+updated: 2026-12-26
+status: approved — building since 2026-12-26; W-SECTION and W-INTENT in progress
 ---
 
 # Plan 007: the intent view and the section view
@@ -21,10 +21,11 @@ commits and pushes its own branch and never merges. Only you ask the owner, thro
 AskUserQuestion, with a short summary and a to-do list. A worker never asks the owner: when it is
 blocked it stops and reports to you.
 
-**State on 2026-12-25:** nothing is built. Main is at `9b97d08`. Open PR: #187 (dark orbit
-canvas), **on hold by the owner**; it edits `src/caxgauge/viewer/index.html` and
-`viewer/README.md`, W-SECTION's files, and the site viewer copies, so expect a conflict there
-later. Leave #187 alone.
+**State on 2026-12-26:** the owner answered "Build now, lead here (Recommended)", so this
+session leads. W-SECTION and W-INTENT started from `e3c0226`; nothing is merged yet.
+Open PR: #187 (dark orbit canvas), **on hold by the owner**; it edits
+`src/caxgauge/viewer/index.html` and `viewer/README.md`, W-SECTION's files, and the site viewer
+copies, so expect a conflict there later. Leave #187 alone.
 
 **Do this, in order:**
 
@@ -116,6 +117,23 @@ override at G1.
 - **D6, who adopts the switches:** `make site` uses both for the pipette-mount sample only.
   `bench/m3-so101.sh`, `bench/run.sh` and `bench/rescore.sh` do not; the M3 reports stay as
   reviewed.
+- **D7, a cut that misses the part (lead, 2026-12-26):** an offset at or beyond the mesh's
+  bounding box on that axis (`offset <= min` or `offset >= max`), or `section` together with
+  `orbit=1`, makes the viewer call `fail()`. The
+  capture then fails and D4 applies. A section that shows the uncut part or nothing would
+  otherwise pass under a label that says it was cut.
+- **D8, the cut is named in the report (lead, 2026-12-26):** `render_views` names the section
+  view after the switch as given: `section-z` for a cut through the bounding-box centre,
+  `section-z@38.5` with an offset. The report's caption and `report.json` already show a
+  view's name, so `report.py` does not change; the file name stays as D2 says. W-SECTION
+  owns this.
+- **D9, tests for the cut (lead, 2026-12-26, from an independent read of the plan):** the
+  browser test runs on all three axes, since `y` keeps the other half and a sign error would
+  hide on an untested axis. It also checks that cap-coloured pixels appear and that part
+  pixels remain, since a blank render also differs from the uncut one. Before merge, the lead
+  renders one preset without `section` on `main` and on the branch and checks the pixels match.
+  The cap is a second, unlit `BackSide` mesh. The viewer README says it reads true only when
+  the watertight check passes, and how feature edges on the far wall show across it.
 
 ## File ownership
 
@@ -248,6 +266,7 @@ Branch `feat/section-view`, worktree `/tmp/caxgauge-wt/section`.
    view. Apply the plane per D3. The label names the cut (`section x @ 12.5 mm`). Without
    `section` the page renders exactly as before.
 4. `viewer/README.md`: document the parameter and the camera pairing.
+   D7, D8 and D9 bind this row too.
 5. Run `make validate` and `make test_browser` (it must run and pass); open the PR with the
    browser summary line.
 
