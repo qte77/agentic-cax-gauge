@@ -27,20 +27,20 @@ in #216. PRs 2-7 below are open. Another of the owner's sessions was asked for i
 findings; its reply is a lead list like any other, read at source before use.
 
 **Why now:** an inventory on 2026-12-26 found the last full marketplace sweep is from 2026-07-25
-(`landscape.md` §3.0), `cae.md` links were last checked 2026-09-10, `vendor-ai.md` has no BIM
-vendor, and some lines contradict each other (below).
+(`landscape.md` §3.0), `cae.md` links were last checked 2026-09-10, `vendor-ai.md` covers no BIM
+vendor beyond Autodesk, and some lines contradict each other (below).
 
-## The PRs
+## Remaining work
 
 | Row | Doc (worker owns only this file) | Scope | Gate | Done when |
 |---|---|---|---|---|
 | ~~1~~ | `rendering-libraries.md` | **Done (#216):** section view built, page sizes, graph counts | agent | merged |
 | 2 | `vendor-ai.md` | BIM vendors' AI and MCP offerings (Bentley, Graphisoft/Nemetschek, Trimble); re-check the existing vendor entries' links | agent; a high-rank candidate goes to the owner | PR merged with green CI |
 | 3 | `cae.md` | Current solver releases and CAE MCP servers, in §2, §5 and §7; a link run. §1 and §4 stay | agent; a high-rank candidate goes to the owner | PR merged with green CI |
-| 4 | `landscape-adjacent.md` | Re-sweep the marketplace channel named in `landscape.md` §3.0; fix the frontmatter date (it holds a 2026-12-24 entry) | agent; a high-rank candidate goes to the owner | PR merged with green CI |
-| 5 | `landscape-bim.md` | New BIM tooling; settle the Revit 2027 MCP wording (read-only here, "element ops" in `landscape.md` §3.5) from the vendor's docs; a dated line for the 2026-12-25 Moving Atoms post | agent; a high-rank candidate goes to the owner | PR merged with green CI |
+| 4 | `landscape-adjacent.md` | Re-sweep the marketplace channel named in `landscape.md` §3.0; fix the frontmatter date (it holds a 2026-12-24 entry); settle the Revit 2027 MCP wording at §3.2 (a quoted post says read-only, `landscape.md` §3.5 says "element ops") from Autodesk's docs | agent; a high-rank candidate goes to the owner | PR merged with green CI |
+| 5 | `landscape-bim.md` | New BIM tooling; a dated line for the 2026-12-25 Moving Atoms post | agent; a high-rank candidate goes to the owner | PR merged with green CI |
 | 6 | `benchmarking.md` | New CAD-generation benchmarks | agent; a high-rank candidate goes to the owner | PR merged with green CI |
-| 7 | `landscape.md` (lead, last, serial) | §3.0 sweep record, §3.3-§3.6, the Entry index rows for 4 and 5, the Siemens Designcenter MCP row (§3.5 has the entry, the index has no row), the text-to-cad star count (8.6k in Sources, 10,319 in §3.3), Sources, `make graph` | agent, after 4 and 5 | PR merged with green CI and a fresh graph |
+| 7 | `landscape.md` (lead, last, serial) | §3.0 sweep record, §3.3-§3.6, the Entry index rows for 4 and 5, the Siemens Designcenter MCP row (§3.5 has the entry, the index has no row), §3.5's Revit wording matched to row 4's finding, the text-to-cad star count (8.6k in Sources, 10,319 in §3.3), Sources, `make graph` | agent, after 4 and 5 | PR merged with green CI and a fresh graph |
 
 Waves of two or three workers: 2, 3 and 6 first (no graph input), then 4 and 5, then 7.
 
@@ -56,12 +56,14 @@ Waves of two or three workers: 2, 3 and 6 first (no graph input), then 4 and 5, 
   reports the candidate and the lead asks the owner.
 - **Headings stay.** lychee checks anchors, so a renamed heading breaks inbound links. Bump
   `updated`, and bump `validated_links` only after a link run.
-- **Raw pages go to `/tmp`**, never under `/workspaces` (1.8 GB free on 2026-12-26).
+- **Raw pages go to `/tmp`**, not into the repo's file system, which is short of space.
 - **Bot-blocked links:** a vendor page that fails lychee but loads in a browser gets an
   exclusion in `lychee.toml` only with the evidence comment that file asks for; otherwise the
   link goes. Never merge past a red lychee check.
 - **Workers don't edit** `CHANGELOG.md`, `landscape.md`, `site/graph/` or this plan. They
-  return any index rows as text. The lead adds those edits to the branch just before merge.
+  return any index rows as text; the lead adds them in row 7. Before the review starts, the
+  lead adds the CHANGELOG entry, the struck row and, for rows 4 and 5, `make graph`, so the
+  merge stays pinned to the reviewed head.
 
 ## Each PR
 
