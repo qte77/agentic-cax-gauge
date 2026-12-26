@@ -42,6 +42,17 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   The new entries rank adjacent (low), and nothing changes for this project. `make graph` leaves
   `site/graph/` unchanged.
 
+- **Adjacent landscape re-swept (plan 008 row 4).** `docs/reference/landscape-adjacent.md` gets:
+  - four agent skills that check geometry, from a re-sweep of the skill marketplaces, with a
+    record of what was searched and what was not read;
+  - the Revit 2027 MCP wording settled from Autodesk's help: the server has three
+    configurations, and only one of them is read-only;
+  - current frontmatter dates.
+
+  Everything new ranks adjacent (low). Two of the skills come close to this project's rule that
+  a passing check is not proof; no decision changes. `make graph` leaves `site/graph/`
+  unchanged.
+
 - **Plan 008: refreshing the reference landscape (owner, 2026-12-26).**
   `docs/plans/008-landscape-refresh.md` plans one topic PR per reference doc: BIM vendors in
   `vendor-ai.md`, `cae.md`, a marketplace re-sweep in `landscape-adjacent.md`,
