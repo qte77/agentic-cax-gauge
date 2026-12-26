@@ -73,9 +73,11 @@ def render_views(
         timeout: Per-view seconds given to polyfetch's own `--timeout`. This function's
             own subprocess guard adds a further buffer on top so polyfetch's own
             timeout failure surfaces first, as a normal non-zero exit.
-        section: `<axis>[@<offset in mm>]` — one more view, `<mesh-stem>-section-<axis>.png`,
-            of the part cut by one plane (`viewer/README.md` → "Section view"). The viewer
-            rejects a bad or out-of-part offset, so that view is missing and the render fails.
+        section: `<axis>[@<offset in mm>]` — one more view, of the part cut by one plane
+            (`viewer/README.md` → "Section view"). The view is named `section-<section>` as
+            given, so a report says which cut it shows; the file is
+            `<mesh-stem>-section-<axis>.png`. The viewer rejects a bad or out-of-part offset,
+            so that view is missing and the render fails.
 
     Returns:
         `SKIP` when polyfetch is unavailable (no `CAXGAUGE_POLYFETCH_DIR` checkout, or
@@ -85,14 +87,15 @@ def render_views(
     Raises:
         ValueError: `section` names an axis other than x, y or z (it goes into a file name).
     """
-    shots: list[tuple[str, str | None, str | None]] = [(view, view, None) for view in views]
+    # (view name, file suffix, camera preset, section)
+    shots: list[tuple[str, str, str | None, str | None]] = [(v, v, v, None) for v in views]
     if section is not None:
         axis = section.partition("@")[0]
         if axis not in SECTION_AXES:
             msg = f"section axis must be one of {', '.join(SECTION_AXES)}, not {axis!r}"
             raise ValueError(msg)
-        shots.append((f"section-{axis}", None, section))
-    requested = tuple(name for name, _, _ in shots)
+        shots.append((f"section-{section}", f"section-{axis}", None, section))
+    requested = tuple(shot[0] for shot in shots)
 
     pf_dir = polyfetch_dir()
     uv = shutil.which("uv")
@@ -105,9 +108,9 @@ def render_views(
 
     width, height = size
     with serve_viewer(mesh) as viewer:
-        for name, view, cut in shots:
+        for name, suffix, view, cut in shots:
             page_url = viewer.page_url(view, width=width, height=height, section=cut)
-            png = out_dir / f"{mesh.stem}-{name}.png"
+            png = out_dir / f"{mesh.stem}-{suffix}.png"
             outcome = _capture_view(uv, pf_dir, page_url, name, png, size, timeout)
             if isinstance(outcome, RenderedView):
                 produced.append(outcome)

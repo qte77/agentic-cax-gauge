@@ -96,6 +96,9 @@ const EDGE_COLOR = 0x111111;
 const EDGE_THRESHOLD_DEG = 30;
 // Flat and unlit, unlike every part colour, so a cut face cannot be read as a surface.
 const CAP_COLOR = 0xd9822b;
+// The clip plane sits this share of the bbox radius inside the kept half: a face lying on the
+// asked offset is then removed whole, instead of speckling between cap and part colour.
+const CUT_NUDGE_FACTOR = 1e-4;
 
 // CAD convention, Z-up (build123d and most STL exports), not three.js's own
 // Y-up: `dir` is where the camera sits relative to the part. front = from -Y,
@@ -165,11 +168,11 @@ function parseParams() {
 
 /**
  * The cut's offset (the bbox centre when unsupplied) and its clipping plane. An offset
- * outside the part fails: the picture would show nothing, or a part that was never cut.
+ * outside the part, or on its bounding box, fails: there is nothing to cut there.
  */
 function resolveSection({ axis, offset }, bbox) {
   const at = offset === null ? (bbox.min[axis] + bbox.max[axis]) / 2 : offset;
-  if (!(at >= bbox.min[axis] && at <= bbox.max[axis])) {
+  if (!(at > bbox.min[axis] && at < bbox.max[axis])) {
     fail(
       `viewer: section ${axis} @ ${at} is outside the part (${bbox.min[axis]} to ${bbox.max[axis]})`,
     );
@@ -177,7 +180,8 @@ function resolveSection({ axis, offset }, bbox) {
   const { keep } = SECTION_AXES[axis];
   const normal = new THREE.Vector3();
   normal[axis] = keep;
-  return { axis, offset: at, plane: new THREE.Plane(normal, -keep * at) };
+  const nudge = CUT_NUDGE_FACTOR * (bbox.min.distanceTo(bbox.max) / 2);
+  return { axis, offset: at, plane: new THREE.Plane(normal, -keep * at - nudge) };
 }
 
 async function loadGeometry(meshUrl) {

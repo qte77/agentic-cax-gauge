@@ -69,8 +69,11 @@ bounding-box centre. The half nearer the camera is removed, and the axis picks t
 
 The framing is that of the uncut preset (the full bounding box), so the two line up, and the
 label gains a line naming the cut (`section x @ 12.5 mm`). The page fails (`data-state="error"`)
-on any other axis, on an offset that is not a number or lies outside the mesh's bounding box on
-that axis, and on `section` together with `orbit=1`.
+on any other axis, on an offset that is not a number, is outside the mesh's bounding box on
+that axis or lies on it, and on `section` together with `orbit=1`.
+
+The plane is clipped 1e-4 of the bounding-box radius inside the kept half, so a face lying on
+the offset is removed whole instead of speckling; the label keeps the asked offset.
 
 The cut face is drawn in one flat orange: a second, unlit mesh shows only back faces. Read it
 with these limits:
@@ -80,9 +83,6 @@ with these limits:
   or none where there is.
 - Feature edges on the far side of the cut solid can show as lines across the cap. Such a line
   is not a boundary or a gap in the cut face.
-- An offset that lies exactly on a face of the part speckles (orange and part colour mixed).
-  The default centre offset can hit one: on a 5 mm plate with a boss reaching 5 mm above it,
-  the centre along z is the plate's top face. Choose an offset off the face.
 
 ## Orbit mode (`?orbit=1`)
 
