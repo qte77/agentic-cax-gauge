@@ -3,7 +3,7 @@ title: Plan 008 — refresh the reference landscape (CAD, CAE, BIM, benchmarks)
 purpose: Onboard the lead session to refresh six reference docs with workers in parallel worktrees, one topic PR per doc
 created: 2026-12-26
 updated: 2026-12-26
-status: open — owner approved the full refresh 2026-12-26; PR 1 shipped (#216)
+status: done — rows 1-7 shipped 2026-12-26 (#216, #218-#222, row 7); landscape.md §3.6 not re-read; the four CAE solver releases follow in their own PR (owner OK 2026-12-26)
 ---
 
 # Plan 008: refresh the reference landscape
@@ -23,7 +23,7 @@ summary and a to-do list. A worker that is blocked stops and reports to you.
 (Recommended)"; disk "I'll free space later".
 
 **State on 2026-12-26:** PR 1 (rendering libraries, the section view and the page sizes) shipped
-in #216. PRs 2-7 below are open. Another of the owner's sessions was asked for its landscape
+in #216. Rows 2-7 shipped the same day (#218-#223). Another of the owner's sessions was asked for its landscape
 findings; its reply is a lead list like any other, read at source before use.
 
 **Why now:** an inventory on 2026-12-26 found the last full marketplace sweep is from 2026-07-25
@@ -40,7 +40,7 @@ vendor beyond Autodesk, and some lines contradict each other (below).
 | ~~4~~ | `landscape-adjacent.md` | Re-sweep the marketplace channel named in `landscape.md` §3.0; fix the frontmatter date (it holds a 2026-12-24 entry); settle the Revit 2027 MCP wording at §3.2 (a quoted post says read-only, `landscape.md` §3.5 says "element ops") from Autodesk's docs | agent; a high-rank candidate goes to the owner | PR merged with green CI |
 | ~~5~~ | `landscape-bim.md` | New BIM tooling; a dated line for the 2026-12-25 Moving Atoms post | agent; a high-rank candidate goes to the owner | PR merged with green CI |
 | ~~6~~ | `benchmarking.md` | New CAD-generation benchmarks | agent; a high-rank candidate goes to the owner | PR merged with green CI |
-| 7 | `landscape.md` (lead, last, serial) | §3.0 sweep record, §3.3-§3.6, the Entry index rows for 4 and 5, the Siemens Designcenter MCP row (§3.5 has the entry, the index has no row), §3.5's Revit wording matched to row 4's finding, the text-to-cad star count (8.6k in Sources, 10,319 in §3.3), Sources, `make graph` | agent, after 4 and 5 | PR merged with green CI and a fresh graph |
+| ~~7~~ | `landscape.md` (lead, last, serial) | §3.0 sweep record, §3.3-§3.6, the Entry index rows for 4 and 5, the Siemens Designcenter MCP row (§3.5 has the entry, the index has no row), §3.5's Revit wording matched to row 4's finding, the text-to-cad star count (8.6k in Sources, 10,319 in §3.3), Sources, `make graph` | agent, after 4 and 5 | PR merged with green CI and a fresh graph |
 
 Waves of two or three workers: 2, 3 and 6 first (no graph input), then 4 and 5, then 7.
 

@@ -2,6 +2,12 @@
  "edges": [
   {
    "kind": "in-section",
+   "source": "entry:A-G0D/cad-agent",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
    "source": "entry:APS Model Derivative (.rvt to IFC)",
    "target": "3.7",
    "weight": 1
@@ -62,6 +68,12 @@
   },
   {
    "kind": "in-section",
+   "source": "entry:AryaVora621/agentcad",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
    "source": "entry:AutoBrep",
    "target": "3.2",
    "weight": 1
@@ -100,6 +112,12 @@
    "kind": "in-section",
    "source": "entry:BenchCAD 2.0",
    "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Blender + Bonsai MCP bridges",
+   "target": "3.7",
    "weight": 1
   },
   {
@@ -356,6 +374,12 @@
   },
   {
    "kind": "in-section",
+   "source": "entry:MutinyBIM",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
    "source": "entry:NVIDIA-Omniverse/simready-central",
    "target": "3.2",
    "weight": 1
@@ -434,6 +458,12 @@
   },
   {
    "kind": "in-section",
+   "source": "entry:RobertCoop/openscad-mcp (was quellant/openscad-mcp)",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
    "source": "entry:SOMA",
    "target": "3.2",
    "weight": 1
@@ -448,6 +478,12 @@
    "kind": "in-section",
    "source": "entry:Sculta (formerly Forma)",
    "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:Siemens Designcenter MCP server",
+   "target": "3.5",
    "weight": 1
   },
   {
@@ -524,6 +560,12 @@
   },
   {
    "kind": "in-section",
+   "source": "entry:Vendor and CAE agent tooling in `vendor-ai.md` and `cae.md` (pointer)",
+   "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
    "source": "entry:YouTube Data API (captions)",
    "target": "3.8",
    "weight": 1
@@ -536,7 +578,13 @@
   },
   {
    "kind": "in-section",
-   "source": "entry:ahujasid/blender-mcp",
+   "source": "entry:acikyol/agent-cad-skill",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:ahujasid/mcp-for-blender (was blender-mcp)",
    "target": "3.5",
    "weight": 1
   },
@@ -574,6 +622,12 @@
    "kind": "in-section",
    "source": "entry:earthtojake/text-to-cad",
    "target": "3.3",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:flinker ifc-mcp",
+   "target": "3.7",
    "weight": 1
   },
   {
@@ -656,12 +710,6 @@
   },
   {
    "kind": "in-section",
-   "source": "entry:quellant/openscad-mcp",
-   "target": "3.5",
-   "weight": 1
-  },
-  {
-   "kind": "in-section",
    "source": "entry:rawwerks/VibeCAD, mfranzon/render, mitsuhiko/agent-stuff",
    "target": "3.2",
    "weight": 1
@@ -670,6 +718,12 @@
    "kind": "in-section",
    "source": "entry:revit-mcp / revit-mcp-server",
    "target": "3.5",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
+   "source": "entry:shpigford/nurb",
+   "target": "3.2",
    "weight": 1
   },
   {
@@ -743,6 +797,12 @@
    "source": "3.5",
    "target": "3.1",
    "weight": 2
+  },
+  {
+   "kind": "mentions",
+   "source": "3.5",
+   "target": "3.2",
+   "weight": 2
   }
  ],
  "nodes": [
@@ -801,6 +861,14 @@
    "kind": "section",
    "label": "3.8 Videos, transcripts and model repositories — researched 2026-11-22",
    "section": "3.8"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "entry:A-G0D/cad-agent",
+   "kind": "entry",
+   "label": "A-G0D/cad-agent",
+   "rank": "adjacent (low)",
+   "section": "3.2"
   },
   {
    "date": "2026-10-06 (section heading)",
@@ -883,6 +951,14 @@
    "section": "3.5"
   },
   {
+   "date": "2026-12-26",
+   "id": "entry:AryaVora621/agentcad",
+   "kind": "entry",
+   "label": "AryaVora621/agentcad",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
    "date": "2026-09-10 (sweep)",
    "id": "entry:AutoBrep",
    "kind": "entry",
@@ -937,6 +1013,14 @@
    "label": "BenchCAD 2.0",
    "rank": "not stated",
    "section": "3.2"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "entry:Blender + Bonsai MCP bridges",
+   "kind": "entry",
+   "label": "Blender + Bonsai MCP bridges",
+   "rank": "adjacent (low)",
+   "section": "3.7"
   },
   {
    "date": "2026-11-11 (checked)",
@@ -1275,6 +1359,14 @@
    "section": "3.7"
   },
   {
+   "date": "2026-12-26",
+   "id": "entry:MutinyBIM",
+   "kind": "entry",
+   "label": "MutinyBIM",
+   "rank": "adjacent (low)",
+   "section": "3.7"
+  },
+  {
    "date": "2026-11-12",
    "id": "entry:NVIDIA-Omniverse/simready-central",
    "kind": "entry",
@@ -1355,7 +1447,7 @@
    "section": "3.8"
   },
   {
-   "date": "2026-09-19",
+   "date": "2026-09-19; wording settled 2026-12-26",
    "id": "entry:Revit 2027 MCP server and community Revit tools",
    "kind": "entry",
    "label": "Revit 2027 MCP server and community Revit tools",
@@ -1377,6 +1469,14 @@
    "label": "Rhino beyond rhino-mcp",
    "rank": "not stated",
    "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:RobertCoop/openscad-mcp (was quellant/openscad-mcp)",
+   "kind": "entry",
+   "label": "RobertCoop/openscad-mcp (was quellant/openscad-mcp)",
+   "rank": "not stated",
+   "section": "3.5"
   },
   {
    "date": "2026-11-23",
@@ -1401,6 +1501,14 @@
    "label": "Sculta (formerly Forma)",
    "rank": "adjacent (low)",
    "section": "3.2"
+  },
+  {
+   "date": "2026-12-18",
+   "id": "entry:Siemens Designcenter MCP server",
+   "kind": "entry",
+   "label": "Siemens Designcenter MCP server",
+   "rank": "not stated",
+   "section": "3.5"
   },
   {
    "date": "2026-10-19",
@@ -1499,6 +1607,14 @@
    "section": "3.2"
   },
   {
+   "date": "2026-12-26",
+   "id": "entry:Vendor and CAE agent tooling in `vendor-ai.md` and `cae.md` (pointer)",
+   "kind": "entry",
+   "label": "Vendor and CAE agent tooling in `vendor-ai.md` and `cae.md` (pointer)",
+   "rank": "adjacent (low)",
+   "section": "3.5"
+  },
+  {
    "date": "2026-11-22 (section heading)",
    "id": "entry:YouTube Data API (captions)",
    "kind": "entry",
@@ -1515,10 +1631,18 @@
    "section": "3.2"
   },
   {
-   "date": "not stated",
-   "id": "entry:ahujasid/blender-mcp",
+   "date": "2026-12-26",
+   "id": "entry:acikyol/agent-cad-skill",
    "kind": "entry",
-   "label": "ahujasid/blender-mcp",
+   "label": "acikyol/agent-cad-skill",
+   "rank": "adjacent (low)",
+   "section": "3.2"
+  },
+  {
+   "date": "not stated",
+   "id": "entry:ahujasid/mcp-for-blender (was blender-mcp)",
+   "kind": "entry",
+   "label": "ahujasid/mcp-for-blender (was blender-mcp)",
    "rank": "not stated",
    "section": "3.5"
   },
@@ -1569,6 +1693,14 @@
    "label": "earthtojake/text-to-cad",
    "rank": "not stated",
    "section": "3.3"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "entry:flinker ifc-mcp",
+   "kind": "entry",
+   "label": "flinker ifc-mcp",
+   "rank": "adjacent (low)",
+   "section": "3.7"
   },
   {
    "date": "2026-07-25 (sweep)",
@@ -1675,14 +1807,6 @@
    "section": "3.5"
   },
   {
-   "date": "not stated",
-   "id": "entry:quellant/openscad-mcp",
-   "kind": "entry",
-   "label": "quellant/openscad-mcp",
-   "rank": "not stated",
-   "section": "3.5"
-  },
-  {
    "date": "2026-07-25 (sweep)",
    "id": "entry:rawwerks/VibeCAD, mfranzon/render, mitsuhiko/agent-stuff",
    "kind": "entry",
@@ -1697,6 +1821,14 @@
    "label": "revit-mcp / revit-mcp-server",
    "rank": "not stated",
    "section": "3.5"
+  },
+  {
+   "date": "2026-12-26",
+   "id": "entry:shpigford/nurb",
+   "kind": "entry",
+   "label": "shpigford/nurb",
+   "rank": "adjacent (low)",
+   "section": "3.2"
   },
   {
    "date": "2026-10-26",
