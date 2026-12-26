@@ -24,7 +24,8 @@ blocked it stops and reports to you.
 **State on 2026-12-26:** the owner answered "Build now, lead here (Recommended)", so this
 session leads. W-INTENT shipped in #210, W-SECTION in #211 and W-WIRE in #212; only G1 is
 left. G1 was asked on 2026-12-26 once the sample was live, and the question timed out
-unanswered: that is not an answer, so ask it again, unchanged, when the owner next writes. Notes for W-WIRE from W-SECTION: `render_views` raises `ValueError` on an axis other
+unanswered: that is not an answer, so ask it again, unchanged, when the owner next writes.
+Notes for W-WIRE from W-SECTION: `render_views` raises `ValueError` on an axis other
 than x, y or z even when rendering is skipped, so the CLI turns that into exit 2; a bad or
 out-of-bounds offset is caught only by the page (render `FAIL`; unnoticed when render is
 `SKIP`); `page_url` takes `view=None` with a section.
