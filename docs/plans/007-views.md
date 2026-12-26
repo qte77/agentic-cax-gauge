@@ -3,7 +3,7 @@ title: Plan 007 — the intent view and the section view
 purpose: Onboard the next session to build `--intent` and `--section` with workers in parallel worktrees, without re-mapping the code
 created: 2026-12-25
 updated: 2026-12-26
-status: approved — built 2026-12-26; W-INTENT (#210), W-SECTION (#211) and W-WIRE (#212) shipped; owner gate G1 open
+status: approved — built 2026-12-26; W-INTENT (#210), W-SECTION (#211) and W-WIRE (#212) shipped; owner gate G1 asked 2026-12-26, not answered yet
 ---
 
 # Plan 007: the intent view and the section view
@@ -23,7 +23,9 @@ blocked it stops and reports to you.
 
 **State on 2026-12-26:** the owner answered "Build now, lead here (Recommended)", so this
 session leads. W-INTENT shipped in #210, W-SECTION in #211 and W-WIRE in #212; only G1 is
-left. Notes for W-WIRE from W-SECTION: `render_views` raises `ValueError` on an axis other
+left. G1 was asked on 2026-12-26 once the sample was live, and the question timed out
+unanswered: that is not an answer, so ask it again, unchanged, when the owner next writes.
+Notes for W-WIRE from W-SECTION: `render_views` raises `ValueError` on an axis other
 than x, y or z even when rendering is skipped, so the CLI turns that into exit 2; a bad or
 out-of-bounds offset is caught only by the page (render `FAIL`; unnoticed when render is
 `SKIP`); `page_url` takes `view=None` with a section.
