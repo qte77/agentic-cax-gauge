@@ -33,7 +33,8 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
    touch geometry.
 2. **Geometry generation is mostly announced, not shipped.** Autodesk Neural CAD
    (announced Sept 2025) is still "evolving" a year later; AutoAssemble and agentic PLM carry
-   "forward-looking" disclaimers; Onshape AI Agents are "expected soon" (introduced 2026-12-01, see PTC below); Ansys GeomAI shipped
+   "forward-looking" disclaimers; Onshape AI Agents are "expected soon" (PTC NEXT on 2026-12-01 "introduces" them with no
+   availability date, see PTC below); Ansys GeomAI shipped
    but with no stated maturity label.
 3. **The real shipped route for agents is MCP and API scripting.** Fusion MCP (desktop),
    Fusion Data MCP, Fusion Compute MCP (cloud, public beta), Autodesk Assistant's script
@@ -158,9 +159,10 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
   trails, plus MCP servers for metadata, import/export, drawings and rendering. No
   availability date is stated. **Relevance:** more routes to drive Onshape; any test runs
   inside PTC's own tool.
-- **Added 2026-12-26: Codebeamer and Arena over MCP** — both read-only, under existing user
-  permissions ([release][p-next2], 2026-12-01). Arena MCP comes with Arena Intelligence.
-  The Codebeamer AI MCP Server is a preview there; a PTC [session][p-cb] puts its first
+- **Added 2026-12-26: Codebeamer and Arena over MCP** ([release][p-next2], 2026-12-01). The release calls
+  Codebeamer's access read-only and gives Arena "MCP connectivity to popular AI tools" with
+  Arena Intelligence. The Codebeamer AI MCP Server is a preview there, and the PTC session
+  below says it works under existing user permissions; a PTC [session][p-cb] puts its first
   version in Codebeamer AI 1.3, December 2026. Requirements and PLM data, not geometry.
 - **Onshape's own "5 Ways Teams Can Leverage the Onshape FeatureScript MCP Server"**
   (2026-09-30, read directly — corrects an earlier search-synthesis date of 2026-08-20).
@@ -224,7 +226,7 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
 - **Solibri AI assistant** — introduced as a beta in Solibri 26.6.0 for Premium customers
   ([release notes][so-rel], 2026-06-30). It helps set up rules, run checks, query components
   and work with issues. In 26.12.0 ([release notes][so-rel2], 2026-12-16) it can draft a
-  scriptable Python checking rule, and it comes to the IDS Editor. The notes describe a
+  scriptable Python checking rule, and it comes to the IDS Editor as a beta. The notes describe a
   built-in assistant; neither names an MCP server or agent API.
 - **Relevance:** Archicad and Vectorworks (both in beta) and Allplan now give outside agents
   a route into their tools; Allplan's page says only "access to Allplan tools and
