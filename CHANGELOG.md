@@ -15,7 +15,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   them the report has no new key, table or image. When the render runs, a section that was asked
   for and is not captured fails it; with `--no-render` or no polyfetch the render is `SKIP` and the
   section is not checked at all. The pipette-mount sample now has the table and a cut at z = 38.5,
-  the ejector cutout's height.
+  the ejector cutout's height. The owner looked at that sample and says the ejector cutout that
+  removes nothing inside the bore shows in both views (plan 007 gate G1, #214).
 
 - **EPLAN in the landscape (owner lead, 2026-12-24).** `docs/reference/landscape-adjacent.md`
   §3.2 has an entry on EPLAN's download and app pages, its file formats (we found no
