@@ -211,11 +211,13 @@ adjacent (low)):
 - [MooseBench][moosebench] (220 multiphysics cases): 41-60% of the runnable MOOSE inputs from
   three models differed from the expert reference. The authors check the encoded equations
   from the input file, without a solver run or an LLM judge.
-- [A graphene-growth case study in MOOSE][falsesummit]: staged prompting gave converged,
-  plausible-looking runs with wrong physics, which the model defended as valid.
+- [A graphene-growth case study in MOOSE][falsesummit]: staged prompting with literature guidance gave
+  converged, plausible-looking runs with wrong physics; in one of them the model defended the
+  result as valid.
 - [GeoFEM-Bench][geofem] (54 geotechnical tasks, some referenced to field measurements): one
-  agent scored 0.79 overall and 0.56 on the field cases, in a single run on one FEM
-  program.
+  agent scored 0.79 overall in a single run on one FEM program: 0.97 on the 44 tasks it
+  answered, while 10 ran out of time. The field cases, which leave engineering judgement to
+  the agent, scored 0.56.
 - [MOOSEnger][moosenger] (Idaho National Laboratory, a MOOSE assistant): the authors report
   90% success with their agent harness around GPT-5.2 and 5% for the model alone, over
   categories of 25 cases each. The abstract does not say what counts as success.
@@ -240,7 +242,8 @@ leaderboard, not a CI-viable tool, and doesn't change §2's reliability verdict.
 ## 7. Unverified — do not cite these as settled
 
 - **FoamGPT**, resolved in part 2026-12-26: the [repo][foamgpt] reports 47.5% for its best
-  adapter on 33 held-out cases, where success means the solver finishes with finite fields.
+  adapter on 33 held-out cases (new parameter values of its 11 training case families), where
+  success means the solver finishes with finite fields within ten attempts.
   Its workshop paper covers an earlier study and was not read.
 - **PDE-Agents**, corrected 2026-12-26: the [paper's][pdeagents] abstract reports 85.4%
   first-try and 97.8% overall success over 1,369 runs. The ~60% one-shot figure this list

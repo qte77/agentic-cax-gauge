@@ -21,9 +21,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 - **CAE reference refreshed (plan 008 row 3).** `docs/reference/cae.md` gets:
   - current releases of six open solvers and solver bindings, read at their repositories;
-  - five CAE MCP servers for open solvers, among them two for CalculiX and two for OpenFOAM;
-  - three 2026 papers on simulations that run to the end but solve the wrong problem;
-  - corrected figures for FoamGPT and PDE-Agents.
+  - five CAE MCP servers for open solvers in the §5 table, and a note on one more that offers
+    a pass/fail answer;
+  - three 2026 papers on agents driving solvers, two of them on runs that finish with the
+    wrong physics;
+  - FoamGPT's figure resolved in part, and PDE-Agents' corrected.
 
   Releases of Gmsh, CalculiX, OpenFOAM and code_aster were not read and are not cited. Rank:
   adjacent (low); a solver still never gates, and nothing changes for this project.
