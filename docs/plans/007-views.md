@@ -127,8 +127,8 @@ override at G1.
 - **D9, tests for the cut (lead, 2026-12-26, from an independent read of the plan):** the
   browser test runs on all three axes, since `y` keeps the other half and a sign error would
   hide on an untested axis. It also checks that cap-coloured pixels appear and that part
-  pixels remain, since a blank render also differs from the uncut one. A further test shows
-  that a preset rendered without `section` is pixel-identical to the same preset on `main`.
+  pixels remain, since a blank render also differs from the uncut one. Before merge, the lead
+  renders one preset without `section` on `main` and on the branch and checks the pixels match.
   The cap is a second, unlit `BackSide` mesh. The viewer README says it reads true only when
   the watertight check passes, and how feature edges on the far wall show across it.
 
