@@ -6,7 +6,8 @@ Chromium (`release_smoke_probe.py`, run under polyfetch's own interpreter like
 `caxgauge.verify.probes`). The probe only measures; `classify` alone decides.
 
 A finding is any of: the page did not load; a console error, page error or failed request;
-horizontal overflow; an image that did not load, or a report without its four view images;
+horizontal overflow; an image that did not load, or a report without the number of
+view images `PAGES` gives for it;
 on a page in `ORBIT_PAGES`, anything but exactly one orbit embed whose viewer reported
 `rendered`; on a touch preset, a target (an orbit iframe included) under 44x44 CSS px that is
 not inside text (WCAG 2.2 SC 2.5.5,
