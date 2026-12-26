@@ -117,13 +117,16 @@ override at G1.
 - **D6, who adopts the switches:** `make site` uses both for the pipette-mount sample only.
   `bench/m3-so101.sh`, `bench/run.sh` and `bench/rescore.sh` do not; the M3 reports stay as
   reviewed.
-- **D7, a cut that misses the part (lead, 2026-12-26):** an offset outside the mesh's bounding
-  box on that axis, or `section` together with `orbit=1`, makes the viewer call `fail()`. The
+- **D7, a cut that misses the part (lead, 2026-12-26):** an offset at or beyond the mesh's
+  bounding box on that axis (`offset <= min` or `offset >= max`), or `section` together with
+  `orbit=1`, makes the viewer call `fail()`. The
   capture then fails and D4 applies. A section that shows the uncut part or nothing would
   otherwise pass under a label that says it was cut.
-- **D8, the cut is named in the report (lead, 2026-12-26):** the section figure's caption and
-  its `report.json` entry give the axis and the offset in mm (for example `section z @ 38.5
-  mm`), not only the file name. W-WIRE owns this.
+- **D8, the cut is named in the report (lead, 2026-12-26):** `render_views` names the section
+  view after the switch as given: `section-z` for a cut through the bounding-box centre,
+  `section-z@38.5` with an offset. The report's caption and `report.json` already show a
+  view's name, so `report.py` does not change; the file name stays as D2 says. W-SECTION
+  owns this.
 - **D9, tests for the cut (lead, 2026-12-26, from an independent read of the plan):** the
   browser test runs on all three axes, since `y` keeps the other half and a sign error would
   hide on an untested axis. It also checks that cap-coloured pixels appear and that part
@@ -263,6 +266,7 @@ Branch `feat/section-view`, worktree `/tmp/caxgauge-wt/section`.
    view. Apply the plane per D3. The label names the cut (`section x @ 12.5 mm`). Without
    `section` the page renders exactly as before.
 4. `viewer/README.md`: document the parameter and the camera pairing.
+   D7, D8 and D9 bind this row too.
 5. Run `make validate` and `make test_browser` (it must run and pass); open the PR with the
    browser summary line.
 
