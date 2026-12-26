@@ -204,8 +204,9 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 ### 3.0 Sweep coverage — what was searched, and what was not
 
 Recorded so the next sweep does not redo the same ground. Re-swept 2026-07-25.
-**Re-swept 2026-12-26** for agent skills that check geometry: four new entries, and a record
-of what was searched and what was not read, are in [§3.2](landscape-adjacent.md#32-adjacent-projects).
+**Re-swept 2026-12-26** for agent skills that check geometry. Three of the four new entries
+came from GitHub and web search leads, not from the marketplaces; the entries and a record of
+what was searched and what was not read are in [§3.2](landscape-adjacent.md#32-adjacent-projects).
 
 **Searched, productive:** agent-skill and plugin marketplaces — skills registries (`npx
 skills`), `lobehub.com/skills`, `skillsmp.com`, `mcpmarket.com`, `claudemarketplaces.com`,
@@ -513,8 +514,9 @@ Fusion model they would sweep and would review every variant's render.
 Revit 2027.2 or later, in three configurations. Of the [39 tools][revitmcptools], Read has 8
 and does not modify the model; Write adds changing element parameters, moving and rotating;
 Experimental has all, including deleting elements and creating views, sheets and schedules,
-but no wall or other building element. The fuller account is in [§3.2](landscape-adjacent.md#32-adjacent-projects). This is the second confirmed
-instance of Autodesk opening first-party MCP access across its product line, not a one-off.
+but no wall or other building element. The fuller account is in [§3.2](landscape-adjacent.md#32-adjacent-projects). On 2026-09-19 this was the
+second confirmed instance of Autodesk opening first-party MCP access across its product line;
+the Inventor MCP Server in [`vendor-ai.md`](vendor-ai.md#autodesk) makes a third.
 
 Alongside it, a real community ecosystem exists, all generation/execution, not verification:
 
