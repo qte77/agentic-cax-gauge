@@ -31,11 +31,12 @@ class Intent(BaseModel):
 
 
 def _unique_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
-    keys = [key for key, _ in pairs]
-    for key in keys:
-        if keys.count(key) > 1:
+    seen: set[str] = set()
+    for key, _ in pairs:
+        if key in seen:
             msg = f"duplicate key {key!r}"
             raise ValueError(msg)
+        seen.add(key)
     return dict(pairs)
 
 
