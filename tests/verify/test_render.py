@@ -16,6 +16,7 @@ import zlib
 from pathlib import Path
 
 import pytest
+import trimesh
 
 from caxgauge.verify import render as render_module
 from caxgauge.verify.render import render_views
@@ -406,6 +407,17 @@ def _count_cap(pixels: list[tuple[int, int, int]]) -> int:
     return sum(all(abs(c - want) <= 8 for c, want in zip(p, _CAP_RGB, strict=True)) for p in pixels)
 
 
+def _dark_in_centre(path: Path) -> int:
+    """Near-black pixels in the frame's central quarter: edge lines inside the part's outline."""
+    width, height, channels, px = _decode_png(path)
+    dark = 0
+    for y in range(height * 3 // 8, height * 5 // 8):
+        for x in range(width * 3 // 8, width * 5 // 8):
+            i = (y * width + x) * channels
+            dark += max(px[i], px[i + 1], px[i + 2]) < 60
+    return dark
+
+
 def _count_part(pixels: list[tuple[int, int, int]]) -> int:
     return sum(b > r + 40 and b > g for r, g, b in pixels)
 
@@ -464,8 +476,35 @@ def test_real_section_through_a_face_does_not_speckle(tmp_path: Path):
 
     assert result.status is Status.PASS, result.detail
     pixels = _pixels_outside_label(result.views[0].path)
+    assert _dark_in_centre(result.views[0].path) == 0, "an edge line of the removed half shows"
     assert _count_part(pixels) == 0, "part colour speckles the cut face"
     assert _count_cap(pixels) > 250_000, "the plate's cross-section is not capped"
+
+
+# The clip plane sits about 0.0029 mm (1e-4 of the bbox radius) inside the kept half. An offset
+# that close to a bbox side would leave nothing to draw.
+@pytest.mark.browser
+@pytest.mark.parametrize("section", ["x@-19.999", "x@19.999"])
+def test_real_section_within_the_nudge_of_the_bbox_fails(tmp_path: Path, section: str):
+    mesh = FIXTURE.parent / "feature_absorbed_buggy.stl"
+
+    result = render_views(mesh, tmp_path / "out", views=(), section=section, timeout=20.0)
+
+    assert result.status is Status.FAIL, result.detail
+
+
+# STL stores float32: a 12.3 mm side loads as 12.30000019, so the typed edge value compares as
+# inside the part. It is still on the bbox. y keeps the other side from x, so both are tried.
+@pytest.mark.browser
+@pytest.mark.parametrize("section", ["x@-12.3", "x@12.3", "y@-12.3", "y@12.3"])
+def test_real_section_on_a_bound_that_float32_rounds_fails(tmp_path: Path, section: str):
+    mesh = tmp_path / "box.stl"
+    trimesh.creation.box(extents=(24.6, 24.6, 10.0)).export(mesh)
+    assert trimesh.load(mesh).bounds[1][0] > 12.3, "the bound must not be float32-exact"
+
+    result = render_views(mesh, tmp_path / "out", views=(), section=section, timeout=20.0)
+
+    assert result.status is Status.FAIL, result.detail
 
 
 @pytest.mark.browser
@@ -476,9 +515,13 @@ def test_real_section_with_orbit_fails(tmp_path: Path):
     assert uv is not None, "needs uv"
 
     with serve_viewer(mesh) as viewer:
-        url = viewer.page_url(None, section="x@10") + "&orbit=1"
-        outcome = render_module._capture_view(
-            uv, pf_dir, url, "orbit", tmp_path / "orbit.png", (800, 600), 20.0
+        url = viewer.page_url(None, section="x@10")
+        plain, orbit = (
+            render_module._capture_view(
+                uv, pf_dir, page, name, tmp_path / f"{name}.png", (800, 600), 20.0
+            )
+            for name, page in (("plain", url), ("orbit", url + "&orbit=1"))
         )
 
-    assert isinstance(outcome, str), "section with orbit=1 must fail"
+    assert not isinstance(plain, str), f"the same URL without orbit must render: {plain}"
+    assert isinstance(orbit, str), "section with orbit=1 must fail"
