@@ -28,7 +28,7 @@ htmlcov/
 
 # --- CAx artifacts -------------------------------------------------------
 # Source of truth is the parametric source, never the export (estate rule,
-# docs/reference/landscape.md §12). Regenerate; do not commit.
+# docs/landscape-decisions.md §3.3). Regenerate; do not commit.
 *.stl
 *.step
 *.stp

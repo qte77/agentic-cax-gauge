@@ -790,36 +790,12 @@
    "kind": "mentions",
    "source": "3.2",
    "target": "3.1",
-   "weight": 9
-  },
-  {
-   "kind": "mentions",
-   "source": "3.2",
-   "target": "3.5",
-   "weight": 1
-  },
-  {
-   "kind": "mentions",
-   "source": "3.2",
-   "target": "3.6",
-   "weight": 1
-  },
-  {
-   "kind": "mentions",
-   "source": "3.2",
-   "target": "3.7",
-   "weight": 3
+   "weight": 2
   },
   {
    "kind": "mentions",
    "source": "3.2",
    "target": "3.8",
-   "weight": 2
-  },
-  {
-   "kind": "mentions",
-   "source": "3.3",
-   "target": "3.4",
    "weight": 1
   },
   {
@@ -839,65 +815,53 @@
    "source": "3.5",
    "target": "3.1",
    "weight": 2
-  },
-  {
-   "kind": "mentions",
-   "source": "3.5",
-   "target": "3.2",
-   "weight": 2
-  },
-  {
-   "kind": "mentions",
-   "source": "3.6",
-   "target": "3.2",
-   "weight": 1
   }
  ],
  "nodes": [
   {
-   "file": "docs/reference/landscape.md",
+   "file": "docs/landscape-decisions.md",
    "id": "3.1",
    "kind": "section",
    "label": "3.1 Backend decision",
    "section": "3.1"
   },
   {
-   "file": "docs/reference/landscape-adjacent.md",
+   "file": "docs/landscape-decisions.md",
    "id": "3.2",
    "kind": "section",
    "label": "3.2 Adjacent projects",
    "section": "3.2"
   },
   {
-   "file": "docs/reference/landscape.md",
+   "file": "docs/landscape-decisions.md",
    "id": "3.3",
    "kind": "section",
    "label": "3.3 `earthtojake/text-to-cad` — the largest adjacent project",
    "section": "3.3"
   },
   {
-   "file": "docs/reference/landscape.md",
+   "file": "docs/landscape-decisions.md",
    "id": "3.4",
    "kind": "section",
    "label": "3.4 `jdilla1277/agentcad` — the closest on thesis",
    "section": "3.4"
   },
   {
-   "file": "docs/reference/landscape.md",
+   "file": "docs/landscape-decisions.md",
    "id": "3.5",
    "kind": "section",
    "label": "3.5 CAD MCP servers",
    "section": "3.5"
   },
   {
-   "file": "docs/reference/landscape.md",
+   "file": "docs/landscape-decisions.md",
    "id": "3.6",
    "kind": "section",
    "label": "3.6 GUI automation state of the art (context for the deferred GUI leg)",
    "section": "3.6"
   },
   {
-   "file": "docs/reference/landscape-bim.md",
+   "file": "docs/landscape-decisions.md",
    "id": "3.7",
    "kind": "section",
    "label": "3.7 BIM — three regimes; IFC adopted behind a data gate",

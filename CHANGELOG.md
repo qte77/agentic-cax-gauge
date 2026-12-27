@@ -504,6 +504,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Changed
 
+- **CAx research moved to ai-agents-research (owner, 2026-12-27).** The six research files
+  (`docs/reference/landscape.md`, `landscape-adjacent.md`, `landscape-bim.md`, `vendor-ai.md`,
+  `engineering-ai-map.md`, `benchmarking.md`) now live in that repo's `docs/non-cc/cax/` and
+  are one-line pointers here. This repo keeps its own decisions in the new
+  `docs/landscape-decisions.md`: backend verdicts, overlap ratings, the mitigations adopted
+  and rejected, the upstream contribution stance, and the 131-row entry index. `make graph`
+  builds from that file and `docs/reference/landscape-videos.md`; the graph keeps all 131
+  entries and drops 6 section-mention edges (142 to 136). `lychee.toml` drops the map's
+  path exclusion and ten URL exclusions no file uses any more.
+
 - **One copy of the brand stylesheet (CodeFactor).** `site/eyerest.css` is now a symlink to
   `src/caxgauge/brand/eyerest.css` instead of a byte-identical second copy; the Pages upload
   packs it as a regular file. Taking a newer kit means replacing one file. Two IFC test files

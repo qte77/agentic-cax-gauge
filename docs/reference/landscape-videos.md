@@ -1,13 +1,13 @@
 ---
 title: Landscape — videos, transcripts and model repositories (§3.8)
-purpose: Section 3.8 of landscape.md, split out of it on 2026-11-24 so the hub stays navigable
+purpose: Section 3.8 of the CAx landscape, split out on 2026-11-24; it stays here after the rest moved to ai-agents-research on 2026-12-27
 created: 2026-11-24
 updated: 2026-11-25
 validated_links: 2026-11-15
 status: reference — dated, not needed to build
 ---
 
-Back to the hub: [`landscape.md`](landscape.md).
+Back to the hub: [`landscape-decisions.md`](../landscape-decisions.md) (entry index and decisions; the other sections moved to ai-agents-research on 2026-12-27).
 
 <!-- markdownlint-disable-next-line MD001 -->
 ### 3.8 Videos, transcripts and model repositories — researched 2026-11-22

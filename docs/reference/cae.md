@@ -56,7 +56,7 @@ the rationale in plan §4 is corrected, and anything built there reports into th
 review artifact, never into the pass/fail verdict.
 
 **Corroboration from an unrelated domain, 2026-09-10.** Investigating BIM as a scope
-question ([`landscape.md`](landscape.md) §3.7) surfaced the same pattern outside CAE
+question ([BIM research](https://github.com/qte77/ai-agents-research/blob/main/docs/non-cc/cax/bim-landscape.md) §3.7) surfaced the same pattern outside CAE
 entirely: structural footing/foundation design (base-pressure, stability, strength-design
 checks) looks bbox-shaped at first glance — a computed scalar compared against an allowable
 limit — but base pressure is compared against *allowable soil bearing pressure*, which
@@ -230,7 +230,7 @@ adjacent (low)):
   90% success with their agent harness around GPT-5.2 and 5% for the model alone, over
   categories of 25 cases each. The abstract does not say what counts as success.
 
-Method note, consistent with [`landscape.md`](landscape.md) §3.0: marketplace listings
+Method note, consistent with [research §3.0](https://github.com/qte77/ai-agents-research/blob/main/docs/non-cc/cax/cax-landscape.md#30-sweep-coverage--what-was-searched-and-what-was-not): marketplace listings
 surfaced FEA/CFD tools that arXiv and GitHub searches did not. Search them every time.
 
 ## 6. Topology optimisation and DoE

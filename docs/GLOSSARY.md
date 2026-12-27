@@ -75,7 +75,7 @@ document disagree, the document is right and this list needs fixing.
 - **BENCH** — the benchmark pilot's row in the plan's roadmap; later rounds carry a suffix,
   such as BENCH-2 or BENCH-BIM ([plan §5](plans/001-v0.md#5-roadmap)).
 - **Rank: adjacent (low)** — a landscape entry worth knowing that changes no plan decision.
-  Only an entry that changes one ranks high ([landscape](reference/landscape.md)).
+  Only an entry that changes one ranks high ([landscape decisions](landscape-decisions.md#3-competitive-landscape)).
 
 ## Outside terms
 
@@ -84,21 +84,24 @@ document disagree, the document is right and this list needs fixing.
   ([plan §2](plans/001-v0.md#2-locked-decisions)).
 - **IDS** — Information Delivery Specification, buildingSMART's format for information
   requirements on an IFC model, with no geometry or rule logic
-  ([BIM landscape](reference/landscape-bim.md)).
+  ([BIM landscape][aires-bim]).
 - **Bonsai** — open-source apps: Studio, IFC authoring inside Blender, developed in
   the IfcOpenShell repo; a desktop Viewer; and a Web app marked as coming soon
-  ([BIM landscape](reference/landscape-bim.md)).
+  ([BIM landscape][aires-bim]).
 - **MCP** — Model Context Protocol, an open protocol through which an AI assistant calls
   outside tools. Several CAD, CAE and BIM vendors and communities ship MCP servers
-  ([vendor AI](reference/vendor-ai.md),
+  ([vendor AI][aires-vendor],
   [CAE §5](reference/cae.md#5-agent-facing-simulation-tooling)).
 - **Scan-to-BIM** — building a BIM model (Revit, IFC) from a laser or LiDAR point cloud of an
   existing site. Outside this repo's scope; tracked as landscape only
-  ([BIM landscape](reference/landscape-bim.md)).
+  ([BIM landscape][aires-bim]).
 - **LOA** — Level of Accuracy, the USIBD specification that grades how closely a scan, or a
   model built from it, matches the site; the scan-to-BIM vendors in the BIM landscape quote LOA20 to LOA40
-  ([BIM landscape](reference/landscape-bim.md)).
+  ([BIM landscape][aires-bim]).
 - **Gaussian splatting** — a scene representation built from photos or video, made for how
-  a scene looks; no replacement for surveying where millimetre accuracy is required ([BIM landscape](reference/landscape-bim.md)).
+  a scene looks; no replacement for surveying where millimetre accuracy is required ([BIM landscape][aires-bim]).
 - **STL** — a triangle-mesh file format. The gauge's CAD input: an exported mesh, Z-up, in mm,
   not a build script ([README](../README.md#how)).
+
+[aires-bim]: https://github.com/qte77/ai-agents-research/blob/main/docs/non-cc/cax/bim-landscape.md
+[aires-vendor]: https://github.com/qte77/ai-agents-research/blob/main/docs/non-cc/cax/cad-vendor-ai-analysis.md
