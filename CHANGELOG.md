@@ -67,6 +67,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   a passing check is not proof; no decision changes. `make graph` leaves `site/graph/`
   unchanged.
 
+- **`docs/GLOSSARY.md` (owner, 2026-12-27).** The project's terms (preflight, render, the
+  three verdicts, `SKIP`, bounds and two-sided windows, the report aids, the benchmark and plan
+  vocabulary, IFC, IDS, MCP), one line each in our own words, each linked to the document
+  that owns it. Listed in the docs map.
+
 - **Bonsai's own pages cited (owner, 2026-12-27).** `docs/reference/landscape-bim.md` §3.7
   adds an adjacent (low) note citing bonsaibim.org, its IFC class search, the Blender
   extension page and the IfcOpenShell Bonsai docs: Bonsai is now three apps, and the extension
