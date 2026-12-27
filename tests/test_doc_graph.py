@@ -8,6 +8,7 @@ import pytest
 import build_doc_graph as g
 
 ROOT = Path(__file__).resolve().parent.parent
+VIDEOS = "docs/reference/landscape-videos.md"
 
 
 def _fixture() -> dict[str, str]:
@@ -20,7 +21,7 @@ def _fixture() -> dict[str, str]:
             "| Entry | § | Added or read at source | Rank |",
             "|---|---|---|---|",
             "| alpha | [§3.1](#31-a) | 2026-01-01 (read) | adjacent (low) |",
-            "| beta | [§3.2](landscape-adjacent.md#32-b) | not stated | not stated |",
+            "| beta | [§3.2](https://example.org/adjacent.md#32-b) | not stated | not stated |",
             "| gamma | [§3.3](#33-c) | 2026-02-02 | high |",
             "",
             "### 3.0 Sweep",
@@ -49,12 +50,7 @@ def _fixture() -> dict[str, str]:
         ]
     )
     stub = "\n".join(f"### 3.{n} Stub {n}\nbody" for n in (4, 5, 6, 7, 8))
-    return {
-        g.HUB: hub,
-        "docs/reference/landscape-adjacent.md": adj,
-        "docs/reference/landscape-bim.md": stub,
-        "docs/reference/landscape-videos.md": "x",
-    }
+    return {g.HUB: hub, VIDEOS: adj + "\n" + stub}
 
 
 def _edges(graph: dict, kind: str) -> dict[tuple[str, str], int]:
@@ -123,6 +119,16 @@ def test_section_cell_with_two_sections_is_an_error() -> None:
         g.build_graph(docs)
 
 
+def test_builds_from_the_decision_file_and_the_videos_file_alone(tmp_path: Path) -> None:
+    # The research files moved to ai-agents-research; the graph must not need them.
+    for path, text in _fixture().items():
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).write_text(text, encoding="utf-8")
+    assert g.HUB == "docs/landscape-decisions.md"
+    graph = g.build_graph(g.load_docs(tmp_path))
+    assert graph == g.build_graph(_fixture())
+
+
 def test_real_docs_resolve_every_row_to_one_of_eight_sections() -> None:
     graph = g.build_graph(g.load_docs(ROOT))
     sections = {n["id"] for n in graph["nodes"] if n["kind"] == "section"}
@@ -142,7 +148,7 @@ def test_real_docs_resolve_every_row_to_one_of_eight_sections() -> None:
 def test_committed_json_equals_a_fresh_build() -> None:
     fresh = g.to_json(g.build_graph(g.load_docs(ROOT)))
     committed = (ROOT / g.OUT_PATH).read_text(encoding="utf-8")
-    assert committed == fresh, "landscape docs changed: run `make graph` and commit site/graph/"
+    assert committed == fresh, "decision file changed: run `make graph` and commit site/graph/"
 
 
 def test_json_shape() -> None:

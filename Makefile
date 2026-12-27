@@ -135,9 +135,9 @@ site: ## Regenerate site/ sample reports (needs CAXGAUGE_POLYFETCH_DIR + the so1
 	expect 0 $(SO101)/hardware/stl/so101/pipette_mount_so101.stl --source $(SO101)/src/hardware/cad/so101/pipette_mount.py --intent tests/fixtures/pipette_mount.intent.json --section z@38.5 --orbit --out site/so101-pipette-mount
 	echo "site: regenerated site/ (index.html is hand-written; commit both)"
 
-# Rerun after editing docs/reference/landscape*.md: tests/test_doc_graph.py fails when the
-# committed JSON differs from a fresh build.
-graph: ## Rebuild site/graph/doc-graph.json from the landscape docs (stdlib only)
+# Rerun after editing docs/landscape-decisions.md or docs/reference/landscape-videos.md:
+# tests/test_doc_graph.py fails when the committed JSON differs from a fresh build.
+graph: ## Rebuild site/graph/doc-graph.json from the landscape decision file (stdlib only)
 	uv run python scripts/build_doc_graph.py
 
 
