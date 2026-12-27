@@ -25,7 +25,7 @@ decision rule says build both views (plan 001, row VIEWS).
 Open PR: #187, a dark orbit canvas, **on hold
 by the owner** (its CodeFactor check fails on files it does not change). Since #191 its new
 viewer test also covers the 16 M3 viewer copies, so it needs main merged in and those copies
-refreshed before it can merge. #185 was closed on 2026-12-22 by the owner's decision. Leave #187 alone.
+refreshed before it can merge. #185 was closed on 2026-12-22 by the owner's decision. Leave #187 alone. **Update 2026-12-27 (owner: "Update and squash"):** #187 merged with main merged in and all 20 site viewer copies re-copied, the 16 M3 ones included.
 
 **Do this, in order:**
 

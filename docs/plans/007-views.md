@@ -31,7 +31,7 @@ out-of-bounds offset is caught only by the page (render `FAIL`; unnoticed when r
 `SKIP`); `page_url` takes `view=None` with a section.
 Open PR: #187 (dark orbit canvas), **on hold by the owner**; it edits
 `src/caxgauge/viewer/index.html` and `viewer/README.md`, W-SECTION's files, and the site viewer
-copies, so expect a conflict there later. Leave #187 alone.
+copies, so expect a conflict there later. Leave #187 alone. **Update 2026-12-27 (owner: "Update and squash"):** #187 merged with main merged in and all 20 site viewer copies re-copied, the 16 M3 ones included.
 
 **Do this, in order:**
 
