@@ -67,6 +67,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   a passing check is not proof; no decision changes. `make graph` leaves `site/graph/`
   unchanged.
 
+- **BIM landscape: scan-to-BIM claims checked, world models and splats re-tested (owner,
+  2026-12-27).** `docs/reference/landscape-bim.md` re-checks Moving Atoms at source (team
+  review behind the AI, one published accuracy figure, page counts that disagree, no
+  independent test) and adds S2Bench, ClearEdge3D Verity and FormFaber. It updates the
+  world-model note (still no CAD or BIM checking use found; no longer only robotics; links the
+  ai-agents-research hub's survey) and adds a Gaussian-splatting line. Index rows and three glossary
+  terms are added. Everything ranks adjacent (low); no plan decision changes.
+
 - **Landscape refresh: GUI automation re-read, two adjacent leads (owner, 2026-12-27).**
   `docs/reference/landscape.md` §3.6 was re-read at each source. The Claude computer-use row
   loses its OSWorld figure, which the cited page doesn't give. The OpenAI row marks its
