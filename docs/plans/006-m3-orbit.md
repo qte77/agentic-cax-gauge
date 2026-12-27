@@ -24,7 +24,7 @@ plan in #190. G1 is answered: continue. All 16 parts are recorded, and step 4 is
 decision rule says build both views (plan 001, row VIEWS).
 PR #187, a dark orbit canvas, was on hold by the owner (its CodeFactor check fails on files it
 does not change). Since #191 its new viewer test also covers the 16 M3 viewer copies. #185 was
-closed on 2026-12-22 by the owner's decision. Owner 2026-12-27, "Update and squash": main is merged into #187 and all 20 site viewer copies are re-copied from the source, the 16 M3 ones included.
+closed on 2026-12-22 by the owner's decision. Owner 2026-12-27, "Update and squash": main is merged into #187 and all 20 site viewer copies are re-copied from the source, the 16 M3 ones included. It merged on 2026-12-27 (see plan 001).
 
 **Do this, in order:**
 

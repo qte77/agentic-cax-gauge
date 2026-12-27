@@ -30,7 +30,7 @@ than x, y or z even when rendering is skipped, so the CLI turns that into exit 2
 out-of-bounds offset is caught only by the page (render `FAIL`; unnoticed when render is
 `SKIP`); `page_url` takes `view=None` with a section.
 PR #187 (dark orbit canvas) was on hold by the owner; it edits `src/caxgauge/viewer/index.html`
-and `viewer/README.md`, W-SECTION's files, and the site viewer copies. Owner 2026-12-27, "Update and squash": main is merged into #187 and all 20 site viewer copies are re-copied from the source, the 16 M3 ones included.
+and `viewer/README.md`, W-SECTION's files, and the site viewer copies. Owner 2026-12-27, "Update and squash": main is merged into #187 and all 20 site viewer copies are re-copied from the source, the 16 M3 ones included. It merged on 2026-12-27 (see plan 001).
 
 **Do this, in order:**
 
