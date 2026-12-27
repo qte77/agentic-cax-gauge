@@ -2,7 +2,7 @@
 title: Incumbent CAD vendors' AI features — what shipped, how it is used, what it checks
 purpose: Reference for the vendor AI tools named in the 2026-10-23 "vendor war" timeline; not needed to build
 created: 2026-10-23
-updated: 2026-12-26
+updated: 2026-12-27
 validated_links: 2026-12-26
 status: reference
 ---
@@ -24,6 +24,11 @@ approximate; corrected dates below come from first-party sources.
 **Added 2026-12-26:** the BIM vendors the timeline left out (Bentley, the Nemetschek brands,
 Trimble). Their sections rest on vendor pages read that day, not on the timeline, and carry no
 ✓ marks. All claims in them are the vendors' own; nothing was installed or run.
+
+**Vendor MCP servers as agent integrations** (Bentley, Archicad, Allplan, Vectorworks and
+others) are tabled in the ai-agents-research knowledge base, in the "Manufacturing and
+industrial" section of its [business API integrations doc][aar-biz]. That table covers how an
+agent connects; this file keeps what each vendor shipped and what checks the output.
 
 ## The pattern across all five vendors
 
@@ -215,9 +220,10 @@ Trimble). Their sections rest on vendor pages read that day, not on the timeline
   group for creating walls, slabs or other elements is listed. The server can only do what the
   [Archicad API exposes][g-lim], and a modal dialog blocks it until a person clicks.
 - **Allplan 2027 and Allplan Max** ([press release][al-pr], 2026-10-28) — the [AI Center
-  help][al-help] lists two MCP servers. Workflow Builder gives outside AI agents controlled
-  access to Allplan tools and projects. Feature Builder builds custom PythonParts from an AI
-  IDE. The same page lists AI BIM Modeler (native BIM elements from images or PDFs) and AI BIM
+  help][al-help] (read 2026-12-27) lists one item under its MCP Servers heading: Workflow
+  Builder, which gives outside AI agents controlled access to Allplan tools and projects.
+  Feature Builder, under its own heading, builds custom PythonParts from an AI IDE. The same
+  page lists AI BIM Modeler (native BIM elements from images or PDFs) and AI BIM
   Analyst (data completeness, element validation, quantities). It gives no tool list for
   Workflow Builder.
 - **Vectorworks MCP server** — a public beta for subscription customers, on request
@@ -301,6 +307,7 @@ Siemens — [Product Cost Management 2612][s-tcpcm]. PTC — [PTC NEXT, Onshape]
 [g-lim]: https://help.graphisoft.com/AC/30/INT/Topics/001_GettingHelp/AI_Assistant/LimitationsMCP.html
 [al-pr]: https://www.mynewsdesk.com/de/allplan/pressreleases/nemetschek-group-unveils-allplan-max-2027-a-new-standard-for-ai-driven-engineering-3474668
 [al-help]: https://help.allplan.com/Allplan/2027-0/1033/AICenter/500.htm
+[aar-biz]: https://github.com/qte77/ai-agents-research/blob/main/docs/cc-native/plugins-ecosystem/CC-business-api-integrations.md
 [vw-u2]: https://www.vectorworks.net/en-US/newsroom/2027-update-2
 [so-rel]: https://www.solibri.com/articles/solibri-release-notes-june-2026
 [t-su]: https://sketchup.trimble.com/en/blog/article/sketchup-claude-connector
