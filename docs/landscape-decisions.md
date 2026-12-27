@@ -210,7 +210,10 @@ videos file in this repo). `make graph` builds one node per row.
 
 ### Decision-bearing entries
 
-Every other entry has the default decision: kept for the record, no effect on the plan.
+Owner decisions and plan changes are listed here. Adoptions and readings for other entries are
+in the sections below (for example text-to-cad's checks in §3.3, agentcad's `is_valid` in §3.4,
+Trace's exit codes in §3.2); an entry named nowhere in this file is kept for the record with no
+effect on the plan.
 
 | Entry | § | Why it bears on a decision | Recorded in |
 |---|---|---|---|
@@ -289,24 +292,24 @@ Per-entry decisions (Lines: [adjacent at e8c2104][g-adj]):
 | Entry | Decision here | Lines |
 |---|---|---|
 | LEAP71 / PicoGK | Unit-typed quantities and the oracle pattern are design notes for this gauge, not a dependency. PicoGK ruled out as a backend (C#, Python 3.12). Effect none | 114-169 |
-| Injection-mold lead | Supports our thesis; draft angle and wall consistency are possible future checks, sink marks inform-only; no trigger | 185-193 |
+| Injection-mold lead | Supports our thesis; draft angle (declared pull direction, else `SKIP`) and document/model consistency (declared vs. counted features) are possible future checks, sink marks inform-only; no trigger | 185-193 |
 | Steenken | Process-dependent checks stay future declared-bound work | 206-212 |
 | SolidCraft | Nothing to adopt; the gauge takes its STL unchanged | 221-223 |
 | Molitor whitepaper | Same family as our preflight; its auto-critique pattern is what our honesty rule rejects | 293-299 |
 | rhino-mcp / Rhino | States our premise; not a benchmark track under the owner's free-tools bar | 318-336 |
 | Blender agents | Do not move the §3.1 Hold; corrects one BIM point in §3.7 | 340-346 |
 | Trace (PCB) | Not usable as consumer or component; three prior-art ideas; mirror its exit codes (M2). Out of scope unless a PCB track starts | 364-382 |
-| KiCad | A PCB track is feasible through the CLI; not started, no trigger | 390-402 |
+| KiCad | A PCB track is feasible through the CLI; not started, no trigger | 384-402 |
 | File-format post (Altium) | Changes nothing; the post is no trigger, the owner decides | 426-431 |
 | EPLAN | Changes nothing; QElectroTech is the candidate if electrical scope ever arises | 469-475 |
 | SimReady | Out of scope, no action | 553-557 |
 | Kyrall | Same pattern our red-team rejected; medium overlap | 599-605 |
-| SOMA | Three contrasts with our rules; its section tool is prior art for row VIEWS; GPL-3.0, copy nothing; effect none | 625-640 |
+| SOMA | Three contrasts with our rules; its section tool is prior art for row VIEWS, if the M3 table calls for a section view; it checks its own output, so it isn't a consumer and hasn't asked (ADOPT's trigger); GPL-3.0, copy nothing; effect none | 625-640 |
 | MIT interview study | Supports §3.1's reading; effect none | 657-661 |
 | matchline | `not_checked` = `SKIP` is no longer unique; we stay measure-only; prior art for MB. Plan 001 §12 item 7 updated, no other decision changes | 665-700 |
 | Solvaix | Self-review is what §3.1 rules out as sufficient; a fixed check and a model report belong apart. Effect none | 702-734 |
 | Sculta | Does not replace an independent check; GPL bars copying; effect none | 740-747 |
-| Agents-and-checks group (USDCraft v2, Forgis, Duygun, Molitor videos) | All adjacent (low); none changes the plan; this is why the repo rules out self-critique loops | 757-768 |
+| Agents-and-checks group (USDCraft v2, Forgis, Duygun, Molitor videos) | All adjacent (low); none changes the plan. USDCraft v2's self-improving loop may edit its own tests, which is why this repo rules out self-critique loops | 757-768 |
 | Marketplace re-sweep 2026-12-26 | All adjacent (low). AryaVora agentcad's licence rules out reusing its code here. Near plan 001 §12 item 7; no decision changes; the honesty rules stay | 782-812 |
 | CLI-Anything, blender-anything | Adjacent (low); tagging idea only, not planned; effect none | 826-848 |
 
@@ -314,13 +317,15 @@ Per-entry decisions (Lines: [adjacent at e8c2104][g-adj]):
 
 Facts: [research §3.3][a-s33].
 
-> **Read this gap carefully.** Pre-red-team, these absences were written up as *our wedge*.
+> **Read this gap carefully.** It has no coded watertight check, volume/mass bounds,
+> interference check or blocking printability gate. Pre-red-team, these absences were written
+> up as *our wedge*.
 > They are not. The red-team showed a pre-declared spec does not deliver broad correctness,
 > and that the "independent spec" is fiction when one intelligence authors both spec and
 > geometry. The absences are still real, and the cheap ones (watertight, volume band) are
 > worth having — as a necessary-not-sufficient preflight, not as a claim to beat them.
 
-The defect class its users report (gussets over holes, holes that may not go through) is the
+The defect class one HN commenter reported (gussets over holes, holes that may not go through) is the
 local, unforeseen class that no deterministic check catches, and the reason the render is the
 primary gate.
 
@@ -340,7 +345,7 @@ primary gate.
 ### 3.4 `jdilla1277/agentcad` — the closest on thesis
 
 Facts: [research §3.4][a-s34]. It uses the backend this plan chose and already does the shape
-of v0; its pre-mesh B-rep validity check is stronger than mesh-level watertightness.
+of v0; its pre-mesh B-rep validity check is arguably stronger than mesh-level watertightness.
 
 **What this means, stated plainly.** The technical wedge is gone — someone else is on the
 same backend doing the same three moves, and doing them well. What is left is the framing
@@ -350,14 +355,15 @@ worth being honest that it is thin. It does not change v0: the plan is estate-fi
 consumers are real, and the plan 001 §3.1 red-team already concluded there is no moat here. It
 does raise the cost of ever weakening the honesty rules — see §3.2.
 
-**Adopt from it:** the pre-mesh `is_valid` / free-edge check (M2), and the A/B-against-last-
+**Adopt from it:** the pre-mesh `is_valid` / free-edge check when build123d is present (M2), and the A/B-against-last-
 version viewer, which is a cheaper regression UX than the manifest diff planned for M4.
 
 ### 3.5 CAD MCP servers
 
 Facts: [research §3.5][a-s35].
 
-- The most significant CAD-MCP entry does not change the verdict. The Fusion MCP servers
+- Claude for Fusion, first-party and so the most significant CAD-MCP entry, does not change
+  the verdict: it is generation-only like the rest. The Fusion MCP servers
   reinforce the Fusion 360 API "Hold" (§3.1, desktop-app dependent).
 - Vendor and CAE agent tooling (Rank: adjacent (low), 2026-12-26): none of it describes an
   independent check of what the agent wrote, so the verdict stands. Gmsh and CalculiX
@@ -399,10 +405,14 @@ data-gated milestone (plan 001 §13).
 - **Independence caveat:** a track that authors with IfcOpenShell and is scored by the
   IfcOpenShell-based checker shares one library on both sides, so it needs an independent
   cross-check (ifc-lite is the strongest candidate). Not wired.
-- **Licence:** compatibility of a candidate tool with Apache-2.0 is an owner decision, not
-  settled here.
-- **Scans and splats:** a scan reference would be LiDAR with a stated tolerance, else `SKIP`.
-  If MB ever takes scans, copy the per-element, two-sided, never-pass form. Owning a LoRA
+- **Licence:** ifcopenshell, ifcclash and ifctester are LGPLv3+, and ifctester hard-depends on
+  `bcf-client` (GPLv3). Their compatibility with this repo's Apache-2.0 is an owner decision,
+  not settled here; plan 001 §13.4 recommends keeping the GPLv3 package out of the dependency
+  tree (§12 item 9).
+- **Scans and splats:** a scan reference would be the laser or LiDAR point cloud with a stated
+  tolerance, not a splat, else `SKIP`. If MB ever takes scans, copy the per-element form: a
+  tolerance the user supplies (else `SKIP`), checked in both directions, and a "not observed"
+  state that never passes. Owning a LoRA
   model is the opposite of this project's no-model design.
 - **AutoCAD and Revit logs** (adjacent (low)): a log is advisory evidence and never a gate;
   gate on the artifact. Exit 0 without output is `FAIL`; a log that wasn't produced is `SKIP`,
@@ -486,11 +496,13 @@ Facts: [benchmark landscape][a-bench]. The benchmark decisions themselves live i
 Per-entry readings (Lines: [benchmarking at e8c2104][g-bench]): the benchmark rule forbids an
 LLM judge, so only run hygiene carries over from the cornerstone papers (32-34); there is no
 reference model, the oracle is a closed-form bound plus a human (48-50); CADGenBench is the
-closest relative and a candidate external task set if BENCH-3 needs one (52-67); three pilot
-runs are too few, which bears on BENCH-3's run count (90-92); the checks-versus-passing papers
+closest relative and a candidate external task set if BENCH-3 needs one (52-67); the pilot's
+three runs per brief and tool are too few to rank tools, which bears on BENCH-3's run count
+(90-92); the checks-versus-passing papers
 support §3.1 and a held-out set (111-115); the 2026 benchmarks are each adjacent (low), with
 Parametric CAD Bench a candidate set and the perturbation and typed-requirement ideas recorded
-only (119-156); our control parts test the checker on a smaller scale (158-163); ArchLang's
+only (119-156); our control parts test the checker on a smaller scale, and Workflow-CAD's code (PolyForm
+Noncommercial) and data (CC BY-NC 4.0) can't be reused here (158-163); ArchLang's
 practices are things we don't yet do, recorded only (185-222). Effect on the plan: none.
 
 ## 7. Engineering-AI map — scope
