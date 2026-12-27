@@ -16,13 +16,9 @@ Development workflow lives in [`../CONTRIBUTING.md`](../CONTRIBUTING.md), agent 
 | [`plans/005-doc-graph.md`](plans/005-doc-graph.md) | Closed | Doc graph, ORBIT, THEME and the upstream watch, built by parallel workers in worktrees |
 | [`plans/004-landscape-split.md`](plans/004-landscape-split.md) | Closed | A short docs arc: split `reference/landscape.md` by topic, add an entry index, fold in an ECAD lead. Opens with its own handoff; three workers run in parallel worktrees |
 | [`GLOSSARY.md`](GLOSSARY.md) | Reference | The project's own terms in one line each, linked to the document that owns each one |
-| [`reference/landscape.md`](reference/landscape.md) | Reference | Research evidence, competitors, backend choice, contribution stance, BIM/IFC toolchain (§3.7.1, verified 2026-10-06), AutoCAD and Revit logs as evidence (§3.7.2), adjacent entries ranked low (ArchLang, Claude for Manufacturing, MecAgent, Constor); not needed to build |
-| [`reference/landscape-adjacent.md`](reference/landscape-adjacent.md) | Reference | §3.2 of the landscape, split out: the adjacent projects, entries ranked low unless they change a plan decision |
-| [`reference/landscape-bim.md`](reference/landscape-bim.md) | Reference | §3.7 of the landscape, split out: BIM in three regimes, the IFC toolchain (§3.7.1), AutoCAD and Revit logs as evidence (§3.7.2) |
+| [`landscape-decisions.md`](landscape-decisions.md) | Reference | This project's decisions on the CAx landscape: backend verdicts, adjacent overlap ratings, the mitigations adopted and rejected, the upstream contribution stance, and the entry index `make graph` builds from |
+| [ai-agents-research `docs/non-cc/cax/`](https://github.com/qte77/ai-agents-research/tree/main/docs/non-cc/cax) | Reference | The CAx research itself (landscape, adjacent projects, BIM, vendor AI, the engineering-AI map, benchmarks), moved there on 2026-12-27. The six old files under `reference/` are one-line pointers |
 | [`reference/landscape-videos.md`](reference/landscape-videos.md) | Reference | §3.8 of the landscape, split out: agent-CAD videos, transcripts and model repositories |
-| [`reference/vendor-ai.md`](reference/vendor-ai.md) | Reference | What Dassault, Siemens, Autodesk, Ansys and PTC shipped in AI (2025–26), how it is used, and what checks its output (nothing independent). Includes the Fusion Compute MCP route relevant to the benchmark |
-| [`reference/engineering-ai-map.md`](reference/engineering-ai-map.md) | Reference | The companies on Dirk Molitor's 2026-11-11 engineering-AI partnership map that this project deliberately does not cover, grouped by why, with verified homepages |
-| [`reference/benchmarking.md`](reference/benchmarking.md) | Reference | What the literature (ABC, BetterBench, construct-validity review, LiveCodeBench, CAD benchmarks) and Berkeley RDI ask of a benchmark, and where `bench/` stands; the evidence behind BENCH-3 and the 2026-11-13 re-gating |
 | [`reference/cae.md`](reference/cae.md) | Reference | The owed CAE research. Read §1 before touching `verify/sim.py` — it disproved the plan's own reason for reserving that seam. Not needed to build v0 |
 | [`reference/rendering-libraries.md`](reference/rendering-libraries.md) | Reference | The browser libraries the orbit viewer (three.js) and docs graph (vis-network) ship, pinned versions, licences, latest releases read 2026-12-19, and the alternatives weighed. Not needed to build |
 
@@ -66,7 +62,8 @@ live doc are not tracked: the current section is the answer, and git has the res
 | `plans/002-polyfetch-integration.md` | `plans/001-v0.md` §9 | `git show f3a84b0:docs/plans/002-polyfetch-integration.md` |
 | `plans/003-scaffold-and-preflight.md` | `plans/001-v0.md` §6-§7 | `git show f3a84b0:docs/plans/003-scaffold-and-preflight.md` |
 | `handoffs/001`, `002`, `003` | `handoffs/001-v0.md` | `git show f3a84b0:docs/handoffs/<name>.md` |
-| `plans/001` landscape + contribution stance | `reference/landscape.md` | — |
+| `plans/001` landscape + contribution stance | `landscape-decisions.md` | — |
 | `reference/landscape.md` §3.2, §3.7, §3.8 (moved 2026-11-24) | `reference/landscape-adjacent.md`, `landscape-bim.md`, `landscape-videos.md` | `git show 97114bd:docs/reference/landscape.md` |
-| `plans/001` upstream issue log, deferred-design essays | `plans/001-v0.md` §9 · §5 and §6 · `reference/landscape.md` §4 | `git show c9c5d1a:docs/plans/001-v0.md` |
+| `plans/001` upstream issue log, deferred-design essays | `plans/001-v0.md` §9 · §5 and §6 · `landscape-decisions.md` §4 | `git show c9c5d1a:docs/plans/001-v0.md` |
+| `reference/landscape.md`, `landscape-adjacent.md`, `landscape-bim.md`, `vendor-ai.md`, `engineering-ai-map.md`, `benchmarking.md` (moved 2026-12-27) | ai-agents-research `docs/non-cc/cax/`; decisions in `landscape-decisions.md` | `git show e8c2104:docs/reference/<name>.md` |
 | `handoffs/001-v0.md` | `plans/001-v0.md`, opening "Handoff" section | `git show 4bac16d:docs/handoffs/001-v0.md` |

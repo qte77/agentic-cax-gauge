@@ -115,7 +115,7 @@ design too are in [`docs/plans/001-v0.md`](docs/plans/001-v0.md) §3.1.
 
 ## Refs
 
-- [Docs map](docs/README.md) · [v0 plan](docs/plans/001-v0.md) · [landscape + evidence](docs/reference/landscape.md)
+- [Docs map](docs/README.md) · [v0 plan](docs/plans/001-v0.md) · [landscape decisions](docs/landscape-decisions.md)
 - Intended first consumers (both archived): [so101-biolab-automation](https://github.com/qte77/so101-biolab-automation) · [i3mega-pipettebot](https://github.com/qte77/i3mega-pipettebot)
 - Substrate: [polyfetch-scrape](https://github.com/qte77/polyfetch-scrape) (render/browser) · [vlm-toolkit](https://github.com/qte77/vlm-toolkit) (VLM)
 

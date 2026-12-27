@@ -1,8 +1,8 @@
 """Build site/graph/doc-graph.json from the landscape docs (plan 005, row G1a). Stdlib only.
 
-Nodes: one per row of landscape.md's "### Entry index" (entry name, section, date and rank copied
-verbatim) and one per section 3.1-3.8. Edges: each entry -> its section (weight 1), and section ->
-section, weighted by how often a section's own text mentions another as "§3.x".
+Nodes: one per row of landscape-decisions.md's "### Entry index" (entry name, section, date and
+rank copied verbatim) and one per section 3.1-3.8. Edges: each entry -> its section (weight 1),
+and section -> section, weighted by how often a section's own text mentions another as "§3.x".
 
 Cross-section rule (pinned by tests/test_doc_graph.py):
 - a mention is "§3.<digit>" (so "§3.7.1" counts as 3.7), linked or not, in a line of section text;
@@ -27,13 +27,10 @@ from typing import Any
 
 Graph = dict[str, Any]
 SCHEMA_VERSION = 1
-HUB = "docs/reference/landscape.md"
-LANDSCAPE_FILES = (
-    HUB,
-    "docs/reference/landscape-adjacent.md",
-    "docs/reference/landscape-bim.md",
-    "docs/reference/landscape-videos.md",
-)
+# The research text of sections 3.1-3.7 moved to ai-agents-research on 2026-12-27; the decision
+# file keeps the entry index and a heading per section, and §3.8 stays in the videos file.
+HUB = "docs/landscape-decisions.md"
+LANDSCAPE_FILES = (HUB, "docs/reference/landscape-videos.md")
 SECTION_IDS = tuple(f"3.{n}" for n in range(1, 9))
 OUT_PATH = "site/graph/doc-graph.json"
 
@@ -230,7 +227,7 @@ def to_json(graph: Graph) -> str:
 
 
 def load_docs(root: Path) -> dict[str, str]:
-    """The four landscape files under root, keyed by repo-relative path."""
+    """The decision file and the videos file under root, keyed by repo-relative path."""
     return {p: (root / p).read_text(encoding="utf-8") for p in LANDSCAPE_FILES}
 
 

@@ -32,7 +32,12 @@ confirm the page live locally, then exclude the exact URL, never the host.
   commit SHA>/<path>` permalink, not a `blob` link, with the SHA taken from
   `gh api repos/<owner>/<repo>/commits/<branch>`. This was done in #122 and in the PR that
   added this entry. Never exclude `github.com` in `lychee.toml`.
-- **References**: `docs/reference/landscape.md`, `lychee.toml`.
+- **Update 2026-12-27**: links into ai-agents-research's CAx research are `blob/main` links
+  with a `#heading` fragment, on purpose: lychee checks the fragment on a `blob` page, and a raw
+  file has no headings to check. Eleven `blob` links passed CI on `main` that day. On a 503,
+  rerun first; no exclusion, no empty commit. A heading renamed there fails this repo's link
+  check, which is the intended signal.
+- **References**: `docs/landscape-decisions.md`, `lychee.toml`.
 
 ### A missing check is not a passing check (2 occurrences)
 

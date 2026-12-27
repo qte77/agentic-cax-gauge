@@ -12,10 +12,6 @@ include_fragments = true
 
 exclude_path = [
     ".venv", ".claude", "node_modules", ".pytest_cache", ".complexipy_cache",
-    # A dated record of ~180 company homepages, each confirmed on 2026-11-12 with polyfetch
-    # (bulk + browser tier). About 20 corporate sites 403 or reset lychee's client, so checking
-    # this file in CI would fail on bot filtering, not dead links. Re-validate with polyfetch.
-    "docs/reference/engineering-ai-map.md",
     # The only Markdown under site/m3/ is the viewer's README pair, copied into each M3 report
     # by `caxgauge check --orbit`. Their repo-relative links resolve from src/caxgauge/viewer/,
     # where lychee checks the originals; one level deeper, every copy's links point into site/.
@@ -29,39 +25,11 @@ exclude = [
     # 403 to lychee; 200 via a browser TLS fingerprint (polyfetch curl_cffi tier) → TLS filtering
     "^https://inis\\.iaea\\.org",
     "^https://openai\\.com",
-    # 403 to lychee (bot challenge); DOI 10.1145/3772363.3798904 confirmed registered via the
-    # doi.org handle API, resolving to the exact cited URL
-    "^https://dl\\.acm\\.org",
     # 503 to lychee on two consecutive CI runs (2026-10-10); the file is confirmed present on
     # `devel` via the GitHub contents API. One URL, not the host
     "^https://github\\.com/ElmerCSC/elmerfem/blob/devel/license_texts/ElmerLicensePolicy\\.md$",
-    # 403 (Akamai) to lychee and to headless browsers; pages confirmed live 2026-10-23 via
-    # polyfetch --tier patchright --headed under xvfb-run (fusion-compute-mcp,
-    # autodesk-assistant-script-execute-update). The Fusion blog path only, not the host
-    "^https://www\\.autodesk\\.com/products/fusion-360/blog/",
-    # Same Akamai 403; both pages confirmed live 2026-11-11 with polyfetch --tier patchright
-    # --headed under xvfb-run (Fusion personal-use compare table, Fusion system requirements).
-    # Exact URLs only
-    "^https://www\\.autodesk\\.com/products/fusion-360/personal/compare$",
-    "^https://www\\.autodesk\\.com/support/technical/article/caas/sfdcarticles/sfdcarticles/System-requirements-for-Autodesk-Fusion-360\\.html$",
-    # SEC EDGAR 403s clients without a declared User-Agent; Cadence's Q3 2026 10-Q confirmed
-    # live 2026-11-12 with polyfetch --tier curl_cffi. Exact URL only
-    "^https://www\\.sec\\.gov/Archives/edgar/data/0000813672/000081367226000121/cdns-20260930\\.htm$",
-    # 403 to the CI runner's lychee (passed locally the same day); confirmed live 2026-11-12
-    # with polyfetch --tier patchright --headed under xvfb-run. Exact URL only
-    "^https://www\\.cadence\\.com/en_US/home/company/newsroom/press-releases/pr/2026/cadence-completes-acquisition-of-hexagons-design-and-engineering\\.html$",
-    # 403 to the CI runner's lychee on two runs 2026-11-13 (passed on 2026-11-12); both
-    # confirmed live the same day by a local lychee run (200). Exact URLs only
-    "^https://hexagon\\.com/company/divisions/manufacturing-intelligence/msc-software$",
-    "^https://hexagon\\.com/company/newsroom/press-releases/2025/hexagon-unveils-autonomous-metrology-suite-to-deliver-manufacturing-quality-at-speed$",
     # 403 to the CI runner's lychee on four PRs (#106, #107, #124, #133; 2026-11-14 to 11-24),
     # passing on rerun each time; confirmed live 2026-11-24 by a local lychee run (200 after
     # redirects) and polyfetch (200). Exact URL only
     "^https://docs\\.blender\\.org/api/current$",
-    # 403 to the CI runner's lychee on two of three attempts on PR #145 (2026-11-26); confirmed
-    # live the same day by a local lychee run (200). Exact URL only
-    "^https://adsknews\\.autodesk\\.com/en/news/upcoming-3d-generative-ai-foundation-models/$",
-    # 403 to the CI runner's lychee on PR #220 (2026-12-26); the local `make check_links`
-    # passed and polyfetch read it (200) the same day. Exact URL only
-    "^https://www\\.prnewswire\\.com/news-releases/trimble-highlights-ai-strategy-and-innovation-at-dimensions-user-conference-302609896\\.html$",
 ]
