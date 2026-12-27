@@ -67,6 +67,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   a passing check is not proof; no decision changes. `make graph` leaves `site/graph/`
   unchanged.
 
+- **`docs/GLOSSARY.md` (owner, 2026-12-27).** The project's terms (preflight, render, the
+  three verdicts, `SKIP`, bounds and two-sided windows, the report aids, the benchmark and plan
+  vocabulary, IFC, IDS, MCP), one line each in our own words, each linked to the document
+  that owns it. Listed in the docs map.
+
 - **CAE solver releases read at source (plan 008 follow-up, owner OK 2026-12-26).**
   `docs/reference/cae.md` §2 replaces its "not read at source" note with the current
   releases of Gmsh (5.0.0), CalculiX (2.24, undated), OpenFOAM (Foundation 14, Keysight
