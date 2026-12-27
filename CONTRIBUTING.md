@@ -76,7 +76,7 @@ Each document has one authority. Reference it; don't duplicate it.
 | [AGENTS.md](AGENTS.md) | Agent rules, decision framework | AI agents |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Commands, testing, style (this file) | Both |
 | [docs/plans/001-v0.md](docs/plans/001-v0.md) | Plan + handoff: design, milestones, remaining work | Both |
-| [docs/reference/](docs/reference/) | Research evidence (informational) | Both |
+| [docs/reference/](docs/reference/) | Research evidence (informational); the CAx landscape research lives in ai-agents-research, linked from `docs/landscape-decisions.md` | Both |
 | [CHANGELOG.md](CHANGELOG.md) | Version history (Keep a Changelog) | Both |
 | [AGENT_LEARNINGS.md](AGENT_LEARNINGS.md) / [AGENT_REQUESTS.md](AGENT_REQUESTS.md) | Patterns / escalations | AI agents |
 | `.claude/rules/*.md` | Always-loaded session rules | AI agents |

@@ -33,7 +33,9 @@ with a Handoff section — read that first. Architecture is plan §4; the file/s
 
 - Requirements/scope: task description or user instruction (primary)
 - Design, milestones, decisions: [docs/plans/001-v0.md](docs/plans/001-v0.md) (AUTHORITY)
-- Research evidence: [docs/reference/](docs/reference/) (informational, not needed to build)
+- Research evidence: [docs/reference/](docs/reference/) and, for the CAx landscape,
+  [ai-agents-research `docs/non-cc/cax/`](https://github.com/qte77/ai-agents-research/tree/main/docs/non-cc/cax) (informational, not needed to build);
+  this project's decisions on it: [docs/landscape-decisions.md](docs/landscape-decisions.md)
 - Implementation detail: `src/` code (reference, not authority)
 
 **Anti-scope-creep:** Only implement what is explicitly requested. Nothing in the plan's

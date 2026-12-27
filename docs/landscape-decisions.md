@@ -495,13 +495,14 @@ practices are things we don't yet do, recorded only (185-222). Effect on the pla
 
 ## 7. Engineering-AI map — scope
 
-Facts: [map][a-map]. This project checks AI-generated **engineering geometry** — CAD, with BIM
+Facts: [map][a-map]; its category table gives the reason each group is outside geometry
+checking. This project checks AI-generated **engineering geometry** — CAD, with BIM
 and CAE as adjacent areas — so most of the map is context, not scope. Being out of scope is a
 statement about this project's scope, not about the company. Closest to scope, worth individual
 triage if the scope widens: battery simulation, simulation computing, driving simulation,
 SysML/MBSE, PLM/QMS, browser-based machine design and product configuration vendors (listed by
-name in the map). The proposed deletions were withdrawn; the map stays as a dated
-record (plan 001).
+name in the map). The proposed deletions were withdrawn (plan 001); the map stays a dated
+record, now in the research copy.
 
 [aires]: https://github.com/qte77/ai-agents-research/tree/main/docs/non-cc/cax
 [airespr]: https://github.com/qte77/ai-agents-research/pull/1663
