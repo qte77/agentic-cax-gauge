@@ -189,6 +189,7 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 | AutoCAD and Revit logs as evidence (§3.7.2) | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-11-15 (researched) | adjacent (low) |
 | Blender + Bonsai MCP bridges | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-26 | adjacent (low) |
 | MutinyBIM | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-26 | adjacent (low) |
+| Bonsai's own pages (three apps, Blender 5.1 limit) | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-27 | adjacent (low) |
 | flinker ifc-mcp | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-26 | adjacent (low) |
 | Agent-CAD videos on YouTube | [§3.8](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
 | YouTube Data API (captions) | [§3.8](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |

@@ -140,6 +140,12 @@
   },
   {
    "kind": "in-section",
+   "source": "entry:Bonsai's own pages (three apps, Blender 5.1 limit)",
+   "target": "3.7",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
    "source": "entry:CAD-Assistant",
    "target": "3.2",
    "weight": 1
@@ -1045,6 +1051,14 @@
    "label": "BlenderLLM",
    "rank": "not stated",
    "section": "3.2"
+  },
+  {
+   "date": "2026-12-27",
+   "id": "entry:Bonsai's own pages (three apps, Blender 5.1 limit)",
+   "kind": "entry",
+   "label": "Bonsai's own pages (three apps, Blender 5.1 limit)",
+   "rank": "adjacent (low)",
+   "section": "3.7"
   },
   {
    "date": "not stated",

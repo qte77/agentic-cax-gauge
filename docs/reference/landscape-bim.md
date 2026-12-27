@@ -234,6 +234,18 @@ drive a running Blender, so none is the headless route above. None was pushed af
 
 **Effect on the plan:** none.
 
+**Added 2026-12-27 — Bonsai's own pages** (Rank: adjacent (low), read 2026-12-27).
+[bonsaibim.org][bonsaihome] now presents Bonsai as a family of three open-source apps: Studio,
+the authoring environment on Blender; Viewer, a desktop viewer that needs no authoring
+environment; and Web, marked as coming soon. Bonsai's [Blender extension page][bonsaiext]
+lists version 0.9.0-post1 and marks Blender 5.1 and above as unsupported, so with Bonsai from
+the extension store the bridges above need a Blender older than 5.1. The IfcOpenShell
+documentation's [Bonsai page][bonsaidocs] is versioned 0.9.0post1, matching the release above.
+The site's [IFC class search][bonsaiifcclass] helps a person pick a class in IFC2X3, IFC4 or
+IFC4X3; it checks nothing. None of the four pages mentions MCP, agents or AI.
+
+**Effect on the plan:** none.
+
 **Added 2026-12-26 — [MutinyBIM][mutinybim]** (Rank: adjacent (low); Apache-2.0, 241 stars,
 read 2026-12-26). Browser BIM software with its own TypeScript kernel and IFC 4.3 export,
 maintained by an MEP engineering firm. An assistant connects over MCP and writes a script;
@@ -392,6 +404,10 @@ gain the export-log and `failedUploadOptional` points if it activates.
 [awesomeaeco]: https://github.com/awesome-aeco/Awesome-AECO
 [movingatomsscan]: https://www.linkedin.com/posts/ahmad-saroya-a05400237_bim-ai-aiscantobim-activity-7542377644160372737-852o
 [ifcosrel]: https://github.com/IfcOpenShell/IfcOpenShell/releases
+[bonsaihome]: https://bonsaibim.org/
+[bonsaiext]: https://extensions.blender.org/add-ons/bonsai/
+[bonsaidocs]: https://docs.ifcopenshell.org/bonsai.html
+[bonsaiifcclass]: https://bonsaibim.org/search-ifc-class.html
 [idsaudit]: https://github.com/buildingSMART/IDS-Audit-tool
 [bonsaimcp]: https://github.com/Show2Instruct/bonsai-mcp
 [ifcbonsaimcp]: https://github.com/Show2Instruct/ifc-bonsai-mcp
