@@ -59,6 +59,9 @@ max-complexity = 10
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S603", "ANN001", "ANN201", "D100", "D101", "D102", "D103", "D104", "D107"]
+# The benchmark agents' scripts are kept verbatim as a record, never edited. Ruff already skips
+# site/ (extend-exclude); this line is for linters that read the per-file ignores but not the exclude.
+"site/bench/**" = ["F403", "F405", "D100"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"

@@ -29,9 +29,8 @@ Notes for W-WIRE from W-SECTION: `render_views` raises `ValueError` on an axis o
 than x, y or z even when rendering is skipped, so the CLI turns that into exit 2; a bad or
 out-of-bounds offset is caught only by the page (render `FAIL`; unnoticed when render is
 `SKIP`); `page_url` takes `view=None` with a section.
-Open PR: #187 (dark orbit canvas), **on hold by the owner**; it edits
-`src/caxgauge/viewer/index.html` and `viewer/README.md`, W-SECTION's files, and the site viewer
-copies, so expect a conflict there later. Leave #187 alone.
+PR #187 (dark orbit canvas) was on hold by the owner; it edits `src/caxgauge/viewer/index.html`
+and `viewer/README.md`, W-SECTION's files, and the site viewer copies. Owner 2026-12-27, "Update and squash": main is merged into #187 and all 20 site viewer copies are re-copied from the source, the 16 M3 ones included.
 
 **Do this, in order:**
 
