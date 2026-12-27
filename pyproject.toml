@@ -50,6 +50,8 @@ line-length = 100
 src = ["src", "scripts", "bench", "tests"]
 # site/ holds generated reports and the benchmark agents' scripts, kept verbatim as a record.
 extend-exclude = ["site"]
+# Also when a tool passes file paths to Ruff one by one, as CodeFactor does.
+force-exclude = true
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP", "B", "S", "SIM", "RUF", "PT", "ANN", "TCH", "PGH", "C90", "D"]

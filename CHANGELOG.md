@@ -486,6 +486,13 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Changed
 
+- **CodeFactor no longer lints the benchmark scripts (owner, 2026-12-27).** Its 204 style
+  issues (174 F405, 15 F403, 15 D100) were all in the model-written `site/bench/*/part.py`,
+  which stay verbatim as a record. `pyproject.toml` already excludes `site/` from Ruff, but
+  CodeFactor runs Ruff on files one by one, and Ruff skips its excludes for paths it is given
+  directly. `force-exclude = true` makes it apply them there too. Running Ruff on those 15
+  files by path gave the same 204 issues before the change and none after.
+
 - **One copy of the brand stylesheet (CodeFactor).** `site/eyerest.css` is now a symlink to
   `src/caxgauge/brand/eyerest.css` instead of a byte-identical second copy; the Pages upload
   packs it as a regular file. Taking a newer kit means replacing one file. Two IFC test files
