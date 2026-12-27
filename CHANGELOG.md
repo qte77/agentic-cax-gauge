@@ -70,7 +70,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 - **Bonsai's own pages cited (owner, 2026-12-27).** `docs/reference/landscape-bim.md` §3.7
   adds an adjacent (low) note citing bonsaibim.org, its IFC class search, the Blender
   extension page and the IfcOpenShell Bonsai docs: Bonsai is now three apps, and the extension
-  build marks Blender 5.1 and above as unsupported. `landscape.md` gets an index row. Nothing
+  page marks Blender 5.1 and above as unsupported. `landscape.md` gets an index row. Nothing
   changes for this project.
 
 - **CAE solver releases read at source (plan 008 follow-up, owner OK 2026-12-26).**
