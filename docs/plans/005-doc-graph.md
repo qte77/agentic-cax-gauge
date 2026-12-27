@@ -3,7 +3,7 @@ title: Plan 005 — doc graph, ORBIT, THEME and the upstream watch, built by par
 purpose: Onboard the next session to run five approved rows with subagents in parallel worktrees under /tmp, and the owner's M3 review beside them, without re-mapping
 created: 2026-12-06
 updated: 2026-12-19
-status: closed — all five rows merged 2026-12-19; the orbit meshes merged in #176; open: the M3 review (#17)
+status: closed — all five rows merged 2026-12-19; the orbit meshes merged in #176; the M3 review closed under plan 006 (#206)
 ---
 
 # Plan 005: doc graph, ORBIT, THEME and the upstream watch, in parallel

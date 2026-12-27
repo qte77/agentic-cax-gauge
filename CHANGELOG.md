@@ -8,6 +8,159 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **`--intent` and `--section` in `caxgauge check` (#17).** `--intent FILE` lists the features
+  the design claims the part has in a table captioned "Claimed by the design, not checked";
+  `report.json` gets an `intent` key. `--section AXIS[@OFFSET]` renders one more image, the
+  part cut by one plane. Both are optional and off by default, neither is a check, and without
+  them the report has no new key, table or image. When the render runs, a section that was asked
+  for and is not captured fails it; with `--no-render` or no polyfetch the render is `SKIP` and the
+  section is not checked at all. The pipette-mount sample now has the table and a cut at z = 38.5,
+  the ejector cutout's height. The owner looked at that sample and says the ejector cutout that
+  removes nothing inside the bore shows in both views (plan 007 gate G1, #214): the owner's
+  reading of one sample, not a check.
+
+- **CAE reference refreshed (plan 008 row 3).** `docs/reference/cae.md` gets:
+  - current releases of six open solvers and solver bindings, read at their repositories;
+  - five CAE MCP servers for open solvers in the §5 table, and a note on one more that offers
+    a pass/fail answer;
+  - vendor MCP servers for STAR-CCM+, SimScale and COMSOL (new in version 2027, released
+    2026-12-16), and Ansys' shared pyansys-common-mcp base;
+  - four 2026 papers on agents driving solvers, two of them on runs that finish with the
+    wrong physics;
+  - FoamGPT's figure resolved in part, and PDE-Agents' corrected.
+
+  Releases of Gmsh, CalculiX, OpenFOAM and code_aster were not read and are not cited. Rank:
+  adjacent (low); a solver still never gates, and nothing changes for this project.
+
+- **More CAD benchmarks in the reference (plan 008 row 6).** `docs/reference/benchmarking.md`
+  §2 has a table of eight 2026 CAD generation, editing and verification benchmarks. For each it
+  gives what the benchmark measures, who decides the score, its size and its licence. Three of
+  them let a vision-language model decide part of the score, which this project rules out.
+  Rank: adjacent (low); nothing changes for this project.
+
+- **BIM vendors in the vendor AI reference (plan 008 row 2).** `docs/reference/vendor-ai.md`
+  gets sections on Bentley, the Nemetschek brands (Archicad, Allplan, Vectorworks, Solibri) and
+  Trimble (SketchUp, Tekla), read on vendor pages on 2026-12-26. It also adds Autodesk's
+  Inventor MCP Server, Siemens' Teamcenter Product Cost Management MCP server and PTC's
+  Onshape agents and MCP servers, and fixes moved links.
+  Several now let outside agents into their tools over MCP, some as previews or betas. None of the pages read shows
+  an independent check of what the agent wrote. Nothing changes for this project.
+
+- **BIM landscape refreshed (plan 008 row 5).** `docs/reference/landscape-bim.md` gets:
+  - the release status of the IFC toolchain (Bonsai and IfcOpenShell 0.9.0post1, ifc-lite, IDS);
+  - three Blender + Bonsai MCP bridges, MutinyBIM and flinker ifc-mcp;
+  - the buildingSMART Validation Service at v1.0.7.1;
+  - a dated line for the Moving Atoms post of 2026-12-25.
+
+  The new entries rank adjacent (low), and nothing changes for this project. `make graph` leaves
+  `site/graph/` unchanged.
+
+- **Adjacent landscape re-swept (plan 008 row 4).** `docs/reference/landscape-adjacent.md` gets:
+  - four agent skills that check geometry, found through GitHub and web search leads during a
+    re-sweep of the skill marketplaces, with a record of what was searched and what was not
+    read;
+  - the Revit 2027 MCP wording settled from Autodesk's help: the server has three
+    configurations, and only one of them is read-only;
+  - current frontmatter dates.
+
+  Everything new ranks adjacent (low). Two of the skills come close to this project's rule that
+  a passing check is not proof; no decision changes. `make graph` leaves `site/graph/`
+  unchanged.
+
+- **Landscape refresh: GUI automation re-read, two adjacent leads (owner, 2026-12-27).**
+  `docs/reference/landscape.md` §3.6 was re-read at each source. The Claude computer-use row
+  loses its OSWorld figure, which the cited page doesn't give. The OpenAI row marks its
+  ChatGPT agent date as not re-checked. UI-TARS-2 loses "screenshot-only" and OmniParser
+  "no DOM", which their pages don't say. Agent S3's row notes the repo's newer Agent S4, a
+  sentence points to CLI-Anything as a code route into FreeCAD, and the index rows carry
+  the re-read date. `landscape-adjacent.md` §3.2 adds blender-anything
+  and CLI-Anything, both adjacent (low), as leads from ai-agents-research. No plan decision
+  changes.
+
+- **Allplan corrected, and a link to the agent-integration table (owner, 2026-12-27).**
+  `docs/reference/vendor-ai.md` said Allplan's AI Center help lists two MCP servers; read
+  again on 2026-12-27, the page lists one, Workflow Builder, under its MCP Servers heading,
+  with Feature Builder under its own. The file now also links to the ai-agents-research table
+  of vendor MCP servers as agent integrations, which links back here.
+
+- **`docs/GLOSSARY.md` (owner, 2026-12-27).** The project's terms (preflight, render, the
+  three verdicts, `SKIP`, bounds and two-sided windows, the report aids, the benchmark and plan
+  vocabulary, IFC, IDS, MCP), one line each in our own words, each linked to the document
+  that owns it. Listed in the docs map.
+
+- **Bonsai's own pages cited (owner, 2026-12-27).** `docs/reference/landscape-bim.md` §3.7
+  adds an adjacent (low) note citing bonsaibim.org, its IFC class search, the Blender
+  extension page and the IfcOpenShell Bonsai docs: Bonsai is now three apps, and the extension
+  page marks Blender 5.1 and above as unsupported. `landscape.md` gets an index row. Nothing
+  changes for this project.
+
+- **CAE solver releases read at source (plan 008 follow-up, owner OK 2026-12-26).**
+  `docs/reference/cae.md` §2 replaces its "not read at source" note with the current
+  releases of Gmsh (5.0.0), CalculiX (2.24, undated), OpenFOAM (Foundation 14, Keysight
+  OpenCFD v2606) and code_aster (GitLab `stable` and `testing` tags), each linked to the
+  project's own page. Nothing changes for this project.
+
+- **Landscape hub refreshed (plan 008 row 7).** `docs/reference/landscape.md` gets:
+  - the Entry index rows for the new entries from rows 4 and 5, the Siemens Designcenter MCP
+    server, and a §3.5 pointer to the vendor and CAE agent tooling now in `vendor-ai.md`
+    (Bentley, Nemetschek, Trimble) and `cae.md` (CalculiX, OpenFOAM, COMSOL and others), to
+    `cae.md`'s Gmsh and CalculiX starting point, and to EPLAN in §3.2;
+  - §3.5's Revit 2027 wording matched to Autodesk's help, as settled in row 4;
+  - GitHub figures for §3.3-§3.5 read on 2026-12-26, including two renamed repositories;
+  - §3.0 pointing to the new sweep record.
+
+  §3.6 (GUI automation) was not re-read and is carried to the next refresh. Nothing new ranks
+  high (owner, 2026-12-26), and nothing changes for this project. `make graph` rebuilds
+  `site/graph/`. This closes plan 008's seven rows.
+
+- **Plan 008: refreshing the reference landscape (owner, 2026-12-26).**
+  `docs/plans/008-landscape-refresh.md` plans one topic PR per reference doc: BIM vendors in
+  `vendor-ai.md`, `cae.md`, a marketplace re-sweep in `landscape-adjacent.md`,
+  `landscape-bim.md`, `benchmarking.md`, then the `landscape.md` hub, index and graph. It changes
+  docs only, adds no check, and every new claim is read at source. PR 1 (#216) updated
+  `rendering-libraries.md`: it said the section view was not built, and it gave old page sizes.
+
+- **EPLAN in the landscape (owner lead, 2026-12-24).** `docs/reference/landscape-adjacent.md`
+  §3.2 has an entry on EPLAN's download and app pages, its file formats (we found no
+  published spec for the native files; there is an `.epj` XML export), its command line and
+  API, and community MCP servers. It also covers QElectroTech, an open-source alternative
+  with XML files whose unreleased main branch adds an MCP server and an EPLAN import. Rank:
+  adjacent (low); nothing changes for this project. The entry index in `landscape.md` has a
+  row for it.
+
+- **Plan 007: building the two views (#17).** `docs/plans/007-views.md` plans `--intent` (the
+  design's claimed features, listed beside the renders) and `--section` (a cut through the
+  part). Both are optional and off by default, and neither is a check. The plan opens with a
+  handoff and a code map; two workers build in parallel worktrees, then one wires the CLI.
+  Nothing is built yet.
+- **The M3 decision rule is applied (#17, #206).** From the owner's answers only:
+  `found_by` counts 7 render and 1 source, so the render stays the primary gate. Every part says
+  an intent view and a section view would help. The owner says the one defect found from the
+  source, `pipette_mount`'s ejector cutout, would have shown in both. Under `bench/rubric.md`
+  the outcome is to build both views, optional and hidden by default; plan 001's VIEWS row
+  records it, and plan 006 is done. Neither view is built yet.
+- **M3 answers for parts 12-16 (#17; #201, #203-#205).** `bench/m3-review.csv`
+  has the owner's answers from 2026-12-24, and all 16 parts are now recorded. `pipette_mount`
+  is no, with five defects: the four from the owner's 2026-11-11 review, now coded, plus a blind
+  bore (two mechanism, one load-path, one interface, one phantom-feature). One was found from
+  the source and four from the render; the owner kept that count as recorded.
+  `tool_cone_gripper`, `tool_cone_pipette`, `tool_cone_robot` and `tool_dock` are yes. For
+  `tool_cone_robot` the owner kept yes after an advisory VLM read said no: the cone cut passes
+  through the plate and removes the M3 and dowel holes, and the mesh agrees. All five rows say
+  an intent view and a section view would help.
+- **M3 answers for parts 4-11 (#17; #189, #192, #193, #196-#199).** `bench/m3-review.csv` has
+  the owner's answers from 2026-12-20 and 2026-12-22, for parts 4-8 after the lead's advisory
+  look. `dpette_handle` and `dpette_ejector_lever` are unsure with no defect recorded.
+  `dpette_multi_handle`, `dpette_tip_release`, `plate_holder`, `tip_rack_holder` and
+  `gripper_tips` are yes. `tip_ejection_post` is no, with two load-path defects and one
+  dimension defect, all found from the render. All eight rows say an intent view and a section
+  view (plan 001 VIEWS, not built) would help. After part 4 the owner chose to continue past the
+  rubric's stop rule (gate G1, plan 006). Parts 12-16 are open.
+- **The 16 M3 reports have the 3D orbit (owner 2026-12-20).** `bench/m3-so101.sh` passes
+  `--orbit`, `.gitignore` re-includes `site/m3/*/mesh.stl`, and the reports were rebuilt from
+  so101 `6ca9ba0` (same inputs as `fab9acc`). Verdicts and PNGs are as before; the
+  pages now carry the brand theme, and each `report.json` gains `mesh_sha256`. A test requires
+  an orbit in every `site/m3/*/report.html`, and `make release_smoke` loads one of them.
 - **The landscape graph page has a text list (owner 2026-12-19).** Below the canvas, every
   section and entry sits in a plain HTML list grouped by section, with the sections each one
   mentions, built from the same `doc-graph.json`, for screen readers and phones. `make
@@ -23,6 +176,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   with that run's news (`--comment`), which reaches the issue's subscribers and keeps a history. A
   run without news posts nothing. A newly filed issue gets no comment, its body being the
   news. No comment has been seen in a live run yet.
+- **First owner answers in the M3 review, and an advisory lead check (#17, #181).**
+  `bench/m3-review.csv` has the owner's 2026-12-19 answers for `dpette_multi_cradle` (not
+  checked), `dpette_single_cradle` and `dpette_cam_arm` (both unsure, no defect seen).
+  `bench/m3-lead-check.md` compares source, mesh and renders for the 13 parts after them. It is
+  not a verdict and stays out of the counts in `bench/rubric.md`.
 
 - **The checked mesh's SHA-256 in the report (plan 001 HASH).** `report.json` has
   `mesh_sha256` and `report.html` shows it beside the mesh name, labelled as file identity, not a
@@ -59,9 +217,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 - **Graph data build (plan 005 row G1a).** `make graph` runs `scripts/build_doc_graph.py`, which reads the landscape docs' Entry index and writes `site/graph/doc-graph.json`: one node per index row (section, date and rank verbatim) and per section 3.1-3.8, entry-to-section edges, and section-to-section edges weighted by the count of `§3.x` mentions outside table rows. A test fails when the committed JSON differs from a fresh build, so rerun `make graph` after editing the landscape docs.
 - **Brand tokens and dark mode (plan §5 THEME).** `report.html` inlines the brand kit's
   `eyerest.css` (qte77/qte77 `brand/ui-kit`, kit version 0.5.0, last changed in `9cbdfa6`),
-  copied unedited into `src/caxgauge/brand/` with its SHA-256 recorded in `kit.json`; a byte-
-  identical second copy, `site/eyerest.css`, is linked by `site/index.html`. A test fails if
-  either copy's SHA-256 differs from the record. `report.py`'s `_STYLE` and the index now read
+  copied unedited into `src/caxgauge/brand/` with its SHA-256 recorded in `kit.json`;
+  `site/index.html` loads it through `site/eyerest.css`, a symlink to that copy. A test fails if
+  the copy's SHA-256 differs from the record or the link points elsewhere. `report.py`'s `_STYLE` and the index now read
   background, text, border and link colours from the kit's tokens and follow
   `prefers-color-scheme`. The status chips (`fail`, `review`, `preflight-only`) stay this
   repo's colours, each with its own text colour and a dark variant; a test pins each pair at

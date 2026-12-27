@@ -1,5 +1,6 @@
 {
   "mesh": "../so101-biolab-automation/hardware/stl/labware/96well_plate_holder.stl",
+  "mesh_sha256": "4a7c3c23aecb466ce994233aabe3cb6e069d9e2f7656dc7e4158c624a37e546c",
   "verdict": "review",
   "label": "Green is necessary, not sufficient: these checks cannot see local defects. Look at the render and decide.",
   "checks": [

@@ -2,8 +2,8 @@
 title: Landscape — evidence, competitors, backend choice, contribution stance
 purpose: The research behind the design decisions, split out of plan 001 so the plan stays a plan
 created: 2026-07-20
-updated: 2026-12-18
-validated_links: 2026-11-15
+updated: 2026-12-27
+validated_links: 2026-12-26
 status: reference — dated, not needed to build
 ---
 
@@ -126,6 +126,7 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 | Trace (buildwithtrace.com) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-10-09 | not stated |
 | KiCad and Fusion electronics (PCB beyond Trace) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-11 | not stated |
 | Altium file-format post (ECAD and LLM-workability) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-25 | adjacent (low) |
+| EPLAN, QElectroTech and EPLAN MCP servers (electrical CAE) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-24 | adjacent (low) |
 | BenchCAD 2.0 | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-12 | not stated |
 | NVIDIA-Omniverse/simready-central | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-12 | not stated |
 | MeltFlex | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-12 | not stated |
@@ -140,27 +141,35 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 | Forgis, control programs written by Claude Code (LinkedIn) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
 | Duygun, factory plan graded by a frozen simulation (LinkedIn) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
 | Molitor's videos on fragmented engineering tools | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
+| acikyol/agent-cad-skill | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-26 | adjacent (low) |
+| A-G0D/cad-agent | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-26 | adjacent (low) |
+| AryaVora621/agentcad | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-26 | adjacent (low) |
+| shpigford/nurb | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-26 | adjacent (low) |
+| TiElixir/blender-anything | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-27 | adjacent (low) |
+| HKUDS/CLI-Anything | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-27 | adjacent (low) |
 | earthtojake/text-to-cad | [§3.3](#33-earthtojaketext-to-cad--the-largest-adjacent-project) | 2026-07-20 (analysed; figures re-verified 2026-07-25) | not stated |
 | jdilla1277/agentcad (closest on thesis) | [§3.4](#34-jdilla1277agentcad--the-closest-on-thesis) | 2026-07-25 (found by sweep) | not stated |
-| ahujasid/blender-mcp | [§3.5](#35-cad-mcp-servers) | not stated | not stated |
+| ahujasid/mcp-for-blender (was blender-mcp) | [§3.5](#35-cad-mcp-servers) | not stated | not stated |
 | neka-nat/freecad-mcp | [§3.5](#35-cad-mcp-servers) | not stated | not stated |
-| quellant/openscad-mcp | [§3.5](#35-cad-mcp-servers) | not stated | not stated |
+| RobertCoop/openscad-mcp (was quellant/openscad-mcp) | [§3.5](#35-cad-mcp-servers) | not stated | not stated |
 | hedless/onshape-mcp | [§3.5](#35-cad-mcp-servers) | not stated | not stated |
 | pzfreo/build123d-mcp | [§3.5](#35-cad-mcp-servers) | not stated | not stated |
 | daobataotie/CAD-MCP | [§3.5](#35-cad-mcp-servers) | not stated | not stated |
 | Claude for Fusion (Autodesk official MCP connector) | [§3.5](#35-cad-mcp-servers) | 2026-09-10 (found) | not stated |
 | Community Fusion-MCP servers (8+) | [§3.5](#35-cad-mcp-servers) | 2026-09-10 (same sweep) | not stated |
 | Claude for Manufacturing | [§3.5](#35-cad-mcp-servers) | 2026-11-14 | adjacent (low) |
-| Revit 2027 MCP server and community Revit tools | [§3.5](#35-cad-mcp-servers) | 2026-09-19 | not stated |
+| Siemens Designcenter MCP server | [§3.5](#35-cad-mcp-servers) | 2026-12-18 | not stated |
+| Vendor and CAE agent tooling in `vendor-ai.md` and `cae.md` (pointer) | [§3.5](#35-cad-mcp-servers) | 2026-12-26 | adjacent (low) |
+| Revit 2027 MCP server and community Revit tools | [§3.5](#35-cad-mcp-servers) | 2026-09-19; wording settled 2026-12-26 | not stated |
 | revit-mcp / revit-mcp-server | [§3.5](#35-cad-mcp-servers) | 2026-09-19 (block date) | not stated |
 | Mira (pirros.com) | [§3.5](#35-cad-mcp-servers) | 2026-09-19 (block date) | not stated |
 | BIBIM (SquareZero-Inc/bibim-revit) | [§3.5](#35-cad-mcp-servers) | 2026-09-19 (block date) | not stated |
 | ArchiLabs | [§3.5](#35-cad-mcp-servers) | 2026-09-19 (block date) | not stated |
-| Claude computer use | [§3.6](#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg) | not stated | not stated |
-| OpenAI CUA / Operator | [§3.6](#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg) | not stated | not stated |
-| UI-TARS-2 | [§3.6](#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg) | not stated | not stated |
-| Agent S3 | [§3.6](#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg) | not stated | not stated |
-| OmniParser v2 | [§3.6](#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg) | not stated | not stated |
+| Claude computer use | [§3.6](#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg) | 2026-12-27 (re-read) | not stated |
+| OpenAI CUA / Operator | [§3.6](#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg) | 2026-12-27 (re-read) | not stated |
+| UI-TARS-2 | [§3.6](#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg) | 2026-12-27 (re-read) | not stated |
+| Agent S3 | [§3.6](#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg) | 2026-12-27 (re-read) | not stated |
+| OmniParser v2 | [§3.6](#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg) | 2026-12-27 (re-read) | not stated |
 | Free alternatives to Revit for an agent BIM track (IfcOpenShell, ifc-lite, others) | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-26 | not stated |
 | Constor | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-11-14 | adjacent (low) |
 | Moving Atoms | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-18 | adjacent (low) |
@@ -180,6 +189,10 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 | APS pricing | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
 | CODE-ACCORD | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
 | AutoCAD and Revit logs as evidence (§3.7.2) | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-11-15 (researched) | adjacent (low) |
+| Blender + Bonsai MCP bridges | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-26 | adjacent (low) |
+| MutinyBIM | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-26 | adjacent (low) |
+| Bonsai's own pages (three apps, Blender 5.1 limit) | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-27 | adjacent (low) |
+| flinker ifc-mcp | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-26 | adjacent (low) |
 | Agent-CAD videos on YouTube | [§3.8](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
 | YouTube Data API (captions) | [§3.8](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
 | youtube-transcript-api | [§3.8](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
@@ -194,6 +207,9 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 ### 3.0 Sweep coverage — what was searched, and what was not
 
 Recorded so the next sweep does not redo the same ground. Re-swept 2026-07-25.
+**Re-swept 2026-12-26** for agent skills that check geometry. Three of the four new entries
+came from GitHub and web search leads, not from the marketplaces; the entries and a record of
+what was searched and what was not read are in [§3.2](landscape-adjacent.md#32-adjacent-projects).
 
 **Searched, productive:** agent-skill and plugin marketplaces — skills registries (`npx
 skills`), `lobehub.com/skills`, `skillsmp.com`, `mcpmarket.com`, `claudemarketplaces.com`,
@@ -335,6 +351,7 @@ it.** Largest by adoption; see §3.4 for the one closest to this project's thesi
 | Form | A **Claude Code / Codex agent-skill package**, not an app or MCP server (`npx skills install earthtojake/text-to-cad`) |
 | Backend | **build123d over OpenCascade** — real B-rep, same primary backend this plan chose |
 | Scope | CAD + DXF drawings + URDF/SDF/SRDF robotics + part sourcing (`step.parts`, 12k+ STEP catalog) + G-code slicing + SendCutSend fabrication upload + local `cad-viewer` |
+| Re-read 2026-12-26 | 29,399 stars, 2,821 forks, release v0.11.30 on 2026-12-15, last push 2026-12-24 (GitHub API). The trajectory row below is from 2026-07-25: commits resumed |
 | Trajectory | ~1.1k stars April 2026 to 10.3k July 2026 — but **no commits since 2026-07-11**. Stars are still climbing while the code has not moved for two weeks; do not read adoption as active development |
 
 Its SKILL.md mandates a 10-step workflow including a prose "CAD brief" (dims, units,
@@ -392,6 +409,7 @@ against the GitHub API and the repo's own README, not from search results.
 | Attribute | Value |
 |---|---|
 | Scale | 79 stars, 12 forks, Apache-2.0, Python. Created 2026-06-02, pushed 2026-07-24 — small but moving daily |
+| Re-read 2026-12-26 | 268 stars, 28 forks, release v0.8.5 on 2026-12-06, last push 2026-12-22 (GitHub API) |
 | Form | CLI **and** MCP server, "CAD CLI and MCP server for AI agents" |
 | Backend | **build123d default, CadQuery optional** — the same primary backend this plan chose |
 
@@ -424,14 +442,14 @@ version viewer, which is a cheaper regression UX than the manifest diff planned 
 
 ### 3.5 CAD MCP servers
 
-| Server | Stars | Note |
+| Server | Stars (GitHub API, 2026-12-26) | Note |
 |---|---|---|
-| [ahujasid/blender-mcp][blendermcp] | 23.1k | Most adopted CAD-adjacent MCP; mesh domain |
-| [neka-nat/freecad-mcp][freecadmcp] | ~1.4k | Document CRUD, code exec, FEM/CalculiX |
-| [quellant/openscad-mcp][openscadmcp] | 116 | FastMCP, 80%+ coverage |
-| [hedless/onshape-mcp][onshapemcp] | 109 | 45 tools, 471 tests |
-| [pzfreo/build123d-mcp][build123dmcp] | 31 | **Closest to our stack** — AST-sandboxed exec, render/measure/printability tools |
-| [daobataotie/CAD-MCP][cadmcp] | 451 | AutoCAD/GstarCAD/ZWCAD, Windows-only |
+| [ahujasid/mcp-for-blender][blendermcp] (was `blender-mcp`) | 41.6k | Most adopted CAD-adjacent MCP; mesh domain |
+| [neka-nat/freecad-mcp][freecadmcp] | 3.9k | Document CRUD, code exec, FEM/CalculiX |
+| [RobertCoop/openscad-mcp][openscadmcp] (was `quellant/openscad-mcp`) | 194 | FastMCP, 80%+ coverage |
+| [hedless/onshape-mcp][onshapemcp] | 183 | 45 tools, 471 tests |
+| [pzfreo/build123d-mcp][build123dmcp] | 216 | **Closest to our stack** — AST-sandboxed exec, render/measure/printability tools |
+| [daobataotie/CAD-MCP][cadmcp] | 818 | AutoCAD/GstarCAD/ZWCAD, Windows-only |
 
 No CAD servers exist in the official MCP servers repo — the ecosystem is entirely
 third-party — **except one, found 2026-09-10:** Autodesk itself shipped an official
@@ -449,6 +467,19 @@ same generation-only shape as everything else here.
 ([`vendor-ai.md`](vendor-ai.md), Siemens). One practitioner's [count][bdioui] (2026-12-12,
 96 engineering tools, not checked by us) lists 34 with an official server and 28 with
 community servers only.
+
+**Added 2026-12-26 — vendor and CAE agent tooling, kept in its own docs** (Rank: adjacent
+(low)). [`vendor-ai.md`](vendor-ai.md) now covers [Bentley](vendor-ai.md#bentley),
+[Nemetschek](vendor-ai.md#nemetschek-graphisoft-allplan-vectorworks-solibri) (Archicad,
+Allplan, Vectorworks, Solibri) and [Trimble](vendor-ai.md#trimble-sketchup-and-tekla)
+(SketchUp, Tekla), with Autodesk's Inventor MCP Server and PTC's Onshape agents. Not every
+product there has an MCP server (Solibri and Tekla do not), and that doc says which do.
+[`cae.md`](cae.md#5-agent-facing-simulation-tooling) §5 lists CAE MCP servers, community ones for
+CalculiX and OpenFOAM among them, and vendor servers for STAR-CCM+, SimScale and COMSOL; its
+[§2](cae.md#2-solver-feasibility--which-are-ci-viable) has Gmsh and CalculiX as the place to
+start if CAE is ever built. EPLAN, with two community MCP servers and no official one, is in
+[§3.2](landscape-adjacent.md#32-adjacent-projects). None of these entries describes an
+independent check of what the agent wrote, so the verdict below stands.
 
 The same sweep found **8+ independent community Fusion-MCP servers**, all generation/
 control-only (e.g. [frankhommers/autodesk-fusion-mcp][fusionmcp1],
@@ -482,19 +513,22 @@ there's no fixed acceptance contract, and any per-variant band would come from t
 model that made the variant. **Effect on the plan:** none. Relevant only if the owner has a
 Fusion model they would sweep and would review every variant's render.
 
-**Added 2026-09-19 — the same pattern recurring on Revit, not just Fusion.** Autodesk's own
-Revit 2026-2027 "what's new" blog (403'd on direct fetch, recovered via search + third-party
-corroboration — Hagerman, BARVEA, goto.archi — medium confidence, not directly fetched)
-reports Revit 2027 makes its **own MCP server publicly available** (six tool groups: model
-queries, sheets, rooms, schedules, exports, element ops). This is the second confirmed
-instance of Autodesk opening first-party MCP access across its product line, not a one-off.
+**Added 2026-09-19 — the same pattern recurring on Revit, not just Fusion.** Autodesk ships
+[Revit Public MCP Servers][revitmcp] (read 2026-12-26), a Technical Preview add-on for
+Revit 2027.2 or later, in three configurations. Of the [39 tools][revitmcptools], Read has 8
+and does not modify the model; Write adds changing element parameters, moving and rotating;
+Experimental has all, including deleting elements and creating views, sheets and schedules,
+but no wall or other building element. The fuller account is in [§3.2](landscape-adjacent.md#32-adjacent-projects). On 2026-09-19 this was the
+second confirmed instance of Autodesk opening first-party MCP access across its product line;
+Inventor, with its MCP Server in [`vendor-ai.md`](vendor-ai.md#autodesk), is a third product
+(Fusion alone has three servers there).
 
 Alongside it, a real community ecosystem exists, all generation/execution, not verification:
 
 | Project | What it does | Verification capability |
 |---|---|---|
 | `revit-mcp` / `revit-mcp-server` (multiple forks: 3d-mcp, ahmedovelyor-ai, GenproMM, Demolinator) | pyRevit-based MCP, 48 tools — design, editing, analysis, MEP, interop, documentation | Lists a `check_clashes` tool ("hard clashes between disciplines"). **Mechanism unconfirmed** — checked the README directly; it does not say whether this wraps Revit's own native Interference Check engine or is separate logic. Not verified either way |
-| Mira ([pirros.com](https://www.pirros.com/)) | Natural-language Revit automation (place walls, tag elements, set up sheets), trained on firm-specific workflows | None — generation/automation only. Notable: confirmed built on **Claude + MCP** (third confirmed instance of the Claude/MCP/Autodesk-product pattern, after Fusion's official connector and Revit 2027's native MCP) |
+| Mira ([pirros.com](https://www.pirros.com/)) | Natural-language Revit automation (place walls, tag elements, set up sheets), trained on firm-specific workflows | None — generation/automation only. Notable: confirmed built on **Claude + MCP** (third confirmed instance of the Claude/MCP/Autodesk-product pattern, after Fusion's official connector and Revit 2027's MCP servers) |
 | BIBIM ([SquareZero-Inc/bibim-revit](https://github.com/SquareZero-Inc/bibim-revit)) | Open-source, BYOK across 4 LLMs (Claude Sonnet 4.6/Opus 4.7, GPT-5.5, Gemini 3.1 Pro), natural-language → C# code for Revit/ArchiCAD | None on the *generated design* — but has a genuinely good safety pattern worth noting separately from the verification question: multi-step planner, dry-run mode, one-click rollback, confirmation before applying changes |
 | ArchiLabs ([archilabs.ai](https://archilabs.ai/sdk)) | Code-first Python SDK ("Studio Mode") mirroring every UI action; claims workflow checks beyond geometry clashes — computing derived metrics (Mechanical/Electrical Load Component) and generating compliance reports | **The one real exception found, still unconfirmed.** This is the most substantive verification-adjacent claim in the entire Revit ecosystem — but sourced from marketing-adjacent blog copy, not primary technical documentation. Whether the MLC/ELC computation is deterministic math over model data or LLM-estimated was not established. Flag for a follow-up technical-docs fetch before treating as settled — do not cite as a confirmed render+VLM-style analogue yet |
 
@@ -505,16 +539,20 @@ was found for Revit either — ArchiLabs is a genuine open question, not a count
 
 | System | Benchmark | ID |
 |---|---|---|
-| Claude computer use | OSWorld ~82.3% reported for Opus 4.7; vendor recommends sandboxed VM | [docs][ccu] |
-| OpenAI CUA / Operator | 38.1% OSWorld at launch; folded into ChatGPT agent Aug 2025 | [openai][cua] |
-| UI-TARS-2 | 47.5% OSWorld, 88.2% Online-Mind2Web; screenshot-only | [arXiv:2509.02544][uitars2] |
-| Agent S3 | 66% OSWorld, 72.6% with Behavior Best-of-N | [github][agents] |
-| OmniParser v2 | 39.5% ScreenSpot Pro grounding; pure-vision, no DOM | [github][omniparser] |
+| Claude computer use | No OSWorld figure on the docs page; the ~82.3% for Opus 4.7 this row gave is not there and is dropped. The page requires a sandboxed environment and advises a dedicated VM or container with minimal privileges | [docs][ccu] |
+| OpenAI CUA / Operator | 38.1% OSWorld at launch (page dated 2025-01-23). Its move into ChatGPT agent (Aug 2025) is not on this page and was not re-checked | [openai][cua] |
+| UI-TARS-2 | 47.5% OSWorld, 88.2% Online-Mind2Web (abstract, v2 of 2025-09-05) | [arXiv:2509.02544][uitars2] |
+| Agent S3 | 66% OSWorld, 72.6% with Behavior Best-of-N. The repo's newest agent, Agent S4, reports 21.3% on OSWorld V2 with Qwen3.8-27B (2026-10-20), a different benchmark | [github][agents] |
+| OmniParser v2 | 39.5% ScreenSpot Pro grounding (2025-01); pure vision | [github][omniparser] |
+
+**Re-read 2026-12-27** at each source above. None of the five pages read mentions CAD software.
 
 **Gap confirmed:** no mature publicly documented screenshot-vision agent drives FreeCAD,
 Fusion or SolidWorks GUIs. Commercial CAD AI uses native API/macro hooks. This is why the GUI leg, if ever built,
 would target to *browser*-based CAD via DOM selectors, which removes the pixel-guessing
-failure mode entirely. The GUI leg is deferred outright — plan §5.
+failure mode entirely. The GUI leg is deferred outright — plan §5. CLI-Anything
+([§3.2](landscape-adjacent.md#32-adjacent-projects), 2026-12-27) ships a FreeCAD command
+line for agents, per its README: another route through the app's code, not its screen.
 
 ### 3.7 BIM — three regimes; IFC adopted behind a data gate
 
@@ -577,13 +615,13 @@ and stated in the PR.
 | [arXiv:2412.19663][cadgpt] | CAD-GPT — spatial-reasoning-enhanced MLLM |
 | [arXiv:2105.09492][deepcad] | DeepCAD — foundational dataset |
 | [arXiv:2411.04954][cadmllm] | CAD-MLLM — multimodal to CAD |
-| [earthtojake/text-to-cad][texttocad] | Closest existing project — 8.6k-star build123d agent-skill package |
+| [earthtojake/text-to-cad][texttocad] | Closest existing project — build123d agent-skill package (figures in §3.3) |
 | [HN discussion][hn] | User-reported geometry failures (gusset/hole overlap); author confirms benchmarks unfinished |
 | [zoo.dev][zoo] | Most mature commercial text-to-CAD |
 | [cad-agent][cadagent] | build123d + MCP render self-correction |
 | [openscad-agent][openscadagent] | Claude-Code generate/render/correct + manifold check |
 | [build123d-mcp][build123dmcp] | Closest MCP to our stack |
-| [UI-TARS-2][uitars2] | 47.5% OSWorld, screenshot-only |
+| [UI-TARS-2][uitars2] | 47.5% OSWorld |
 | [Claude computer use][ccu] | Vendor docs, sandboxing guidance |
 | [microsoft/CADFusion][cadfusion] | ICML 2025 — LLaMA3 + visual-feedback text-to-CAD |
 | [CAD-Judge][cadjudge] | Fine-tuned model for grading/verifying text-to-CAD (verification-side) |
@@ -647,12 +685,14 @@ and stated in the PR.
 [zoo]: https://zoo.dev
 [cadagent]: https://github.com/Svetlana-DAO-LLC/cad-agent
 [openscadagent]: https://github.com/iancanderson/openscad-agent
-[blendermcp]: https://github.com/ahujasid/blender-mcp
+[blendermcp]: https://github.com/ahujasid/mcp-for-blender
 [freecadmcp]: https://github.com/neka-nat/freecad-mcp
-[openscadmcp]: https://github.com/quellant/openscad-mcp
+[openscadmcp]: https://github.com/RobertCoop/openscad-mcp
 [onshapemcp]: https://github.com/hedless/onshape-mcp
 [build123dmcp]: https://github.com/pzfreo/build123d-mcp
 [cadmcp]: https://github.com/daobataotie/CAD-MCP
+[revitmcp]: https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-RevitMcp/files/ADSKMCP_RevitMcp_revit_mcp_server_html.html
+[revitmcptools]: https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-RevitMcp/files/revitmcp_tools.html
 [bdioui]: https://www.linkedin.com/posts/hanenbdioui_mcp-modelcontextprotocol-aiinengineering-ugcPost-7537495555036487681-h3Un/
 [ccu]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 [cua]: https://openai.com/index/computer-using-agent/

@@ -2,8 +2,8 @@
 title: Landscape — adjacent projects (§3.2)
 purpose: Section 3.2 of landscape.md, split out of it on 2026-11-24 so the hub stays navigable
 created: 2026-11-24
-updated: 2026-12-18
-validated_links: 2026-11-15
+updated: 2026-12-27
+validated_links: 2026-12-26
 status: reference — dated, not needed to build
 ---
 
@@ -49,6 +49,8 @@ sweeps up to 2026-07-25; no full sweep has run since, and whether that channel l
 own checks this way was not checked. *Later the same day:* matchline (§3.2) blocks a publish
 on a check it could not run, the same idea as `SKIP`, never `PASS`, built independently. What is
 left unmatched is labelling passing checks necessary, not sufficient.
+*Scoped 2026-12-26:* two skills in the 2026-12-26 re-sweep below state close versions of that
+too.
 
 Note the population splits cleanly into render-only skills and check-only skills, with
 `agentcad` and `cad-skill` the only two doing both. That combination — not the checks, not
@@ -428,6 +430,50 @@ a file an LLM can edit tells us nothing about whether the design is correct. It 
 for this project: the PCB track is "Not started: no trigger yet", and a post is not a trigger,
 because the owner decides. Rank: adjacent (low).
 
+**Added 2026-12-24 (owner lead) — EPLAN: electrical and panel CAE, its file formats and what
+an agent can reach.** The owner asked about EPLAN's download and app pages, about similar tools
+and open or reverse-engineered alternatives, whether the files are text or binary, and which
+interfaces (API, MCP, CLI) exist. Each point below was read at source on 2026-12-24 unless it
+says otherwise.
+
+- **The pages.** The [software-downloads page][eplandl] lists licensed products (Electric P8,
+  Preplanning, Pro Panel, Smart Production, Cable proD, Harness proD) and says chargeable
+  downloads need a licence. Its download sign-in goes to downloads.eplan.com, and it links
+  apps.eplan.com as the Eplan Cloud login and Apps Dashboard. We read no more of those two
+  pages than their headings. [eView Free][eviewfree] views uploaded project
+  backups in a browser.
+- **Text or binary.** We found no published spec for EPLAN's native project files. The
+  [project export][eplanexport] (version 2.9 help) writes an `.epj` XML file that the help says
+  can be edited in an external tool and imported again, so text access runs through a licensed
+  EPLAN on both ends. The help page we read describes [AutomationML][eplanaml], a vendor-neutral
+  XML format, for PLC data exchange.
+- **CLI and API.** The [command line][eplancli] (2026 help) runs an action, can suppress
+  dialogs (`/Quiet`) and close EPLAN afterwards (`/Auto`), and can set the port of the gRPC
+  server used for API remoting (`/EplanServerPort`). The [scripts page][eplanscripts] (2.9
+  help, dated 2020) says scripts run without an API licence, while referencing extra
+  assemblies needs the EPLAN API Extension licence. The [Eplan Copilot page][eplancopilot]
+  describes natural-language tasks inside the platform, names no API or MCP, and lists
+  automated actions as future work.
+- **MCP.** We found no official EPLAN MCP server. Two community servers (both MIT) drive a
+  running EPLAN install: [Canary-ECAD/eplan-mcp][canaryeplan], whose README points LLM readers to
+  a separate file (we did not follow it), and [asckye/eplan-mcp][asckyeeplan], which needs
+  Windows, EPLAN 2026, an API Extension licence and unsigned add-ins. None was tried by us.
+- **Open source.** [QElectroTech][qetrepo] (GPL-2.0) saves projects as `.qet` XML. Its main
+  branch, newer than release 0.100 (2026-01-25), adds a stdio [MCP server][qetmcp] with headless
+  export and with design-rule and layout checks (the checks need QElectroTech's scripting
+  switched on), and an [EPLAN import][qetimport] that reads `.zw1` project archives and `.epdz`
+  export archives. Neither is in release 0.100, and neither was tried by us.
+- **Similar commercial tools,** named by our search and not assessed: Zuken E3.series, WSCAD,
+  Siemens Capital.
+
+**Our reading:** none of this is mechanical CAD, so nothing changes for this project. If
+electrical schematics ever come into scope, QElectroTech is the candidate: its files are text,
+and, once the unreleased MCP server ships and we have tried it, its headless export could feed
+the render gate. Its checks would be preflight only, because they test drawing rules, not
+whether the circuit is right. Its MCP README argues for reading the file over judging a
+screenshot; our render gate is for a human, not a model, so the two don't conflict.
+Rank: adjacent (low).
+
 **Added 2026-11-12 — [BenchCAD 2.0][benchcad2], a benchmark for exactly this question,
 scored differently.** Verified directly against its two GitHub repos — the scoring harness
 [BenchCAD-org/benchcad-2-main][benchcad2] and the data pipeline [BenchCAD-org/benchcad-2][benchcad2data]
@@ -666,8 +712,15 @@ describes it as a simulation without load calculations or duct sizing. It claims
 
 The post's evidence is a 28-second video. It links no model file, clash export or checking
 method, so every count is the account's own. A post it quotes (2026-08-01) says Revit
-2027's MCP server is read-only. That was not checked against Autodesk's documentation, and it
-would conflict with the "element ops" tool group reported in §3.5.
+2027's MCP server is read-only. Autodesk's help, read 2026-12-26, describes three server
+configurations, and only one of them is read-only. The [Revit Public MCP Servers][revitmcp] are
+a Technical Preview for Revit 2027.2 or later: Read does not modify the model, Write and
+Experimental can. The
+[tool table][revitmcptools] lists 8 tools for Read. Write adds 3 (change element parameters,
+move, rotate). Experimental has all 39, including deleting elements and creating views, sheets
+and schedules; none of them creates a wall or other building element. Revit 2027's own [help page][revit27]
+describes querying the model, retrieving element properties, navigating to views and elements,
+and automating common tasks with the supported tools. §3.5 has the server's entry.
 
 Our reading: as the post describes it, the review pass is the same model checking its own
 work, which plan §3.1 calls
@@ -726,6 +779,74 @@ own.
   and a design walk-through across several tools; the posts describe no checking method. The
   videos themselves weren't watched.
 
+**Added 2026-12-26: marketplace re-sweep, agent skills that check geometry.** All ranked
+adjacent (low). Nothing was installed or run, and results quoted are the authors' own.
+
+- **[agent-cad-skill][acikyol]** (Rank: adjacent (low); MIT, created 2026-11-19, last push
+  2026-12-14, 0 stars read 2026-12-26). A CadQuery skill that checks solid validity, collisions
+  and clearances, checks that the STL is watertight, and renders. Its build script never reports
+  an overall pass: the result is `FAIL` or `NOT_VERIFIED`, and missing checks or clearances are
+  `NOT_VERIFIED`. A separate numeric status can read `PASS`, which the authors say is not a
+  design approval ([its semantics][acikyolverify]).
+- **[cad-agent by A-G0D][ag0d]** (Rank: adjacent (low); MIT, created 2026-11-25, last push
+  2026-12-12, 0 stars read 2026-12-26; not the `cad-agent` in the table above). Measures the
+  built solid against a spec (size, holes, volume) and marks each check pass, warn, fail or
+  unchecked. Its [verifier][ag0dverify] says the same model writes the spec and the code, so a
+  pass means the solid is what the model said, not that the request was understood. It lists
+  what it does not cover.
+- **[agentcad by AryaVora621][vora]** (Rank: adjacent (low); PolyForm Noncommercial, created
+  2026-11-07, last push 2026-11-08, 0 stars read 2026-12-26; not the `agentcad` in the table
+  above). A skill and MCP server with gates for watertightness, wall thickness, overhang and
+  interference, each with the measured number and limit. A disabled wall-thickness gate is
+  reported as `SKIP`. The licence rules out reuse of its code here.
+- **[nurb][nurb]** (Rank: adjacent (low); FSL-1.1-MIT, created 2026-07-25, last push 2026-12-25,
+  742 stars read 2026-12-26; also listed on the `skills` registry). A design app driven by the
+  user's AI. Its [checks][nurbchecks] cover open meshes, thin walls, overhangs, sealed cavities
+  and moving joints. Design findings don't block anything; a cutting file that doesn't match
+  the design is withheld with the reason. The page says a clean result means no problem was
+  found, and that the wall check samples points and can miss a pinch between them.
+
+**Our reading:** the first two come close to the one thing §12 item 7 of the plan still
+counted as unmatched after matchline: not letting a passing check read as proof. One never
+reports an overall pass, the other says what a pass does not mean. **Effect on the plan:** no
+decision changes; the honesty rules stay.
+
+**Sweep record, 2026-12-26.** Three of the four entries came from GitHub repository and web
+search leads; `nurb` also shows on the `skills` registry.
+
+- **Searched, read:** the `skills` registry ([skills.sh][skillssh]; `cad`, `stl`, `bim`,
+  `fea`), [ClawHub][clawhub] (`cad`) and `explainx.ai` (`cad`). The `fea` results held no CAE
+  skill, and the `explainx.ai` results read no CAD skill that was new. Not every hit was
+  opened.
+- **Page read, search not confirmed:** `claudemarketplaces.com`, `claudeskills.info`.
+- **Not read at source, so nothing is concluded:** `lobehub.com/skills`, `skillsmp.com`,
+  `mcpmarket.com`, `cursor.directory`, Product Hunt.
+- **Not re-swept:** NVIDIA `skills`, awesome-list aggregators.
+
+**Added 2026-12-27: two leads from ai-agents-research, agent tools that reach into Blender
+and FreeCAD.** Both ranked adjacent (low). Nothing was installed or run, and figures are the
+authors' own.
+
+- **[blender-anything][blenderany]** (Rank: adjacent (low); MIT, created 2026-12-16, last push
+  2026-12-26, 2,503 stars read 2026-12-27). A Claude Code plugin and agent skill that rebuild a
+  real place in Blender from a phone video. Per its README, the output labels each object
+  as measured, estimated or guessed, and gives an error where it has one. Scale comes from
+  one known size, such as a floor tile, a brick or a door height, or from a LiDAR scan;
+  without either, sizes are only relative. The author says only Claude Code has been tried.
+- **[CLI-Anything][clianything]** (Rank: adjacent (low); Apache-2.0, created 2026-03-08, last
+  push 2026-11-20, 76,037 stars read 2026-12-27, latest release v0.4.0 of 2026-06-25).
+  Generates command-line tools for existing apps so that agents can drive them. Its README
+  lists a FreeCAD CLI with 258 commands and a Blender harness; LibreCAD and KiCad appear
+  only as example targets.
+  ai-agents-research's [analysis][aarcli] says to monitor it, not adopt it.
+
+**Our reading:** blender-anything's labels are close to our rule that a size nobody checked is
+not reported as checked (`SKIP`, never `PASS`). Tagging each report value as measured from the
+geometry or taken from the brief is an idea only, untested and not planned. CLI-Anything is
+another code route into FreeCAD, which fits [§3.6](landscape.md#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg):
+CAD automation goes through the app's code, not its screen. **Effect on the plan:** no
+decision changes.
+
 [cadassistant]: https://arxiv.org/abs/2412.13810
 [zoo]: https://zoo.dev
 [adam]: https://github.com/Adam-CAD/CADAM
@@ -742,7 +863,7 @@ own.
 [mfrender]: https://github.com/mfranzon/render
 [mitsuhiko]: https://github.com/mitsuhiko/agent-stuff
 [printskill]: https://github.com/EdwinjJ1/3d-print-skill
-[blendermcp]: https://github.com/ahujasid/blender-mcp
+[blendermcp]: https://github.com/ahujasid/mcp-for-blender
 [cadfusion]: https://github.com/microsoft/CADFusion
 [cadjudge]: https://arxiv.org/abs/2508.04002
 [autobrep]: https://arxiv.org/abs/2512.03018
@@ -827,3 +948,30 @@ own.
 [kicadsexpr]: https://dev-docs.kicad.org/en/file-formats/sexpr-intro/index.html
 [altiumsave]: https://www.altium.com/documentation/altium-designer/saving-projects-documents
 [altiumagentic]: https://www.altium.com/documentation/altium-365/requirements-portal/agentic-requirements-engineering
+[eplandl]: https://www.eplan.com/us-en/services/software-downloads/
+[eviewfree]: https://www.eplan.com/int/en/support/eview-free.html
+[eplanexport]: https://eplan.help/en-us/Infoportal/Content/Plattform/2.9/Content/htm/projects_h_exportieren.htm
+[eplanaml]: https://www.eplan.help/en-us/Infoportal/Content/Plattform/2023/Content/htm/plcgui_k_amlbusdatenaustausch.htm
+[eplancli]: https://www.eplan.help/en-US/Infoportal/content/api/2026/Command%20line%20parameters.html
+[eplanscripts]: https://www.eplan.help/en-us/Infoportal/Content/api/2.9/Scripts.html
+[eplancopilot]: https://www.eplan.com/us-en/products/innovations/eplan-copilot/
+[canaryeplan]: https://github.com/Canary-ECAD/eplan-mcp
+[asckyeeplan]: https://github.com/asckye/eplan-mcp
+[qetrepo]: https://github.com/qelectrotech/qelectrotech-source-mirror
+[qetmcp]: https://github.com/qelectrotech/qelectrotech-source-mirror/blob/master/misc/qet-mcp/README.md
+[qetimport]: https://github.com/qelectrotech/qelectrotech-source-mirror/blob/master/tools/eplan_import/README.md
+[revitmcp]: https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-RevitMcp/files/ADSKMCP_RevitMcp_revit_mcp_server_html.html
+[revitmcptools]: https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-RevitMcp/files/revitmcp_tools.html
+[revit27]: https://help.autodesk.com/cloudhelp/2027/ENU/Revit-GetStarted/files/GUID-80B05F4F-1642-46BD-ACED-699D3125AEB9.htm
+[acikyol]: https://github.com/acikyol/agent-cad-skill
+[acikyolverify]: https://github.com/acikyol/agent-cad-skill/blob/main/docs/verification.md
+[ag0d]: https://github.com/A-G0D/cad-agent
+[ag0dverify]: https://github.com/A-G0D/cad-agent/blob/main/verify.py
+[vora]: https://github.com/AryaVora621/agentcad
+[nurb]: https://github.com/shpigford/nurb
+[nurbchecks]: https://github.com/shpigford/nurb/blob/main/docs/checks.md
+[skillssh]: https://skills.sh
+[blenderany]: https://github.com/TiElixir/blender-anything
+[clianything]: https://github.com/HKUDS/CLI-Anything
+[aarcli]: https://github.com/qte77/ai-agents-research/blob/main/docs/cc-native/agents-skills/CC-cli-anything-analysis.md
+[clawhub]: https://clawhub.ai

@@ -1,5 +1,6 @@
 {
   "mesh": "../so101-biolab-automation/hardware/stl/labware/tip_rack_holder.stl",
+  "mesh_sha256": "68e97a2137d168dd2aaa7232adf16093e6486a44e563d2a161e3b3be06582cc6",
   "verdict": "review",
   "label": "Green is necessary, not sufficient: these checks cannot see local defects. Look at the render and decide.",
   "checks": [

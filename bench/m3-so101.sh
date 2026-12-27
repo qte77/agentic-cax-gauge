@@ -33,7 +33,7 @@ for p in json.load(open(sys.argv[1])):
 			printf '%s\t%s\t%s\t%s\t%s\n' "$name" "$status" "no-stl" "$stl" "$cad" >> "$list"
 			continue
 		fi
-		args=(check "$mesh" --out "$out_root/$name")
+		args=(check "$mesh" --orbit --out "$out_root/$name")
 		[ -n "$cad" ] && [ -f "$so101/src/hardware/$cad" ] && args+=(--source "$so101/src/hardware/$cad")
 		echo "== $name"
 		rc=0; uv run caxgauge "${args[@]}" < /dev/null || rc=$?

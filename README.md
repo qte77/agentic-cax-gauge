@@ -6,14 +6,17 @@
 > broken," never "correct."**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/status-M2%20closed%2C%20M3%20next-blue.svg)](docs/plans/001-v0.md)
+[![Status](https://img.shields.io/badge/status-M3%20review%20done%2C%20views%20built-blue.svg)](docs/plans/001-v0.md)
 ![Version](https://img.shields.io/badge/version-0.3.0-blue.svg)
 
 **Status:** M2 closed — `caxgauge check` runs preflight, a browser load check and a
 four-view render, and writes a review report. Its first real review (the so101 pipette mount:
 every check green, four design defects found by the human) is the gate working as designed.
-M3 (adoption) has started: every so101 part with an exported STL now has a report, awaiting
-the human's per-part review. **[Sample reports](https://qte77.github.io/agentic-cax-gauge/)** —
+The M3 review is done: the human's answers are recorded for all 16 so101 parts with an
+exported STL (one not checked, four unsure), and the render stays the primary gate. Two optional views now sit beside the renders when asked for: the
+design's claimed features (`--intent`) and a cut through the part (`--section`,
+[plan 007](docs/plans/007-views.md)). Wiring a
+consumer repo waits until there is one. **[Sample reports](https://qte77.github.io/agentic-cax-gauge/)** —
 two fixtures, the silent-fusion defect, the so101 parts, and the benchmark pilot. Start here: [`docs/README.md`](docs/README.md), the map of what to
 read and in what order.
 
@@ -39,7 +42,7 @@ regenerations), CAD-backend dispatch, generation, slicer printability, and CAE.
 
 ## How
 
-v0 takes an **exported mesh**, not a build script — the consumer repos already export STL,
+v0 takes an **exported mesh**, not a build script — the so101 and i3mega repos already export STL,
 so the gauge reaches a real user without owning generation or CAD backends:
 
 ```text
@@ -55,8 +58,10 @@ report: reports/part/report.html
 | `--envelope X,Y,Z` | Max extents; without it the bbox check is `SKIP` |
 | `--volume-band MIN,MAX` | Two-sided volume band (mm³); without it the volume check is `SKIP` |
 | `--source FILE` | The part's design script (e.g. the build123d `.py`), shown escaped beside the renders so the reviewer compares intent with result; not a check, never changes the verdict |
-| `--out DIR` | Report directory (default `reports/<stem>`): `report.html`, `report.json` (with the mesh's `mesh_sha256`, a file identity only), one PNG per view; with `--orbit` also `viewer/` and `mesh.stl` |
-| `--orbit` | Embed an interactive orbit beside the four views, labelled as an aid (no verdict, no check results; the PNGs stay what a human decides from). Copies the 2.1 MB viewer and the mesh into `--out`, so it is off by default. It needs the report served over HTTP; opened from `file://` the report shows the PNGs only and says so. `make site` passes it |
+| `--intent FILE` | A JSON list of the features the design claims the part has (`{"features": [{"name": …, "kind": …, "where": …, "size": …, "note": …}]}`, only `name` required, all strings), shown as a table captioned "Claimed by the design, not checked"; never changes the verdict. A malformed file is a usage error |
+| `--section AXIS[@OFFSET]` | One more image: the part cut by one plane across `x`, `y` or `z`, at `OFFSET` mm (default: the bounding-box centre); an aid, not a check ([details](src/caxgauge/viewer/README.md)). A malformed value is a usage error. An offset outside the part fails the render, and goes unnoticed when nothing renders |
+| `--out DIR` | Report directory (default `reports/<stem>`): `report.html`, `report.json` (with the mesh's `mesh_sha256`, a file identity only), one PNG per view (and one for `--section`); with `--orbit` also `viewer/` and `mesh.stl` |
+| `--orbit` | Embed an interactive orbit beside the views, labelled as an aid (no verdict, no check results; the PNGs stay what a human decides from). Copies the 2.1 MB viewer and the mesh into `--out`, so it is off by default. It needs the report served over HTTP; opened from `file://` the report shows the PNGs only and says so. `make site` passes it |
 | `--no-render` | Skip the browser load check and the render (the report says so loudly; the verdict is `preflight-only`) |
 
 The verdict is `fail` (exit 1) if any check failed, otherwise `review` (exit 0) — a human
@@ -89,10 +94,11 @@ v0 is three milestones, each independently shippable, plus one data-gated BIM mi
 |---|---|---|
 | **M1** | Scaffold | `make validate` passes green on an empty package |
 | **M2** | The honest gate | A human looks at a real part's render + verdict and decides |
-| **M3** | Adoption | A consumer repo runs the gauge on its real parts |
+| **M3** | Adoption | The so101 parts are reviewed (done 2026-12-24); wiring a consumer repo waits until one exists |
 | **MB** | BIM preflight (IFC) — dormant until a BIM user's data lands | The gauge checks a real IFC model (schema, IDS, clash, per-element mesh) and a human decides |
 
-After that, nothing starts without a stated trigger: a regression spec when a real part is
+The two optional views M3 chose, the design's claimed features and a cut through the
+part ([plan 007](docs/plans/007-views.md)), are built. Now nothing starts without a stated trigger: a regression spec when a real part is
 regenerated against a kernel bump, backend dispatch only if exported STLs prove
 insufficient, and the deferred items above when someone is actually blocked. That list is
 the whole outlook — there is no backlog hiding elsewhere.
@@ -110,7 +116,7 @@ design too are in [`docs/plans/001-v0.md`](docs/plans/001-v0.md) §3.1.
 ## Refs
 
 - [Docs map](docs/README.md) · [v0 plan](docs/plans/001-v0.md) · [landscape + evidence](docs/reference/landscape.md)
-- First consumers: [so101-biolab-automation](https://github.com/qte77/so101-biolab-automation) · [i3mega-pipettebot](https://github.com/qte77/i3mega-pipettebot)
+- Intended first consumers (both archived): [so101-biolab-automation](https://github.com/qte77/so101-biolab-automation) · [i3mega-pipettebot](https://github.com/qte77/i3mega-pipettebot)
 - Substrate: [polyfetch-scrape](https://github.com/qte77/polyfetch-scrape) (render/browser) · [vlm-toolkit](https://github.com/qte77/vlm-toolkit) (VLM)
 
 ## License

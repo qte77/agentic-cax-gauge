@@ -29,6 +29,7 @@ Then open `http://127.0.0.1:<port>/viewer/index.html?mesh=...`. Both `localhost`
 | `view` | no | `iso` | Camera preset: `front`, `iso`, `top`, `right`. Any other value is a failure (§ below). |
 | `w` | no | `800` | Canvas width in px. |
 | `h` | no | `600` | Canvas height in px. |
+| `section` | no | off | `<axis>[@<offset>]`, `axis` one of `x`, `y`, `z`; cuts the part with one plane (below). |
 | `orbit` | no | off | `1` turns on the interactive orbit for a human (below). `view` sets the start camera; `w`/`h` are ignored, the canvas fills the window. |
 
 ## Camera presets
@@ -52,6 +53,41 @@ isometric. Until 2026-10-11 the presets used three.js's Y-up, which swapped `top
 now pins the orientation by measuring each view's aspect ratio on a 20×15×10 box (it cannot
 detect a mirrored view). Machine-frame vs. CAD-frame `+Y` remains a consumer-repo concern
 (plan Handoff → Traps).
+
+## Section view (`?section=`)
+
+One plane through the part, so an internal feature can be seen. An aid for the human, never a
+check. `offset` is in mm in model coordinates; without it the plane goes through the
+bounding-box centre. The half nearer the camera is removed, and the axis picks the camera
+(a `view` in the URL does not change the camera, but it must still be a known preset name, or
+absent):
+
+| `section` | Camera preset | Keeps |
+|---|---|---|
+| `x@o` | `right` | x <= o |
+| `y@o` | `front` | y >= o |
+| `z@o` | `top` | z <= o |
+
+The framing is that of the uncut preset (the full bounding box), so the two line up, and the
+label gains a line naming the cut (`section x @ 12.5 mm`). The page fails (`data-state="error"`)
+on any other axis, on an offset that is not a number, is outside the mesh's bounding box on
+that axis, lies on it or within two nudges of it, and on `section` together with `orbit=1`.
+A part thinner than four nudges on the cut's axis (2e-4 of the bounding-box diagonal, about
+0.28 mm for a 1 m square sheet) therefore fails even at its centre.
+
+The plane is clipped one nudge (1e-4 of the bounding-box radius) inside the kept half, so a
+face lying on the offset is removed whole instead of speckling; the label keeps the asked
+offset. The two-nudge margin keeps the clipped plane inside the part, and also catches a
+typed side value that STL's float32 storage rounds to just inside.
+
+The cut face is drawn in one flat orange: a second, unlit mesh shows only back faces. Read it
+with these limits:
+
+- The cap reads true only when the mesh is closed with consistent winding, so only when the
+  `watertight` check passes. A hole or a flipped face gives orange where there is no material,
+  or none where there is.
+- Feature edges on the far side of the cut solid can show as lines across the cap. Such a line
+  is not a boundary or a gap in the cut face.
 
 ## Orbit mode (`?orbit=1`)
 
@@ -98,6 +134,7 @@ integration). The page gives you two signals:
 | Uncaught page exception (`page.on("pageerror")` / `console_errors`) | none | fires in Chromium; **not reliably observed through polyfetch in testing — see caveat below** |
 
 On **any** load failure — missing `mesh` param, unknown `view` value, invalid canvas size,
+a `section` the page rejects (§Section view),
 `fetch()` rejection, non-2xx response, an STL that fails to parse, or a parsed geometry with
 zero vertices or a non-finite bounding box — `index.html` sets
 `document.body.dataset.state = "error"`, then throws from inside a `setTimeout` callback (not

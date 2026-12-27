@@ -31,12 +31,20 @@ class ServedViewer:
 
     base: str
 
-    def page_url(self, view: str, *, width: int = 800, height: int = 600) -> str:
-        """URL of the viewer page for one camera preset (contract: `viewer/README.md`)."""
-        query = urllib.parse.urlencode(
-            {"mesh": f"{self.base}/mesh.stl", "view": view, "w": width, "h": height}
-        )
-        return f"{self.base}/viewer/index.html?{query}"
+    def page_url(
+        self, view: str | None, *, width: int = 800, height: int = 600, section: str | None = None
+    ) -> str:
+        """URL of the viewer page for one camera preset (contract: `viewer/README.md`).
+
+        With `section` (`<axis>[@<offset>]`) pass `view=None`: the axis picks the camera.
+        """
+        params: dict[str, str | int] = {"mesh": f"{self.base}/mesh.stl"}
+        if view is not None:
+            params["view"] = view
+        params.update(w=width, h=height)
+        if section is not None:
+            params["section"] = section
+        return f"{self.base}/viewer/index.html?{urllib.parse.urlencode(params)}"
 
 
 class _QuietHandler(SimpleHTTPRequestHandler):
