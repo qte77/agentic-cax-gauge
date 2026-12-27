@@ -67,6 +67,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   a passing check is not proof; no decision changes. `make graph` leaves `site/graph/`
   unchanged.
 
+- **Landscape refresh: GUI automation re-read, two adjacent leads (owner, 2026-12-27).**
+  `docs/reference/landscape.md` §3.6 was re-read at each source. The Claude computer-use row
+  loses its OSWorld figure, which the cited page doesn't give. The OpenAI row marks its
+  ChatGPT agent date as not re-checked. Agent S3's row notes the repo's newer Agent S4, and
+  the index rows carry the re-read date. `landscape-adjacent.md` §3.2 adds blender-anything
+  and CLI-Anything, both adjacent (low), as leads from ai-agents-research. No plan decision
+  changes.
+
 - **Allplan corrected, and a link to the agent-integration table (owner, 2026-12-27).**
   `docs/reference/vendor-ai.md` said Allplan's AI Center help lists two MCP servers; read
   again on 2026-12-27, the page lists one, Workflow Builder, under its MCP Servers heading,

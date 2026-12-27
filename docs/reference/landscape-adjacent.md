@@ -2,7 +2,7 @@
 title: Landscape — adjacent projects (§3.2)
 purpose: Section 3.2 of landscape.md, split out of it on 2026-11-24 so the hub stays navigable
 created: 2026-11-24
-updated: 2026-12-26
+updated: 2026-12-27
 validated_links: 2026-12-26
 status: reference — dated, not needed to build
 ---
@@ -823,6 +823,29 @@ search leads; `nurb` also shows on the `skills` registry.
   `mcpmarket.com`, `cursor.directory`, Product Hunt.
 - **Not re-swept:** NVIDIA `skills`, awesome-list aggregators.
 
+**Added 2026-12-27: two leads from ai-agents-research, agent tools that reach into Blender
+and FreeCAD.** Both ranked adjacent (low). Nothing was installed or run, and figures are the
+authors' own.
+
+- **[blender-anything][blenderany]** (Rank: adjacent (low); MIT, created 2026-12-16, last push
+  2026-12-26, 2,503 stars read 2026-12-27). A Claude Code plugin and agent skill that rebuild a
+  real place in Blender from a phone video. Its README lists every object as measured,
+  estimated or guessed, with an error in centimetres where there is one. Scale comes from one
+  known size, such as a floor tile, a brick or a door height, or from a LiDAR scan; without
+  one, sizes are only relative. The author says only Claude Code has been tried.
+- **[CLI-Anything][clianything]** (Rank: adjacent (low); Apache-2.0, created 2026-03-08, last
+  push 2026-11-20, 76,037 stars read 2026-12-27, latest release v0.4.0 of 2026-06-25).
+  Generates command-line tools for existing apps so that agents can drive them. Its README
+  lists a FreeCAD CLI with 258 commands, LibreCAD and KiCad, and a Blender harness.
+  ai-agents-research's [analysis][aarcli] says to monitor it, not adopt it.
+
+**Our reading:** blender-anything's labels are close to our rule that a size nobody checked is
+not reported as checked (`SKIP`, never `PASS`). Tagging each report value as measured from the
+geometry or taken from the brief is an idea only, untested and not planned. CLI-Anything is
+another code route into FreeCAD, which fits [§3.6](landscape.md#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg):
+CAD automation goes through the app's code, not its screen. **Effect on the plan:** no
+decision changes.
+
 [cadassistant]: https://arxiv.org/abs/2412.13810
 [zoo]: https://zoo.dev
 [adam]: https://github.com/Adam-CAD/CADAM
@@ -947,4 +970,7 @@ search leads; `nurb` also shows on the `skills` registry.
 [nurb]: https://github.com/shpigford/nurb
 [nurbchecks]: https://github.com/shpigford/nurb/blob/main/docs/checks.md
 [skillssh]: https://skills.sh
+[blenderany]: https://github.com/TiElixir/blender-anything
+[clianything]: https://github.com/HKUDS/CLI-Anything
+[aarcli]: https://github.com/qte77/ai-agents-research/blob/main/docs/cc-native/agents-skills/CC-cli-anything-analysis.md
 [clawhub]: https://clawhub.ai
