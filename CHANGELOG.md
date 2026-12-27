@@ -71,8 +71,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   2026-12-27).** `docs/reference/landscape-bim.md` re-checks Moving Atoms at source (team
   review behind the AI, one published accuracy figure, page counts that disagree, no
   independent test) and adds S2Bench, ClearEdge3D Verity and FormFaber. It updates the
-  world-model note (still no CAD or BIM checking use found; no longer only robotics) and adds
-  a Gaussian-splatting line linking the ai-agents-research hub. Index rows and three glossary
+  world-model note (still no CAD or BIM checking use found; no longer only robotics; links the
+  ai-agents-research hub's survey) and adds a Gaussian-splatting line. Index rows and three glossary
   terms are added. Everything ranks adjacent (low); no plan decision changes.
 
 - **Landscape refresh: GUI automation re-read, two adjacent leads (owner, 2026-12-27).**

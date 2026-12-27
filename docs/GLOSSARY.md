@@ -96,9 +96,9 @@ document disagree, the document is right and this list needs fixing.
   existing site. Outside this repo's scope; tracked as landscape only
   ([BIM landscape](reference/landscape-bim.md)).
 - **LOA** — Level of Accuracy, the USIBD specification that grades how closely a scan, or a
-  model built from it, matches the site; vendors quote LOA20 to LOA40
+  model built from it, matches the site; the scan-to-BIM vendors in the BIM landscape quote LOA20 to LOA40
   ([BIM landscape](reference/landscape-bim.md)).
 - **Gaussian splatting** — a scene representation built from photos or video, made for how
-  a scene looks, not for measured geometry ([BIM landscape](reference/landscape-bim.md)).
+  a scene looks; no replacement for surveying where millimetre accuracy is required ([BIM landscape](reference/landscape-bim.md)).
 - **STL** — a triangle-mesh file format. The gauge's CAD input: an exported mesh, Z-up, in mm,
   not a build script ([README](../README.md#how)).
