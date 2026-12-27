@@ -2,7 +2,7 @@
 title: Landscape — BIM (§3.7)
 purpose: Section 3.7 of landscape.md, split out of it on 2026-11-24 so the hub stays navigable
 created: 2026-11-24
-updated: 2026-12-26
+updated: 2026-12-27
 validated_links: 2026-12-26
 status: reference — dated, not needed to build
 ---
@@ -133,6 +133,19 @@ cross-check is not wired.
   describes a model that generates new views of a scene one frame at a time. It reports wins
   on view-synthesis and reconstruction benchmarks, but no accuracy in real-world units and no
   building elements to check.
+  **2026-12-27:** the first half of the opening sentence still holds. A keyword and title screen of arXiv
+  plus a web search found no world model that checks a CAD or BIM model (a screen, not a
+  full-text review). "Confined to robotics" no longer holds: [Dream][dream] raised a $17M seed
+  for world models that automate building design and engineering (TechCrunch; the capability
+  is a vendor claim), and Autodesk [invested $200M][adskworldlabs] in World Labs as a strategic
+  adviser (2026-02-18), with no BIM product announced. Both generate; neither checks. The
+  general survey is kept in the ai-agents-research hub's [world-models note][airesworld].
+- **Gaussian splatting** — a scene representation built from photos or video, made for how a
+  scene looks. A [review of 74 studies][gsreview] (2026) finds it no replacement for surveying
+  where millimetre accuracy is needed, and [one study][gsmcnally] measures splats of two
+  buildings against terrestrial laser scans and survey targets. **Effect on the plan:** none.
+  If a scan ever becomes a gauge input, the reference is the laser or LiDAR point cloud with a
+  stated tolerance, not a splat, and a missing bound reports `SKIP`. Rank: adjacent (low).
 - **LoRA fine-tuning** — proven technique (HF PEFT, [OpenECAD][openecad]/[GeoCAD][geocad]
   above), but no BIM- or CAx-verification-specific LoRA model exists yet. Owning one means
   owning training data, weights, and hosting — the opposite of this project's "works with no
@@ -193,11 +206,53 @@ says their Atom model automates scan-to-BIM and rebuilt murals from a point clou
 and IFC, under the line "the end of BIM". It states no accuracy figure or check (text read,
 video not watched). Rank stays adjacent (low).
 
+**2026-12-27 re-check** (home, [AI policy][movingatomspolicy], security and customers pages,
+and the [YC page][movingatomsyc]). Moving Atoms is in YC's Summer 2026 batch with a team of
+two; no funding figure is given. The home page promises the model within 48 hours and says
+Atom builds while their team reviews the deliverables, so the service is not AI alone. The AI
+policy names OpenAI's API for Atom's reasoning steps. The home page reports accuracy per
+element against the customer's tolerance, LOA 20 to 40, and shows one figure: 98.8% of scan
+points within 25 mm of one reviewed pipe-skid model, measured from scan to model (vendor
+claim). Plant 3D and Civil 3D output is on request. The same Rotterdam showcase counts 1,557
+objects on the home page and 89 on the customers page. The security page says its programme
+follows ISO/IEC 27001 Annex A, not that it is certified. No independent test or benchmark of
+the service was found. Rank stays adjacent (low).
+
 **Added 2026-12-18 — [Gradon][gradon]** (Rank: adjacent (low)). An assistant for civil and
 building firms that works inside Revit, AutoCAD, Civil 3D and similar tools; closed, offered
 as a paid pilot. The vendor labels every output as AI-made and requires review by a
 licensed professional. It lists clash and code checks without a method.
 **Effect on the plan:** none.
+
+**Added 2026-12-27 — [S2Bench][s2bench]** (Rank: adjacent (low)). A benchmark from TUM (arXiv,
+2026-11) in which coding agents rebuild 128 real scans as IFC models. Runs are scored on scan
+coverage within 5 cm, class overlap (mIoU) and nine engineering rules, among them closed
+solids, connectivity, supports, interference and opening clearance. The best agent covers
+95.6% of the scan within 5 cm but reaches 63.2% mIoU, and no agent passes every rule on more
+than 37.5% of scenes, so a close fit to the scan did not give a valid model. The rule checker
+ships compiled, without its source. Its rules were calibrated until each reference model
+passed, in a few scenes by changing a tolerance, and were tested with injected defects and an
+expert's review (26 of 27 sampled verdicts agreed). The open Cloud2BIM pipeline, its
+baseline, scores 55.1% coverage. **Effect on the plan:** none. It is outside evidence that a
+passing geometric check is necessary, not sufficient. We already keep known-bad controls
+(`tests/test_bench_controls.py`, `tests/test_ifc_checks.py`). Owner 2026-12-27: cite it,
+ranked adjacent (low).
+
+**Added 2026-12-27 — scan-to-BIM services that state a tolerance** (Rank: adjacent (low)).
+Peers of Moving Atoms, read on their own pages (vendor claims):
+
+- [ClearEdge3D Verity][verity] compares a Revit or Navisworks model with scans and colours each
+  element in tolerance, out of tolerance or not installed. Keeping "not installed" apart from
+  pass and fail matches our rule that what was not observed never passes.
+- [FormFaber][formfaber] models walls and ceilings from a LiDAR scan in under 48 hours, and
+  its team checks every model. Its sample report gives a median wall-to-scan distance of
+  6.4 mm, 80% of wall area within 15 mm and 95% within 38 mm, which it reads as meeting USIBD
+  LOA20: one sample, measured by the vendor. It is listed in BIM Town on the
+  [BIM World Munich][bimworld] exhibitor list; Moving Atoms is not on that list.
+
+**Effect on the plan:** none. If MB ever takes a scan as input, the per-element form is the
+one to copy: a tolerance the user supplies (else `SKIP`), checked in both directions, and a
+"not observed" state that never passes.
 
 **Added 2026-12-18 — [Awesome-AECO][awesomeaeco]**, a maintained CC0 list of open-source
 building and construction tools. A place to look before the next BIM search; its entries weren't
@@ -444,3 +499,14 @@ gain the export-log and `failedUploadOptional` points if it activates.
 [ifcedit]: https://github.com/IfcOpenShell/IfcOpenShell/tree/v0.9.0/src/ifcedit
 [ifclite]: https://github.com/LTplus-AG/ifc-lite
 [bricsshape]: https://www.bricsys.com/news/bricscad-shape-discontinued
+[dream]: https://techcrunch.com/2026/10/29/ex-palantir-execs-launch-dream-with-17m-from-a16z-to-build-ai-world-models-for-construction/
+[adskworldlabs]: https://adsknews.autodesk.com/en/?p=55761
+[airesworld]: https://github.com/qte77/ai-agents-research/blob/main/docs/non-cc/agents/world-models-landscape.md
+[gsreview]: https://arxiv.org/abs/2612.07166
+[gsmcnally]: https://doi.org/10.5194/isprs-annals-XI-M-1-2026-31-2026
+[movingatomspolicy]: https://movingatoms.ai/ai-policy/
+[movingatomsyc]: https://www.ycombinator.com/companies/moving-atoms
+[s2bench]: https://arxiv.org/abs/2611.28197
+[verity]: https://www.clearedge3d.com/products/verity/
+[formfaber]: https://formfaber.com/de/
+[bimworld]: https://www.bim-world.de/exhibition/exhibitors
