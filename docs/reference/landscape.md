@@ -539,20 +539,20 @@ was found for Revit either — ArchiLabs is a genuine open question, not a count
 
 | System | Benchmark | ID |
 |---|---|---|
-| Claude computer use | No OSWorld figure on the docs page; the ~82.3% for Opus 4.7 this row gave is not there and is dropped. The page requires a sandboxed environment, a dedicated VM or container with minimal privileges | [docs][ccu] |
+| Claude computer use | No OSWorld figure on the docs page; the ~82.3% for Opus 4.7 this row gave is not there and is dropped. The page requires a sandboxed environment and advises a dedicated VM or container with minimal privileges | [docs][ccu] |
 | OpenAI CUA / Operator | 38.1% OSWorld at launch (page dated 2025-01-23). Its move into ChatGPT agent (Aug 2025) is not on this page and was not re-checked | [openai][cua] |
 | UI-TARS-2 | 47.5% OSWorld, 88.2% Online-Mind2Web (abstract, v2 of 2025-09-05) | [arXiv:2509.02544][uitars2] |
-| Agent S3 | 66% OSWorld, 72.6% with Behavior Best-of-N. The repo's newest agent, Agent S4, reports 21.3% on OSWorld V2 (2026-10-20), a different benchmark | [github][agents] |
+| Agent S3 | 66% OSWorld, 72.6% with Behavior Best-of-N. The repo's newest agent, Agent S4, reports 21.3% on OSWorld V2 with Qwen3.8-27B (2026-10-20), a different benchmark | [github][agents] |
 | OmniParser v2 | 39.5% ScreenSpot Pro grounding (2025-01); pure vision | [github][omniparser] |
 
-**Re-read 2026-12-27** at each source above. None of the five mentions CAD software.
+**Re-read 2026-12-27** at each source above. None of the five pages read mentions CAD software.
 
 **Gap confirmed:** no mature publicly documented screenshot-vision agent drives FreeCAD,
 Fusion or SolidWorks GUIs. Commercial CAD AI uses native API/macro hooks. This is why the GUI leg, if ever built,
 would target to *browser*-based CAD via DOM selectors, which removes the pixel-guessing
 failure mode entirely. The GUI leg is deferred outright — plan §5. CLI-Anything
-([§3.2](landscape-adjacent.md#32-adjacent-projects), 2026-12-27) generates a FreeCAD command
-line for agents: another route through the app's code, not its screen.
+([§3.2](landscape-adjacent.md#32-adjacent-projects), 2026-12-27) ships a FreeCAD command
+line for agents, per its README: another route through the app's code, not its screen.
 
 ### 3.7 BIM — three regimes; IFC adopted behind a data gate
 
@@ -621,7 +621,7 @@ and stated in the PR.
 | [cad-agent][cadagent] | build123d + MCP render self-correction |
 | [openscad-agent][openscadagent] | Claude-Code generate/render/correct + manifold check |
 | [build123d-mcp][build123dmcp] | Closest MCP to our stack |
-| [UI-TARS-2][uitars2] | 47.5% OSWorld, screenshot-only |
+| [UI-TARS-2][uitars2] | 47.5% OSWorld |
 | [Claude computer use][ccu] | Vendor docs, sandboxing guidance |
 | [microsoft/CADFusion][cadfusion] | ICML 2025 — LLaMA3 + visual-feedback text-to-CAD |
 | [CAD-Judge][cadjudge] | Fine-tuned model for grading/verifying text-to-CAD (verification-side) |

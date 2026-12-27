@@ -829,14 +829,15 @@ authors' own.
 
 - **[blender-anything][blenderany]** (Rank: adjacent (low); MIT, created 2026-12-16, last push
   2026-12-26, 2,503 stars read 2026-12-27). A Claude Code plugin and agent skill that rebuild a
-  real place in Blender from a phone video. Its README lists every object as measured,
-  estimated or guessed, with an error in centimetres where there is one. Scale comes from one
-  known size, such as a floor tile, a brick or a door height, or from a LiDAR scan; without
-  one, sizes are only relative. The author says only Claude Code has been tried.
+  real place in Blender from a phone video. Per its README, the output labels each object
+  as measured, estimated or guessed, and gives an error where it has one. Scale comes from
+  one known size, such as a floor tile, a brick or a door height, or from a LiDAR scan;
+  without either, sizes are only relative. The author says only Claude Code has been tried.
 - **[CLI-Anything][clianything]** (Rank: adjacent (low); Apache-2.0, created 2026-03-08, last
   push 2026-11-20, 76,037 stars read 2026-12-27, latest release v0.4.0 of 2026-06-25).
   Generates command-line tools for existing apps so that agents can drive them. Its README
-  lists a FreeCAD CLI with 258 commands, LibreCAD and KiCad, and a Blender harness.
+  lists a FreeCAD CLI with 258 commands and a Blender harness; LibreCAD and KiCad appear
+  only as example targets.
   ai-agents-research's [analysis][aarcli] says to monitor it, not adopt it.
 
 **Our reading:** blender-anything's labels are close to our rule that a size nobody checked is
