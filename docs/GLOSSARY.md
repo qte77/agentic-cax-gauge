@@ -29,7 +29,8 @@ document disagree, the document is right and this list needs fixing.
   may be `SKIP`; a human decides, exit 0) or `preflight-only` (nothing failed but there was no render, exit 3).
   There is no "pass" ([README](../README.md#how)).
 - **`SKIP`** — what a check reports when it checked nothing: a missing bound, no browser, or an
-  ASCII STL for the file-integrity check. It never counts as `PASS` ([README](../README.md#how)).
+  ASCII STL for the file-integrity check. It never counts as `PASS`
+  ([README](../README.md#how), [preflight](../src/caxgauge/verify/preflight.py)).
 - **Bound** — a limit the caller supplies: `--envelope` (maximum extents) or `--volume-band`
   (a minimum and a maximum volume). Without one, the check it feeds is `SKIP`
   ([README](../README.md#how)).
@@ -84,7 +85,7 @@ document disagree, the document is right and this list needs fixing.
 - **IDS** — Information Delivery Specification, buildingSMART's format for information
   requirements on an IFC model, with no geometry or rule logic
   ([BIM landscape](reference/landscape-bim.md)).
-- **Bonsai** — open-source OpenBIM apps: Studio, IFC authoring inside Blender, developed in
+- **Bonsai** — open-source apps: Studio, IFC authoring inside Blender, developed in
   the IfcOpenShell repo; a desktop Viewer; and a Web app marked as coming soon
   ([BIM landscape](reference/landscape-bim.md)).
 - **MCP** — Model Context Protocol, an open protocol through which an AI assistant calls
