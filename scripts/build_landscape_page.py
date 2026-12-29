@@ -66,10 +66,12 @@ _PAGE = """<!doctype html>
     td:nth-child(2) { float: right; margin-left: 8px; }
     td:nth-child(2) a { text-align: right; }
     td:nth-child(n+3)::before { content: attr(data-label) ": "; color: var(--text-muted); }
-    /* A line break ahead of the third cell; the fourth runs on after a gap, and its name
-       does not part from its value (a no-break space). */
+    /* A line break ahead of the third cell; the fourth runs on after a gap. The cells abut in
+       the markup, so a space between them gives the line a place to break; the fourth name
+       stays whole and keeps to its value (no-wrap, no-break space). */
     td:nth-child(3)::before { content: "\\A" attr(data-label) ": "; white-space: pre-wrap; }
-    td:nth-child(4)::before { content: attr(data-label) ":\\A0"; margin-left: 8px; }
+    td:nth-child(4)::before { content: attr(data-label) ":\\A0"; white-space: nowrap; }
+    td:nth-child(3)::after { content: " "; word-spacing: 6px; }
   }
 </style>
 </head>
