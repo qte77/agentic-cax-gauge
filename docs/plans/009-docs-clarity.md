@@ -51,8 +51,10 @@ landscape on. #97 (the owner's blind labels) is still open and is not part of th
    its merge. The CHANGELOG lines and the struck rows sit next to each other, so the second and
    later merges conflict there: resolve, re-run the gate, check the delta on the new head, then
    squash-merge pinned to it. Delete the branch and the worktree after each merge.
-6. **After the last merge:** tick the rows on #238 and close it, set this plan's status to done,
-   and load the deployed landscape page from the Pages index.
+6. **Closing edits ride in R's PR** (the last merge), added by the lead before review: this
+   plan's status set to done, and the plan 009 row in `docs/README.md` set from Live to Done.
+   After that merge, tick the rows on #238, close it, and load the deployed landscape page from
+   the Pages index.
 
 ## Remaining work
 
@@ -69,7 +71,8 @@ landscape on. #97 (the owner's blind labels) is still open and is not part of th
 
 Owns: `scripts/build_landscape_page.py` (new), `tests/test_landscape_page.py` (new),
 `site/landscape/index.html` (generated, committed), `Makefile`, `scripts/release_smoke.py`,
-`site/index.html`, `site/graph/index.html`, `CONTRIBUTING.md`.
+`site/index.html`, `site/graph/index.html`, `CONTRIBUTING.md`, and in `tests/test_theme.py`
+only the `_ALLOWED_LINKS` set.
 
 - **Test first.** Write `tests/test_landscape_page.py` and watch it fail, then the builder.
   Pin at least:
@@ -78,16 +81,21 @@ Owns: `scripts/build_landscape_page.py` (new), `tests/test_landscape_page.py` (n
     unknown label is an error;
   - the one relative definition (`[s38]`, to `reference/landscape-videos.md`) becomes a
     `https://github.com/qte77/agentic-cax-gauge/blob/main/docs/...` URL;
-  - inline code in a cell (two cells use backticks) renders as `<code>`, and everything else
-    is HTML-escaped;
+  - inline code in a cell (one Entry-index cell uses backticks) renders as `<code>`, and
+    everything else is HTML-escaped;
   - the output is the same on every run;
   - outside `<a href>`, the page loads nothing from another host (the same rule as
-    `test_index_links_the_kit_copy_and_ships_inter_only` in `tests/test_theme.py`), has no
-    `<script>` and no "verified";
+    `test_index_links_the_kit_copy_and_ships_inter_only` in `tests/test_theme.py`) and has no
+    `<script>`;
+  - the page's own fixed text (title, lead, labels, headings) has no "verified". Table cells
+    are copied as written and labelled as copied: one Entry-index date cell (L151) says
+    "re-verified", and the page keeps it rather than rewording the source;
   - the committed page equals a fresh build.
-- **Builder,** stdlib only, deterministic (no build time or commit id in the output). Reuse
-  `parse_index` from `scripts/build_doc_graph.py`; parse the "Decision-bearing entries" table
-  with the same row splitter, not a copy of it. The page has a title, a two-line lead (these
+- **Builder,** stdlib only, deterministic (no build time or commit id in the output). Import
+  from `scripts/build_doc_graph.py`, don't copy: `parse_index` gives the entry list (use it for
+  the row-count check), but it keeps only the section number, so render the cells from the raw
+  rows split with `_split_row`, which keeps each § cell's link label. Parse the
+  "Decision-bearing entries" table with `_split_row` too. The page has a title, a two-line lead (these
   are this project's decisions; the research itself lives in ai-agents-research, linked), the
   label "Ranks and dates are copied from each entry's wording; a map, not a verdict on any
   tool", the Entry index table, the Decision-bearing table, and links to `../index.html`,
@@ -100,7 +108,8 @@ Owns: `scripts/build_landscape_page.py` (new), `tests/test_landscape_page.py` (n
 - **Wording:** `site/index.html`'s "Research landscape" section links the new page and the
   graph, and says the entries are this project's decision index, with the research in
   ai-agents-research. `site/graph/index.html`'s intro stops calling them "the research notes".
-  `tests/test_theme.py` reads `site/index.html`; keep it passing.
+  `tests/test_theme.py` requires the set of external links on `site/index.html` to equal
+  `_ALLOWED_LINKS`: add any new external link to that set in the same commit.
 - **Phone width:** 131 rows must stay readable on a phone. Run `make release_smoke` if a
   polyfetch checkout is configured; otherwise report it as SKIP, not as passed.
 - Never touch `site/bench*/`, `site/m3/` or any report page.
@@ -136,6 +145,8 @@ Owns: `README.md`, `docs/README.md`.
   env vars are documented); the verdict and exit-code paragraph (`fail` 1, `review` 0,
   `preflight-only` 3, usage error 2, no "pass"); "an unsupplied bound reports `SKIP`, never
   `PASS`"; `make setup` then `make validate`; the BLINK numbers and the link to plan 001 §3.1.
+- **Keep `## How`** and any other heading another file links to: `docs/GLOSSARY.md` links
+  `README.md#how` eight times. Search for `README.md#` across the repo before renaming one.
 - Cut the repetition between the Status paragraph and "Where it's going"; keep "Why" short.
 - `docs/README.md`: replace the opening status lines with one line that points to plan 001's
   Handoff, and add nothing else; the lead has already added the plan 009 row.
@@ -153,12 +164,15 @@ Owns: `docs/plans/001-v0.md` and `004`-`008` (machine-path lines only), `bench/f
   path mattered (for example a full file system) kept in words. The scan found `/tmp/` in
   `bench/fly/README.md` (1) and plans 004 (1), 005 (15), 006 (5), 007 (6) and 008 (1), and
   `/workspaces` in plans 001 (2), 005 (10) and 006 (4).
-- A `/tmp/...` that a script or the Fly image really uses (check `bench/fly/`) stays, and the
-  report says why.
+- A `/tmp/...` that a script or the Fly image really uses stays, and the report says why (for
+  example the scratch path `bench/fly/launch.sh` sets at L32). A bare `/tmp` that only names the
+  system's temp directory as a reason ("the repo's disk was full, so under `/tmp`") may stay;
+  a path that only exists on one machine goes.
+- Out of scope: this plan (its Inventory names the scan patterns) and `CHANGELOG.md` (history).
 - `AGENTS.md`, `docs/GLOSSARY.md`: fix only lines whose stated state is older than plan 001's
   Handoff.
-- Gate: re-run the scan below (no `/workspaces` left; each remaining `/tmp/` explained),
-  `make check_docs`, `make check_links`, `make validate`.
+- Gate: re-run the scan below over the owned files only (no `/workspaces` left; each remaining
+  `/tmp` explained in the report), `make check_docs`, `make check_links`, `make validate`.
 
 ## Rules for every worker brief
 
@@ -176,15 +190,15 @@ Owns: `docs/plans/001-v0.md` and `004`-`008` (machine-path lines only), `bench/f
 
 | What | Where | Note |
 |---|---|---|
-| Graph builder | `scripts/build_doc_graph.py` | `_split_row` L55, `_parse_row` L61, `parse_index` L78, `load_docs` L229, `main` L234; stdlib; the docstring (L1-18) has the parse rules |
+| Graph builder | `scripts/build_doc_graph.py` | `_split_row` L55, `_parse_row` L61, `parse_index` L78, `load_docs` L229, `main` L234; stdlib; the docstring (L1-17) has the parse rules; `parse_index` returns entry, section number, date and rank, not the § link label |
 | Graph tests | `tests/test_doc_graph.py` | `import build_doc_graph as g` works through `pythonpath = ["src", "scripts", "bench"]` (`pyproject.toml` L84); `test_committed_json_equals_a_fresh_build` (L148) is the freshness pattern for L |
-| Site test | `tests/test_theme.py` | `test_index_links_the_kit_copy_and_ships_inter_only` (L139) reads `site/index.html`: kit CSS, Inter fonts, no load from another host outside `<a href>` |
-| Make targets | `Makefile` | phony list L9-14; `validate` L85 (lint, type, test, complexity); `check_docs` L96; `check_links` L103; `site` L120 (needs renders, not for L); `graph` L140 |
+| Site test | `tests/test_theme.py` | `test_index_links_the_kit_copy_and_ships_inter_only` (L139) reads `site/index.html`: kit CSS, Inter fonts, no load from another host outside `<a href>`, and the external `<a href>` set must equal `_ALLOWED_LINKS` (two URLs today) |
+| Make targets | `Makefile` | phony list L9-13; `validate` L85 (lint, type, test, complexity); `check_docs` L96; `check_links` L103; `site` L120 (needs renders, not for L); `graph` L140 |
 | Pages deploy | `.github/workflows/pages.yml` | deploys `site/` on a push to `main` that touches `site/**`; a page under `site/landscape/` needs no workflow change |
 | Site index | `site/index.html` | hand-written; "Research landscape" L94-96 |
 | Graph page | `site/graph/index.html` | hand-written; intro L69-76; CSS `../eyerest.css` L7; vendored `vendor/vis-network.min.js` |
 | Release smoke | `scripts/release_smoke.py` | `PAGES` L72-77 (page -> image count); needs a polyfetch checkout |
-| Decision file | `docs/landscape-decisions.md` | move history L9-28; §1 L34; Entry index L70 (table from L77; two cells hold inline code, no inline links); Decision-bearing L211; §3.1-§3.7 L233-L429 (§3.8 lives in `reference/landscape-videos.md`); §4 L430; §5 L457; §6 L473; §7 L509; link definitions L520-544; `[s38]` L544 is the only relative one |
+| Decision file | `docs/landscape-decisions.md` | move history L9-28; §1 L34; Entry index L70 (table from L77; one cell holds inline code, none holds an inline link; L151's date cell says "re-verified"); Decision-bearing L211; §3.1-§3.7 L233-L429 (§3.8 lives in `reference/landscape-videos.md`); §4 L430; §5 L457; §6 L473; §7 L509; link definitions L520-544; `[s38]` L544 is the only relative one |
 | Root README | `README.md` | badges L8-10; Status L12-21; What L23; How L43 (switch and env tables); Where it's going L88; Why L106; Refs L116; License L122 |
 | Docs map | `docs/README.md` | stale opening L3-5; plan table below it |
 | Command table | `CONTRIBUTING.md` | `make graph` row L20 |
@@ -202,8 +216,8 @@ were not scanned; the owner has said to leave their `/tmp` paths as they are.
 
 **Stale or unclear text:**
 
-- `README.md` Status (L12-21): one long paragraph, no mention of the pause on #97 or the
-  benchmark pilot; "Where it's going" repeats it.
+- `README.md` Status (L12-21): one long paragraph that doesn't mention the pause on #97;
+  "Where it's going" repeats it.
 - `site/index.html` L94-96 and `site/graph/index.html` L69-76 call the entries "the research
   notes"; since 2026-12-27 they are this project's decision index, and the research lives in
   ai-agents-research.
