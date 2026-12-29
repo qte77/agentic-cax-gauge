@@ -530,6 +530,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Changed
 
+- **`make check_links` also checks the site's HTML pages (#245).** lychee now reads
+  `site/**/*.html` as well as the Markdown, anchors included, so a broken link in a site page
+  fails the gate; `site/m3/` stays excluded. CI runs the same target.
 - **CAx research moved to ai-agents-research (owner, 2026-12-27).** The six research files
   (`docs/reference/landscape.md`, `landscape-adjacent.md`, `landscape-bim.md`, `vendor-ai.md`,
   `engineering-ai-map.md`, `benchmarking.md`) now live in that repo's `docs/non-cc/cax/` and
