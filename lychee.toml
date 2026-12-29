@@ -6,6 +6,9 @@
 accept = [200, 201, 204, 429]
 timeout = 30
 max_retries = 2
+# Wait between retries: GitHub sometimes answers 503 for a few seconds (failed #187, #232, #234;
+# a rerun passed each time). The default 1 s retries inside the same outage.
+retry_wait_time = 10
 # Also check `#section` anchors: a link to a heading that was renamed or moved fails here
 # instead of landing silently at the top of the page.
 include_fragments = true

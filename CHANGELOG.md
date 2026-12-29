@@ -504,6 +504,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Changed
 
+- **The link check waits between retries (owner, 2026-12-29).** `lychee.toml` sets
+  `retry_wait_time = 10`, so its two retries can outlast a short GitHub 503, which had
+  failed #232 and #234 until a manual rerun. No link is excluded.
 - **CAx research moved to ai-agents-research (owner, 2026-12-27).** The six research files
   (`docs/reference/landscape.md`, `landscape-adjacent.md`, `landscape-bim.md`, `vendor-ai.md`,
   `engineering-ai-map.md`, `benchmarking.md`) now live in that repo's `docs/non-cc/cax/` and

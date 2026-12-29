@@ -37,6 +37,10 @@ confirm the page live locally, then exclude the exact URL, never the host.
   file has no headings to check. Eleven `blob` links passed CI on `main` that day. On a 503,
   rerun first; no exclusion, no empty commit. A heading renamed there fails this repo's link
   check, which is the intended signal.
+- **Update 2026-12-29**: short 503 runs from GitHub failed the check again on #232
+  (`raw.githubusercontent.com`) and #234 (12 `blob` links); a rerun passed both. `lychee.toml`
+  now waits 10 s between its two retries (`retry_wait_time`, owner 2026-12-29) instead of
+  lychee's 1 s default. If a 503 still fails the run, rerun; still no exclusion.
 - **References**: `docs/landscape-decisions.md`, `lychee.toml`.
 
 ### A missing check is not a passing check (2 occurrences)
