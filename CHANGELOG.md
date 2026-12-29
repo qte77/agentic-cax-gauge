@@ -352,6 +352,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Documentation
 
+- **No machine paths in the plans (#241, plan 009 row S).** Plans 001 and 004-008 name worktrees
+  and sibling checkouts in neutral words ("a scratch directory outside the repo", "the checkout
+  next to this repo") instead of one machine's paths; so do a comment in `bench/run.sh` and the
+  docstring of `src/caxgauge/verify/render.py`. Facts, dates and instructions are unchanged;
+  `/tmp` paths that a script or the Fly image uses stay.
 - **The decision file opens with what it is (#240, plan 009 row D).** `docs/landscape-decisions.md`
   now starts by saying it holds this project's decisions on the CAx landscape, with the research
   in ai-agents-research, and how to read a rank; the move's history is in a closing Provenance

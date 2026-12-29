@@ -15,7 +15,7 @@ dependency, and nothing in it changes what the CLI does.
 ## Handoff: read this first
 
 You are the **lead session**. Workers research and write, each in its own worktree under
-`/tmp/caxgauge-wt/`, and each edits only its own doc. You brief them, check their claims, add
+a scratch directory outside the repo, and each edits only its own doc. You brief them, check their claims, add
 the shared edits, review and merge. Only you ask the owner, through AskUserQuestion, with a short
 summary and a to-do list. A worker that is blocked stops and reports to you.
 

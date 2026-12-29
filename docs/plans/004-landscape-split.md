@@ -183,7 +183,7 @@ Goal: split `docs/reference/landscape.md` as item A of `docs/plans/004-landscape
 Read that plan's map first; don't re-map. Work only in your worktree. Commit as you go, and
 don't push.
 
-1. Write a throwaway Python script outside the repo, for example in `/tmp/<yourname>/`, and
+1. Write a throwaway Python script outside the repo, for example in a directory of your own under `/tmp`, and
    run it with `python3 -I`. It splits the file at the headings in the map: §3.2 at line 168,
    §3.7 at 962, §3.8 at 1261, and §4 at 1395, where §3.8 ends.
 2. **New files** (flat, beside the hub, so relative links still resolve):
