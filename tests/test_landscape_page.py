@@ -71,6 +71,11 @@ def test_every_index_row_appears_exactly_once_in_file_order() -> None:
     assert decisions
 
 
+def test_every_section_cell_starts_with_the_section_sign() -> None:
+    # The phone layout shows these cells without their column name.
+    assert all(row[1].startswith("§") for body in _bodies(_real()) for row in body)
+
+
 def test_section_cell_link_resolves_through_the_definitions() -> None:
     page = page_mod.build_page(_doc())
     assert '<a href="https://example.org/x?a=1&amp;b=2#s">§3.1</a>' in page
