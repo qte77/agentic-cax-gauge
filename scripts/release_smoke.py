@@ -74,6 +74,7 @@ PAGES: dict[str, int] = {
     "so101-pipette-mount/report.html": 5,
     "m3/dpette_handle/report.html": 4,
     "graph/index.html": 0,
+    "landscape/index.html": 0,
 }
 
 # Pages built with `caxgauge check --orbit` (`make site`): each must carry one orbit embed.
