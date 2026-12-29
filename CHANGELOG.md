@@ -352,6 +352,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Documentation
 
+- **Two corrections (#244).** The README's Why no longer says BLINK's 51.3% is on 3D spatial
+  tasks: it is GPT-4V's average over BLINK's 14 basic perception tasks, against 38.1% for random
+  guessing, now cited by link. CONTRIBUTING's emergency fallback type-checks `src` and `scripts`,
+  as `make type` does.
 - **A shorter root README (#243, plan 009 row R).** Badges for Pages and the current status,
   a bulleted What, a two-line Status that points to plan 001's Handoff, and a Site line with the
   index, graph and landscape pages; "Where it's going" is gone and Why is shorter. The switch and
