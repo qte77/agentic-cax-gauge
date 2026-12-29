@@ -133,6 +133,7 @@ _EXTERNAL = re.compile(r"https?://|//[A-Za-z0-9.-]+|@import", re.I)
 _ALLOWED_LINKS = {
     "https://github.com/qte77/so101-biolab-automation",
     "https://github.com/qte77/agentic-cax-gauge",
+    "https://github.com/qte77/ai-agents-research/tree/main/docs/non-cc/cax",
 }
 
 

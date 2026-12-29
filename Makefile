@@ -9,7 +9,7 @@ endif
 .PHONY: \
 	setup_uv setup setup_cad \
 	autofix lint type test test_cov test_browser test_ifc check_complexity validate audit check_docs check_links \
-	site graph release_smoke \
+	site graph landscape release_smoke \
 	help
 .DEFAULT_GOAL := help
 
@@ -139,6 +139,11 @@ site: ## Regenerate site/ sample reports (needs CAXGAUGE_POLYFETCH_DIR + the so1
 # tests/test_doc_graph.py fails when the committed JSON differs from a fresh build.
 graph: ## Rebuild site/graph/doc-graph.json from the landscape decision file (stdlib only)
 	uv run python scripts/build_doc_graph.py
+
+# Rerun after editing docs/landscape-decisions.md: tests/test_landscape_page.py fails when the
+# committed page differs from a fresh build.
+landscape: ## Rebuild site/landscape/index.html from the landscape decision file (stdlib only)
+	uv run python scripts/build_landscape_page.py
 
 
 # MARK: RELEASE
