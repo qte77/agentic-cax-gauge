@@ -6,26 +6,19 @@ status: decisions — dated; each entry's facts live in the research copy it lin
 
 # Landscape decisions
 
-On 2026-12-27 the CAx research moved to ai-agents-research, folder
-[`docs/non-cc/cax/`][aires] (its PR [#1663][airespr], merge commit `df6cbcd`). The research
-copies there are neutral: they state what each tool, paper or vendor does. This file keeps
-what **this project** decided about them: verdicts, ranks, what we adopt or reject, and the
-effect on the plan. It is the input of `make graph` (the entry index below).
+This file holds what **this project** decided about the CAx landscape: verdicts, ranks, what we
+adopt or reject, and the effect on the plan. The research itself lives in ai-agents-research,
+folder [`docs/non-cc/cax/`][aires]. The research copies there are neutral: they state what each
+tool, paper or vendor does. This file is the input of `make graph` (the
+[entry index](#entry-index) below).
 
-| Former file here (now a pointer) | Research copy in ai-agents-research |
-|---|---|
-| `reference/landscape.md` | [`cax-landscape.md`][a-hub] |
-| `reference/landscape-adjacent.md` | [`cax-adjacent-landscape.md`][a-adj] |
-| `reference/landscape-bim.md` | [`bim-landscape.md`][a-bim] |
-| `reference/vendor-ai.md` | [`cad-vendor-ai-analysis.md`][a-ven] |
-| `reference/engineering-ai-map.md` | [`engineering-ai-map-landscape.md`][a-map] |
-| `reference/benchmarking.md` | [`cad-benchmarking-landscape.md`][a-bench] |
+**How to read a rank** ([ranking rule](#3-competitive-landscape), owner 2026-11-14): entries
+adjacent to the project's scope are kept, marked **Rank: adjacent (low)**. Only an entry that
+changes a plan decision ranks high. In the entry index, "not stated" means the entry gave no
+rank.
 
-The full text as it stood here before the move is kept at commit `e8c2104`:
-[landscape][g-hub], [adjacent][g-adj], [BIM][g-bim], [vendors][g-ven], [map][g-map],
-[benchmarking][g-bench]. "Lines" below cite those files. [`reference/landscape-videos.md`](reference/landscape-videos.md)
-(§3.8), [`reference/cae.md`](reference/cae.md) and [`reference/rendering-libraries.md`](reference/rendering-libraries.md)
-stay in this repo.
+The "Lines" citations in §3 and §6 point into files as they stood before the research moved;
+see [Provenance](#provenance).
 
 Verdicts were **re-checked against the render-first reframe** on 2026-07-23: several entries had
 recorded adoptions that the red-team (plan 001 §3.1) later killed, and where a technique was
@@ -516,6 +509,27 @@ triage if the scope widens: battery simulation, simulation computing, driving si
 SysML/MBSE, PLM/QMS, browser-based machine design and product configuration vendors (listed by
 name in the map). The proposed deletions were withdrawn (plan 001); the map stays a dated
 record, now in the research copy.
+
+## Provenance
+
+On 2026-12-27 the CAx research moved from this repo to ai-agents-research (its PR
+[#1663][airespr], merge commit `df6cbcd`).
+
+| Former file here (now a pointer) | Research copy in ai-agents-research |
+|---|---|
+| `reference/landscape.md` | [`cax-landscape.md`][a-hub] |
+| `reference/landscape-adjacent.md` | [`cax-adjacent-landscape.md`][a-adj] |
+| `reference/landscape-bim.md` | [`bim-landscape.md`][a-bim] |
+| `reference/vendor-ai.md` | [`cad-vendor-ai-analysis.md`][a-ven] |
+| `reference/engineering-ai-map.md` | [`engineering-ai-map-landscape.md`][a-map] |
+| `reference/benchmarking.md` | [`cad-benchmarking-landscape.md`][a-bench] |
+
+The full text as it stood here before the move is kept at commit `e8c2104`:
+[landscape][g-hub], [adjacent][g-adj], [BIM][g-bim], [vendors][g-ven], [map][g-map],
+[benchmarking][g-bench]. The "Lines" column and notes in §3 and §6 cite those files.
+[`reference/landscape-videos.md`](reference/landscape-videos.md)
+(§3.8), [`reference/cae.md`](reference/cae.md) and
+[`reference/rendering-libraries.md`](reference/rendering-libraries.md) stay in this repo.
 
 [aires]: https://github.com/qte77/ai-agents-research/tree/main/docs/non-cc/cax
 [airespr]: https://github.com/qte77/ai-agents-research/pull/1663
