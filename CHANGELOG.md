@@ -183,7 +183,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   rewrites the report issue's body, which holds the state, and now also posts one comment
   with that run's news (`--comment`), which reaches the issue's subscribers and keeps a history. A
   run without news posts nothing. A newly filed issue gets no comment, its body being the
-  news. No comment has been seen in a live run yet.
+  news. The first live comment came from the scheduled run on 2026-12-21.
 - **First owner answers in the M3 review, and an advisory lead check (#17, #181).**
   `bench/m3-review.csv` has the owner's 2026-12-19 answers for `dpette_multi_cradle` (not
   checked), `dpette_single_cradle` and `dpette_cam_arm` (both unsure, no defect seen).
