@@ -8,6 +8,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **A landscape page on Pages, built by `make landscape` (#242, plan 009 row L).**
+  `site/landscape/index.html` shows the decision file's entry index and decision-bearing entries,
+  cells copied as written, as a map and not a verdict on any tool. Built with the standard library
+  only, the same bytes on every run, and pinned by `tests/test_landscape_page.py`. The site index
+  links it, and the site and graph pages stop calling the entries "the research notes".
 - **Plan 009: clarify the public docs and put the landscape on Pages (owner, 2026-12-29;
   #238).** A handoff, a code and file map, and four worker briefs: a landscape page built
   from the entry index, the site wording, a README reshaped after the ai-agents-research

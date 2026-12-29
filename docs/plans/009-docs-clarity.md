@@ -60,7 +60,7 @@ landscape on. #97 (the owner's blind labels) is still open and is not part of th
 
 | Row | Scope | Merge after | Done when |
 |---|---|---|---|
-| L | The landscape page: `make landscape` builds `site/landscape/index.html` from the decision file's two tables; the site index links it; the two site pages' landscape wording fixed | plan PR | merged with green CI, page deployed |
+| ~~L~~ | ~~The landscape page: `make landscape` builds `site/landscape/index.html` from the decision file's two tables; the site index links it; the two site pages' landscape wording fixed~~ | plan PR | merged with green CI, page deployed — **shipped #242** |
 | ~~D~~ | ~~`docs/landscape-decisions.md`: the text before §1 says what the file is and how to read a rank; the move history goes to a closing Provenance section~~ | plan PR | merged with green CI; graph and page unchanged — **shipped #240** |
 | R | `README.md` reshaped after the ai-agents-research README; `docs/README.md`'s stale opening | L deployed | merged with green CI |
 | S | Machine paths out of the plans and `bench/fly/README.md`; stale state lines in `AGENTS.md` and `docs/GLOSSARY.md` | plan PR | merged with green CI |
