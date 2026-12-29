@@ -6,44 +6,33 @@
 > broken," never "correct."**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/status-M3%20review%20done%2C%20views%20built-blue.svg)](docs/plans/001-v0.md)
+[![Status](https://img.shields.io/badge/status-M3%20done%2C%20blind%20labels%20next-blue.svg)](docs/plans/001-v0.md#handoff--read-this-first)
+[![Pages](https://img.shields.io/badge/Pages-live-blue.svg)](https://qte77.github.io/agentic-cax-gauge/)
 ![Version](https://img.shields.io/badge/version-0.3.0-blue.svg)
-
-**Status:** M2 closed — `caxgauge check` runs preflight, a browser load check and a
-four-view render, and writes a review report. Its first real review (the so101 pipette mount:
-every check green, four design defects found by the human) is the gate working as designed.
-The M3 review is done: the human's answers are recorded for all 16 so101 parts with an
-exported STL (one not checked, four unsure), and the render stays the primary gate. Two optional views now sit beside the renders when asked for: the
-design's claimed features (`--intent`) and a cut through the part (`--section`,
-[plan 007](docs/plans/007-views.md)). Wiring a
-consumer repo waits until there is one. **[Sample reports](https://qte77.github.io/agentic-cax-gauge/)** —
-two fixtures, the silent-fusion defect, the so101 parts, and the benchmark pilot. Start here: [`docs/README.md`](docs/README.md), the map of what to
-read and in what order.
 
 ## What
 
 A verification harness for agent-generated CAx: CAD now, BIM via IFC once a BIM user's data
-lands, and CAE only as information for a human — never a gate. Three layers, in order of
-trust:
+lands, and CAE only as information for a human, never a gate. Three layers, in order of trust:
 
-1. **Cheap deterministic preflight** — file integrity, watertight/manifold, bounding box,
-   volume. Trustworthy but *necessary, not sufficient*; catches the obviously-broken,
-   including silent feature loss in boolean fusion when a volume band is supplied.
-2. **Auto multi-view render as the primary gate** — the real check for the defects geometry
-   cannot self-assert (a hole that isn't actually through, a mating feature off its datum).
-   Makes the human glance instant.
-3. **VLM as an assist** — annotates the render to draw the eye. Advisory only: it never
-   gates and never auto-loops, and the system works fully with no model configured.
+- **Cheap deterministic preflight:** file integrity, watertight/manifold, bounding box,
+  volume. *Necessary, not sufficient*; it catches the obviously broken, including silent
+  feature loss in boolean fusion when a volume band is supplied.
+- **Auto multi-view render, the primary gate:** for the defects geometry cannot self-assert
+  (a hole that isn't actually through, a mating feature off its datum). A human looks and
+  decides.
+- **VLM as an assist, not in v0:** it would annotate the render to draw the eye. Advisory
+  only: it never gates, never auto-loops, and the system works fully with no model
+  configured.
 
-**v0 is layers 1 and 2 only.** The VLM assist is deferred precisely because the system is
-designed to work without it. Also deferred until a real trigger: the regression-framed
-`DesignSpec` (envelope, mass, two-sided clearance windows, for catching drift across
-regenerations), CAD-backend dispatch, generation, slicer printability, and CAE.
+Deferred until a real trigger: the regression-framed `DesignSpec` (envelope, mass, two-sided
+clearance windows, for catching drift across regenerations), CAD-backend dispatch,
+generation, slicer printability, and CAE.
 
 ## How
 
-v0 takes an **exported mesh**, not a build script — the so101 and i3mega repos already export STL,
-so the gauge reaches a real user without owning generation or CAD backends:
+v0 takes an **exported mesh** (STL), not a build script, so the gauge needs no generation or
+CAD backend:
 
 ```text
 $ caxgauge check part.stl --envelope 80,80,40 --volume-band 8540,8720
@@ -78,45 +67,34 @@ checkout rather than installed:
 |---|---|
 | `CAXGAUGE_POLYFETCH_DIR` | Path to a polyfetch-scrape checkout (Chromium via its `make doctor`). Unset or missing: the browser and render checks report `SKIP`, never `PASS`, and `make release_smoke` exits 2 |
 
-Later milestones add
-regression checks, then **build123d**/OpenSCAD backends; optional VLM annotation via
-[`qte77/vlm-toolkit`](https://github.com/qte77/vlm-toolkit) or any OpenAI-spec endpoint.
-
 **Develop:** `make setup`, then `make validate` — the exact gate CI runs. Commands and
 conventions: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Where it's going
+## Status
 
-v0 is three milestones, each independently shippable, plus one data-gated BIM milestone
-([detail](docs/plans/001-v0.md#5-roadmap)):
+Current state, what comes next and what it waits on:
+[plan 001's Handoff](docs/plans/001-v0.md#handoff--read-this-first).
 
-| | | Done when |
-|---|---|---|
-| **M1** | Scaffold | `make validate` passes green on an empty package |
-| **M2** | The honest gate | A human looks at a real part's render + verdict and decides |
-| **M3** | Adoption | The so101 parts are reviewed (done 2026-12-24); wiring a consumer repo waits until one exists |
-| **MB** | BIM preflight (IFC) — dormant until a BIM user's data lands | The gauge checks a real IFC model (schema, IDS, clash, per-element mesh) and a human decides |
+## Site
 
-The two optional views M3 chose, the design's claimed features and a cut through the
-part ([plan 007](docs/plans/007-views.md)), are built. Now nothing starts without a stated trigger: a regression spec when a real part is
-regenerated against a kernel bump, backend dispatch only if exported STLs prove
-insufficient, and the deferred items above when someone is actually blocked. That list is
-the whole outlook — there is no backlog hiding elsewhere.
+[Sample reports](https://qte77.github.io/agentic-cax-gauge/) (fixtures, the silent-fusion
+defect, the so101 parts, the benchmark pilot) ·
+[landscape](https://qte77.github.io/agentic-cax-gauge/landscape/) ·
+[graph](https://qte77.github.io/agentic-cax-gauge/graph/)
 
 ## Why
 
 Frontier VLMs are near chance on 3D spatial tasks (BLINK: humans 95.7% vs best VLM 51.3%;
-VSI-Bench), and generic chain-of-thought does not fix it. So do not ask a model to eyeball
-whether a part is right. Make the geometry assert what it cheaply can, render the rest fast
-for a human, and keep the model advisory — an honest instrument, not a false-confidence
-oracle. The original "authoritative oracle" framing was red-teamed and dropped; the
-distilled kill case, the Goodhart paths it exposed, and the conditions that would kill this
-design too are in [`docs/plans/001-v0.md`](docs/plans/001-v0.md) §3.1.
+VSI-Bench), and generic chain-of-thought does not fix it. So make the geometry assert what it
+cheaply can, render the rest for a human, and keep the model advisory. On the first real part
+reviewed, every check was green and the human found four design defects. The original
+"authoritative oracle" design was red-teamed and dropped:
+[plan 001](docs/plans/001-v0.md) §3.1 has the kill case and what would kill this design too.
 
 ## Refs
 
-- [Docs map](docs/README.md) · [v0 plan](docs/plans/001-v0.md) · [landscape decisions](docs/landscape-decisions.md)
-- Intended first consumers (both archived): [so101-biolab-automation](https://github.com/qte77/so101-biolab-automation) · [i3mega-pipettebot](https://github.com/qte77/i3mega-pipettebot)
+- [Docs map](docs/README.md): what to read, in what order · [v0 plan](docs/plans/001-v0.md) and its [roadmap](docs/plans/001-v0.md#5-roadmap) · [landscape decisions](docs/landscape-decisions.md) · [changelog](CHANGELOG.md)
+- Intended first consumers, both archived, so none is wired: [so101-biolab-automation](https://github.com/qte77/so101-biolab-automation) · [i3mega-pipettebot](https://github.com/qte77/i3mega-pipettebot)
 - Substrate: [polyfetch-scrape](https://github.com/qte77/polyfetch-scrape) (render/browser) · [vlm-toolkit](https://github.com/qte77/vlm-toolkit) (VLM)
 
 ## License
