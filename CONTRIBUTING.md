@@ -34,7 +34,7 @@ For AI agent behavioral rules, see [AGENTS.md](AGENTS.md).
 
 ```bash
 uv run ruff format . && uv run ruff check . --fix
-uv run pyright src
+uv run pyright src scripts
 uv run pytest
 ```
 

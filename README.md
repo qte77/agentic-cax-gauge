@@ -84,11 +84,12 @@ defect, the so101 parts, the benchmark pilot) ·
 
 ## Why
 
-Frontier VLMs are near chance on 3D spatial tasks (BLINK: humans 95.7% vs best VLM 51.3%;
-VSI-Bench), and generic chain-of-thought does not fix it. So make the geometry assert what it
-cheaply can, render the rest for a human, and keep the model advisory. On the first real part
-reviewed, every check was green and the human found four design defects. The original
-"authoritative oracle" design was red-teamed and dropped:
+Frontier VLMs score little above chance on basic visual perception, relative depth and
+multi-view reasoning among it ([BLINK](https://arxiv.org/abs/2404.12390), 14 tasks: humans
+95.7%, GPT-4V 51.3%, random guessing 38.1%; VSI-Bench), and generic chain-of-thought does not
+fix it. So make the geometry assert what it cheaply can, render the rest for a human, and keep
+the model advisory. On the first real part reviewed, every check was green and the human found
+four design defects. The original "authoritative oracle" design was red-teamed and dropped:
 [plan 001](docs/plans/001-v0.md) §3.1 has the kill case and what would kill this design too.
 
 ## Refs
