@@ -84,7 +84,7 @@ defect, the so101 parts, the benchmark pilot) ·
 
 ## Why
 
-Frontier VLMs score little above chance on basic visual perception, relative depth and
+In 2024, frontier VLMs scored little above chance on basic visual perception, relative depth and
 multi-view reasoning among it ([BLINK](https://arxiv.org/abs/2404.12390), 14 tasks: humans
 95.7%, GPT-4V 51.3%, random guessing 38.1%; VSI-Bench), and generic chain-of-thought does not
 fix it. So make the geometry assert what it cheaply can, render the rest for a human, and keep
