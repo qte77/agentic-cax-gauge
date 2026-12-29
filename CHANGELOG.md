@@ -531,8 +531,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 ### Changed
 
 - **The landscape page is about half as tall on a phone (#246).** Each row is now a compact
-  card (name, section link at its right, date and rank below), 23,184 → 11,127 px at 390 px
-  wide; every cell still shows, and the desktop layout is unchanged.
+  card: the name first, its section at the right, the other cells below with their column
+  names. About 23,000 → 11,100 px at 390 px wide; every cell still shows, and the desktop
+  layout is unchanged.
 - **`make check_links` also checks the site's HTML pages (#245).** lychee now reads
   `site/**/*.html` as well as the Markdown, anchors included, so a broken link in a site page
   fails the gate; `site/m3/` stays excluded. CI runs the same target.
