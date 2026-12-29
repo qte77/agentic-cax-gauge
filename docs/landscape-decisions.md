@@ -212,7 +212,7 @@ videos file in this repo). `make graph` builds one node per row.
 
 Owner decisions and plan changes are listed here. Adoptions and readings for other entries are
 in the sections below (for example text-to-cad's checks in §3.3, agentcad's `is_valid` in §3.4,
-Trace's exit codes in §3.2); an entry named nowhere in this file is kept for the record with no
+Trace's exit codes in §3.2); an entry named only in the entry index is kept for the record with no
 effect on the plan.
 
 | Entry | § | Why it bears on a decision | Recorded in |
