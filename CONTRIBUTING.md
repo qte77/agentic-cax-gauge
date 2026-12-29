@@ -27,14 +27,14 @@ For AI agent behavioral rules, see [AGENTS.md](AGENTS.md).
 | `uv run python -I bench/ifc_checks.py BRIEF.md FACTS.json` | Decides the IFC-level bounds of the plumbing and wiring briefs (`bim-05`…`bim-09`) from a facts JSON (schema in the module docstring), standard library only. Prints one result per check as JSON. Exit 0: no check failed (necessary, not sufficient); 1: a check failed, or the facts are missing or unreadable, which fails every declared bound; 2: the brief declares an unknown or malformed bound |
 | `uv run --no-project --with ifcopenshell==0.9.0.post1 python -I bench/ifc_facts.py IN.ifc OUT.json` | Measures an IFC model into that facts JSON, in millimetres whatever the file's unit: elements with their systems and body centres, ports, connections, and clashes between distribution elements and walls (touching counts). Measures, never decides. Exit 0: facts written; 1: the IFC can't be read, nothing written; 2: usage. Blind spots in its docstring |
 | `make check_docs` | Markdown lint — prints `SKIP` if `markdownlint-cli2` is not installed |
-| `make check_links` | Link check, `#section` anchors included (`lychee.toml`; needs network) — prints `SKIP` if `lychee` is not installed. `lychee --offline --no-progress '**/*.md'` checks only local links and anchors, fast |
+| `make check_links` | Link check of the Markdown files and the site's HTML pages (`site/m3/` excluded, see `lychee.toml`), `#section` anchors included (needs network) — prints `SKIP` if `lychee` is not installed. `lychee --offline --no-progress '**/*.md' 'site/**/*.html'` checks only local links and anchors, fast |
 | `make help` | List all recipes |
 
 **Emergency fallback** (if make commands fail):
 
 ```bash
 uv run ruff format . && uv run ruff check . --fix
-uv run pyright src
+uv run pyright src scripts
 uv run pytest
 ```
 

@@ -352,6 +352,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Documentation
 
+- **Two corrections (#244).** The README's Why no longer says BLINK's 51.3% is on 3D spatial
+  tasks: it is GPT-4V's average over BLINK's 14 basic perception tasks, against 38.1% for random
+  guessing, now cited by link. CONTRIBUTING's emergency fallback type-checks `src` and `scripts`,
+  as `make type` does.
 - **A shorter root README (#243, plan 009 row R).** Badges for Pages and the current status,
   a bulleted What, a two-line Status that points to plan 001's Handoff, and a Site line with the
   index, graph and landscape pages; "Where it's going" is gone and Why is shorter. The switch and
@@ -526,6 +530,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Changed
 
+- **`make check_links` also checks the site's HTML pages (#245).** lychee now reads
+  `site/**/*.html` as well as the Markdown, anchors included, so a broken link in a site page
+  fails the gate; `site/m3/` stays excluded. CI runs the same target.
 - **CAx research moved to ai-agents-research (owner, 2026-12-27).** The six research files
   (`docs/reference/landscape.md`, `landscape-adjacent.md`, `landscape-bim.md`, `vendor-ai.md`,
   `engineering-ai-map.md`, `benchmarking.md`) now live in that repo's `docs/non-cc/cax/` and

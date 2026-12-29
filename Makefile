@@ -100,9 +100,9 @@ check_docs: ## Lint markdown (globs: .markdownlint-cli2.jsonc, rules: .markdownl
 		echo "check_docs: SKIP — markdownlint-cli2 not installed (npm install -g markdownlint-cli2)"
 	fi
 
-check_links: ## Check links (reads lychee.toml, needs network); SKIP if lychee is absent
+check_links: ## Check links in Markdown and site HTML (reads lychee.toml, needs network); SKIP if lychee is absent
 	if command -v lychee > /dev/null 2>&1; then
-		lychee --no-progress '**/*.md'
+		lychee --no-progress '**/*.md' 'site/**/*.html'
 	else
 		echo "check_links: SKIP — lychee not installed (https://github.com/lycheeverse/lychee/releases)"
 	fi
