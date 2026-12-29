@@ -52,17 +52,24 @@ _PAGE = """<!doctype html>
   /* Tap targets at least 44x44 CSS px (make release_smoke checks this). */
   td a { display: inline-block; min-width: 44px; min-height: 44px; }
   td[data-label="§"] { white-space: nowrap; }
-  /* Narrow screens: one card per row, each cell named by its column. */
+  /* Narrow screens: one compact card per row. The name leads, the section sits at its right,
+     and the other cells run on below, each named by its column. */
   @media (max-width: 640px) {
-    table, tbody, tr, td { display: block; }
+    table, tbody { display: block; }
     thead { position: absolute; width: 1px; height: 1px; overflow: hidden;
             clip-path: inset(50%); }
-    tr { background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
-         padding: 4px 0; margin: 10px 0; }
-    td { border: 0; padding: 2px 12px; }
-    td::before { content: attr(data-label) ": "; color: var(--text-muted); }
-    td:first-child { font-weight: 700; }
-    td:first-child::before { content: none; }
+    tr { display: flow-root; background: var(--surface); border-radius: 6px;
+         padding: 3px 10px; margin: 4px 0; line-height: 1.35; }
+    td { display: inline; border: 0; padding: 0; font-size: 13px; }
+    td:first-child { font-size: 15px; font-weight: 700; }
+    /* Every section cell starts with the section sign, so it needs no column name. */
+    td:nth-child(2) { float: right; margin-left: 8px; }
+    td:nth-child(2) a { text-align: right; }
+    td:nth-child(n+3)::before { content: attr(data-label) ": "; color: var(--text-muted); }
+    /* A line break ahead of the third cell; the fourth runs on after a gap, and its name
+       does not part from its value (a no-break space). */
+    td:nth-child(3)::before { content: "\\A" attr(data-label) ": "; white-space: pre-wrap; }
+    td:nth-child(4)::before { content: attr(data-label) ":\\A0"; margin-left: 8px; }
   }
 </style>
 </head>
