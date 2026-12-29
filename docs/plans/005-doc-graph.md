@@ -234,7 +234,7 @@ Line numbers can drift, so search for the quoted name if one doesn't match.
     take the edges from the `§3.x` text.
   - The build defines the exact rule (table rows in or out) and its test pins it.
 
-### Pattern to copy: the ai-agents-research graph (`/workspaces/qte77/ai-agents-research`)
+### Pattern to copy: the ai-agents-research graph (the checkout next to this repo)
 
 It shipped in ai-agents-research#554. Read it at commit
 `50999bccc1646d75727afae6664f6e61359c3f20`, which the line numbers match.

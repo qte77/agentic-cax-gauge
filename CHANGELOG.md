@@ -347,6 +347,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Documentation
 
+- **No machine paths in the plans (#241, plan 009 row S).** Plans 001 and 004-008 name worktrees
+  and sibling checkouts in neutral words ("a scratch directory outside the repo", "the checkout
+  next to this repo") instead of one machine's paths; a comment in `bench/run.sh` likewise. Facts,
+  dates and instructions are unchanged; `/tmp` paths that a script or the Fly image uses stay.
 - **Plan 005 is ready to run in parallel (owner 2026-12-18).** The handoff now covers worktrees
   under `/tmp`, tested with `make validate`, `make release_smoke` and `make site`; the guided M3
   review; and a second wave with the graph page and the upstream watch. The source map is

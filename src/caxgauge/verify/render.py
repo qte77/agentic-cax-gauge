@@ -26,7 +26,7 @@ Two deliberate deviations from the sketch in the task brief, both confirmed agai
   (and its base64 `screenshot_b64` duplicate of the same PNG) is not needed.
 - **Strip `UV_PROJECT_ENVIRONMENT`/`VIRTUAL_ENV` before the child `uv run`.** Both are
   commonly set by the caller to redirect *this* repo's own venv under `/tmp` (disk
-  pressure under `/workspaces`); inherited unchanged, they would redirect polyfetch's
+  pressure on the repo's file system); inherited unchanged, they would redirect polyfetch's
   `uv run --directory <polyfetch>` at the wrong project environment too, syncing
   polyfetch's (heavy, unrelated) lockfile into it. `USING.md`'s env-borrow contract is
   "runs in the clone's own `.venv`" — these two vars exist only to point `uv` elsewhere
