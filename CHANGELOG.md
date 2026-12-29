@@ -352,6 +352,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Documentation
 
+- **A shorter root README (#243, plan 009 row R).** Badges for Pages and the current status,
+  a bulleted What, a two-line Status that points to plan 001's Handoff, and a Site line with the
+  index, graph and landscape pages; "Where it's going" is gone and Why is shorter. The switch and
+  env tables are unchanged. `docs/README.md` opens with a pointer to the Handoff. Plan 009 is done.
 - **No machine paths in the plans (#241, plan 009 row S).** Plans 001 and 004-008 name worktrees
   and sibling checkouts in neutral words ("a scratch directory outside the repo", "the checkout
   next to this repo") instead of one machine's paths; so do a comment in `bench/run.sh` and the
