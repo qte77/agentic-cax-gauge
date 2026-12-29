@@ -97,6 +97,15 @@ def test_inline_code_renders_and_everything_else_is_escaped() -> None:
     assert "<code>vendor-ai.md</code>" in _real()
 
 
+def test_text_before_markup_link_labels_urls_and_headers_are_escaped() -> None:
+    doc = _doc(entry="1<2 `c` [x<y][q]").replace("| Rank |", '| Rank<"r"> |', 1)
+    page = page_mod.build_page(doc + '[q]: https://example.org/?a="b"\n')
+    assert "1&lt;2 <code>c</code> " in page
+    assert '<a href="https://example.org/?a=&quot;b&quot;">x&lt;y</a>' in page
+    assert 'data-label="Rank&lt;&quot;r&quot;&gt;"' in page
+    assert '<th scope="col">Rank&lt;&quot;r&quot;&gt;</th>' in page
+
+
 def test_a_missing_table_is_an_error() -> None:
     with pytest.raises(ValueError, match="Decision-bearing"):
         page_mod.build_page(_doc().replace("### Decision-bearing entries", "### Other"))
