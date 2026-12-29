@@ -8,6 +8,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **A landscape page on Pages, built by `make landscape` (#242, plan 009 row L).**
+  `site/landscape/index.html` shows the decision file's entry index and decision-bearing entries,
+  cells copied as written, as a map and not a verdict on any tool. Built with the standard library
+  only, the same bytes on every run, and pinned by `tests/test_landscape_page.py`. The site index
+  links it, and the site and graph pages stop calling the entries "the research notes".
 - **Plan 009: clarify the public docs and put the landscape on Pages (owner, 2026-12-29;
   #238).** A handoff, a code and file map, and four worker briefs: a landscape page built
   from the entry index, the site wording, a README reshaped after the ai-agents-research
@@ -347,6 +352,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Documentation
 
+- **No machine paths in the plans (#241, plan 009 row S).** Plans 001 and 004-008 name worktrees
+  and sibling checkouts in neutral words ("a scratch directory outside the repo", "the checkout
+  next to this repo") instead of one machine's paths; so do a comment in `bench/run.sh` and the
+  docstring of `src/caxgauge/verify/render.py`. Facts, dates and instructions are unchanged;
+  `/tmp` paths that a script or the Fly image uses stay.
+- **The decision file opens with what it is (#240, plan 009 row D).** `docs/landscape-decisions.md`
+  now starts by saying it holds this project's decisions on the CAx landscape, with the research
+  in ai-agents-research, and how to read a rank; the move's history is in a closing Provenance
+  section. §1-§7 and the entry index are unchanged.
 - **Plan 005 is ready to run in parallel (owner 2026-12-18).** The handoff now covers worktrees
   under `/tmp`, tested with `make validate`, `make release_smoke` and `make site`; the guided M3
   review; and a second wave with the graph page and the upstream watch. The source map is

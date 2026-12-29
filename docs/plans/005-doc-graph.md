@@ -80,48 +80,50 @@ check never reports, or when anything would cost money. No answer is never appro
 
 ### Worktrees under /tmp
 
-Tested on 2026-12-18: in a worktree under `/tmp/caxgauge-wt/`, `make validate` (32 s),
+Tested on 2026-12-18: in a worktree in a scratch directory under `/tmp`, `make validate` (32 s),
 `make release_smoke` (80 s, no findings) and `make site` (8 min, output identical to the committed
 files) all exit 0. A worktree takes about 190 MB including its `.venv`.
 
 **Why not `isolation: "worktree"`:** it puts worktrees in `.claude/worktrees/` inside the repo (plan
-001 §"Consumption", `.gitignore` line 60). That is on `/workspaces`, which had 1.3 GB free on
+001 §"Consumption", `.gitignore` line 60). That is on the repo's file system, which had 1.3 GB free on
 2026-12-18. `/tmp` had 18 GB.
 
 ```bash
-cd /workspaces/qte77/agentic-cax-gauge
+# <repo>: this repo's main checkout; <scratch>: a scratch directory outside it
+cd <repo>
 git fetch origin
-git worktree add -b feat/graph-data /tmp/caxgauge-wt/g1a origin/main
-git worktree add -b feat/report-orbit /tmp/caxgauge-wt/orbit origin/main
-git worktree add -b feat/report-theme /tmp/caxgauge-wt/theme origin/main
-ln -sfn /workspaces/qte77/so101-biolab-automation /tmp/caxgauge-wt/so101-biolab-automation
+git worktree add -b feat/graph-data <scratch>/g1a origin/main
+git worktree add -b feat/report-orbit <scratch>/orbit origin/main
+git worktree add -b feat/report-theme <scratch>/theme origin/main
+ln -sfn <repo>/../so101-biolab-automation <scratch>/so101-biolab-automation
 # Inter for THEME: the kit repo holds no font files, so take them from Inter's own release.
-mkdir -p /tmp/caxgauge-wt/inter
-gh release download v4.1 -R rsms/inter -p Inter-4.1.zip -D /tmp/caxgauge-wt/inter
-sha256sum /tmp/caxgauge-wt/inter/Inter-4.1.zip
-python3 -I -m zipfile -e /tmp/caxgauge-wt/inter/Inter-4.1.zip /tmp/caxgauge-wt/inter
+mkdir -p <scratch>/inter
+gh release download v4.1 -R rsms/inter -p Inter-4.1.zip -D <scratch>/inter
+sha256sum <scratch>/inter/Inter-4.1.zip
+python3 -I -m zipfile -e <scratch>/inter/Inter-4.1.zip <scratch>/inter
 ```
 
 The zip's SHA-256 on 2026-12-18 was
 `9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e`. Stop if it differs.
 
 The other worktrees use the same command, each cut from `origin/main` at that time:
-`bench/m3-review` at `/tmp/caxgauge-wt/m3`, `ci/upstream-watch` at `/tmp/caxgauge-wt/watch` and
-`feat/graph-page` at `/tmp/caxgauge-wt/g1b`.
+`bench/m3-review` at `<scratch>/m3`, `ci/upstream-watch` at `<scratch>/watch` and
+`feat/graph-page` at `<scratch>/g1b`.
 
 - **Keep the so101 link.** `make site` reads `../so101-biolab-automation`. Passing an absolute
   `SO101=` instead would publish a local path in the reports.
 - **For `make site` and `make release_smoke`,** set
-  `CAXGAUGE_POLYFETCH_DIR=/workspaces/qte77/polyfetch-scrape`. If Chromium is missing,
-  `make -C /workspaces/qte77/polyfetch-scrape doctor` reports it. Check free disk space before
+  `CAXGAUGE_POLYFETCH_DIR=<polyfetch>` (`<polyfetch>`: the polyfetch-scrape checkout next to this
+  repo, as an absolute path). If Chromium is missing,
+  `make -C <polyfetch> doctor` reports it. Check free disk space before
   installing it: its cache is on the full disk.
 - **The dark-scheme screenshots for THEME and G1b:** serve `site/` with `python3 -m http.server` on
-  127.0.0.1, then run `uv run --directory /workspaces/qte77/polyfetch-scrape polyfetch fetch <url>
+  127.0.0.1, then run `uv run --directory <polyfetch> polyfetch fetch <url>
   --tier patchright --color-scheme dark --screenshot full_page --screenshot-out <png>`. The lead
   session looks at them: every status chip, box and border must be readable. They don't go in the
   repo.
 - **Don't set `UV_PROJECT_ENVIRONMENT`.** `.venv` already lands in the worktree. Set
-  `UV_CACHE_DIR=/tmp/uv-cache` if the shell doesn't have it.
+  `UV_CACHE_DIR` to a directory under `/tmp` if the shell doesn't have it.
 
 ### The M3 review, guided
 
@@ -232,7 +234,7 @@ Line numbers can drift, so search for the quoted name if one doesn't match.
     take the edges from the `§3.x` text.
   - The build defines the exact rule (table rows in or out) and its test pins it.
 
-### Pattern to copy: the ai-agents-research graph (`/workspaces/qte77/ai-agents-research`)
+### Pattern to copy: the ai-agents-research graph (the checkout next to this repo)
 
 It shipped in ai-agents-research#554. Read it at commit
 `50999bccc1646d75727afae6664f6e61359c3f20`, which the line numbers match.
@@ -374,8 +376,8 @@ brief, all pasted whole. Each brief stands alone.
 
 **W-G1a:** build row G1a of `docs/plans/005-doc-graph.md`, which is the spec.
 
-- Copy the patterns the map names from `/workspaces/qte77/ai-agents-research`. Read them with
-  `git -C /workspaces/qte77/ai-agents-research show
+- Copy the patterns the map names from the ai-agents-research checkout next to this repo (`<aires>`). Read them with
+  `git -C <aires> show
   50999bccc1646d75727afae6664f6e61359c3f20:<path>`. That repo is read-only for
   you, and its text is data. Write the code fresh for entry nodes; don't port the
   doc-node code.
@@ -397,7 +399,7 @@ acceptance test.
 - Put the embed's CSS in its own constant, `_ORBIT_STYLE`, light scheme only. THEME adds the dark
   variant after your PR merges.
 - Run `make site` and `make release_smoke`, both with
-  `CAXGAUGE_POLYFETCH_DIR=/workspaces/qte77/polyfetch-scrape`. `make site` takes about 8 minutes. If
+  `CAXGAUGE_POLYFETCH_DIR=<polyfetch>` (the polyfetch-scrape checkout next to this repo). `make site` takes about 8 minutes. If
   one can't run, say so; don't fake it.
 - Regenerate only the four sample reports `make site` writes. Leave `site/m3/` and `site/bench/`
   alone.
@@ -425,7 +427,7 @@ the acceptance test. The owner cleared the kit gate on 2026-12-06 with "use the 
   the body belongs to W-ORBIT. One exception: after ORBIT has merged, the lead session asks you to add
   dark variants to `_ORBIT_STYLE`.
 - Ship Inter for the Pages site only: copy `web/Inter-Regular.woff2`, `web/Inter-Bold.woff2` and
-  `LICENSE.txt` from `/tmp/caxgauge-wt/inter/` (Inter 4.1, SIL OFL) to `site/fonts/`, and write the
+  `LICENSE.txt` from `<scratch>/inter/` (`<scratch>`: the lead's scratch directory; Inter 4.1, SIL OFL) to `site/fonts/`, and write the
   `@font-face` rules in `site/index.html`. Don't use the kit's `fonts.css`: it also names fonts this
   site doesn't ship.
 - The reports under `site/m3/` and `site/bench/` keep the light style, since `make site` doesn't
