@@ -8,6 +8,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **Plan 009: clarify the public docs and put the landscape on Pages (owner, 2026-12-29;
+  #238).** A handoff, a code and file map, and four worker briefs: a landscape page built
+  from the entry index, the site wording, a README reshaped after the ai-agents-research
+  README, the decision file's opening, and machine paths out of the docs. Changes no check.
 - **`--intent` and `--section` in `caxgauge check` (#17).** `--intent FILE` lists the features
   the design claims the part has in a table captioned "Claimed by the design, not checked";
   `report.json` gets an `intent` key. `--section AXIS[@OFFSET]` renders one more image, the
