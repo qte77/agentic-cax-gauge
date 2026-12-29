@@ -15,7 +15,7 @@ rule.
 
 ## Handoff: read this first
 
-You are the **lead session**. Workers build, each in its own worktree under `/tmp/caxgauge-wt/`.
+You are the **lead session**. Workers build, each in its own worktree in a scratch directory outside the repo.
 You create the worktrees, brief the workers, open or review their PRs, and merge. A worker
 commits and pushes its own branch and never merges. Only you ask the owner, through
 AskUserQuestion, with a short summary and a to-do list. A worker never asks the owner: when it is
@@ -36,7 +36,7 @@ and `viewer/README.md`, W-SECTION's files, and the site viewer copies. Owner 202
 
 1. **Now, in parallel:** start **W-SECTION** and **W-INTENT**, one worker each, briefs below.
    Their files do not overlap (see [File ownership](#file-ownership)). Each worktree starts from
-   `origin/main`: `git worktree add -b <branch> /tmp/caxgauge-wt/<name> origin/main`.
+   `origin/main`: `git worktree add -b <branch> <scratch>/<name> origin/main` (`<scratch>`: that directory).
    Give each worker its worktree's path and tell it to work only there: one worker per
    worktree, never two in one, and never in the main checkout.
 2. **Merge both** as they come in, in either order. Neither changes what the CLI does, so neither
@@ -268,7 +268,7 @@ conclusions about how it will turn out.
 
 ### W-SECTION
 
-Branch `feat/section-view`, worktree `/tmp/caxgauge-wt/section`.
+Branch `feat/section-view`, worktree `<scratch>/section`.
 
 1. **Spike first, report before building on it:** in the vendored r186, does
    `renderer.clippingPlanes` (global clipping) clip both the mesh and the edge `LineSegments`?
@@ -291,7 +291,7 @@ Branch `feat/section-view`, worktree `/tmp/caxgauge-wt/section`.
 
 ### W-INTENT
 
-Branch `feat/intent-view`, worktree `/tmp/caxgauge-wt/intent`.
+Branch `feat/intent-view`, worktree `<scratch>/intent`.
 
 1. RED: `tests/test_intent.py`: a valid file loads; a missing `name`, an unknown key (at the top
    level, e.g. `featurs`, and inside a feature), a non-string value and invalid JSON each raise
@@ -310,7 +310,7 @@ Branch `feat/intent-view`, worktree `/tmp/caxgauge-wt/intent`.
 
 ### W-WIRE
 
-Branch `feat/views-cli`, worktree `/tmp/caxgauge-wt/wire`, from `origin/main` after both merged.
+Branch `feat/views-cli`, worktree `<scratch>/wire`, from `origin/main` after both merged.
 
 1. RED in `tests/test_cli.py`: `--intent` puts the table in the report; `--section z@5`
    reaches `render_views` (extend the `rendered` fake to record its keyword) and the section
@@ -325,7 +325,7 @@ Branch `feat/views-cli`, worktree `/tmp/caxgauge-wt/wire`, from `origin/main` af
    cutout, screw holes). Check the STL's bbox first (z -2.5 to 47.5 expected, as in the code
    map); then add `--intent` and `--section z@38.5`, a cut at the cutout's height, to the
    pipette-mount line of `make site`. `make site` looks for so101 at `../so101-biolab-automation`
-   relative to the worktree; the lead creates a symlink `/tmp/caxgauge-wt/so101-biolab-automation`
+   relative to the worktree; the lead creates a symlink `<scratch>/so101-biolab-automation`
    to the real checkout (an absolute `SO101=` would put machine paths into `report.json`). Run
    `make site` and commit all four regenerated sample directories.
 4. `scripts/release_smoke.py` `PAGES`: the pipette-mount page now shows 5 images. Fix "the four

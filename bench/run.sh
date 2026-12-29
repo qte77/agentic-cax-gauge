@@ -24,7 +24,7 @@ model="${BENCH_MODEL:-claude-sonnet-5-5}"
 run_usd="${BENCH_RUN_USD:-1.00}"
 total_usd="${BENCH_TOTAL_USD:-20}"
 tmp="${BENCH_TMP:-/tmp/claude-1000}"
-export UV_CACHE_DIR="${UV_CACHE_DIR:-$tmp/uv-cache}"  # /workspaces disk is near-full
+export UV_CACHE_DIR="${UV_CACHE_DIR:-$tmp/uv-cache}"  # the repo's disk is near-full
 mkdir -p "$tmp"
 
 render=()
