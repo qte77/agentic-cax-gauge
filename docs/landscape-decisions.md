@@ -1,7 +1,7 @@
 ---
 title: Landscape decisions — what this project adopts, rejects, holds and ranks
 purpose: The gauge's own decisions about the CAx landscape, kept here after the research moved to ai-agents-research
-status: decisions — dated; each entry's facts live in the research copy it links to (nasa/T2S excepted, §3.2)
+status: decisions — dated; each entry's facts live in the research copy it links to (nasa/T2S §3.2 and the CADGenBench note in §6 excepted)
 ---
 
 # Landscape decisions
@@ -314,7 +314,8 @@ Per-entry decisions (Lines: [adjacent at e8c2104][g-adj]):
 **nasa/T2S, the Text-to-Structure Design Challenge** (read at source 2026-12-31, v0.57 at
 [`ada84a9`][t2s]; no research copy holds it yet, so only the facts that bear on a decision are
 here). NASA Goddard published 18 real spacecraft bracket problems from its Evolved Structures
-work ([challenge README][t2s-ch], line 5; [repo README][t2s-readme], line 11). Each case gives the requirements in the repo's own JSON format (fasteners, carried masses,
+work ([challenge README][t2s-ch], lines 5 and 9; [repo README][t2s-readme], lines 11 and 26).
+Each case gives the requirements in the repo's own JSON format (fasteners, carried masses,
 load factors, material, limits, objective) and the keep-out volumes as a STEP file. A design must
 meet eight must-haves: strength, a first-mode floor and a mass limit where the case sets them,
 keep-outs, every fastener connected, material, manufacturable, installable. Passing designs rank
@@ -530,21 +531,15 @@ Noncommercial) and data (CC BY-NC 4.0) can't be reused here (158-163); ArchLang'
 practices are things we don't yet do, recorded only (185-222). Effect on the plan: none.
 
 **CADGenBench, re-read at source 2026-12-31** ([README at `33304cf`][cgb]; owner 2026-12-31:
-add it here). It is the closest open counterpart to nasa/T2S (§3.2) found in a search for
-similar challenges. Entrants send one STEP/BREP per sample, from any tool, and the organisers'
-leaderboard Space scores it server-side against ground truth it keeps private. A validity gate
-(a well-formed, watertight BREP) comes first and zeroes every other score on failure. Then
-come shape similarity, mating features checked against authored keep-in and keep-out
-sub-volumes, and topology (Betti numbers). Rows publish unvalidated until a maintainer promotes
-them. The code is Apache-2.0; the data licence was not read at source. Rank: adjacent
-(medium). What bears on this project:
+add it here; the earlier reading is the CADGenBench line above). Like nasa/T2S (§3.2), it is an
+external task set with its own scoring: one STEP/BREP per sample from any tool, scored
+server-side against ground truth it keeps private, with rows unvalidated until a maintainer
+promotes them. The code is Apache-2.0; the data licence was not read at source. Rank: adjacent
+(medium). New since the earlier reading:
 
-- **Same kind of check as plan 010.** Validity first, then keep-out overlap, is the order the
-  T2S adapter plan proposes (plan 010, proposed). One facts layer could serve both, but
-  nothing is planned for CADGenBench until plan 010 is approved.
-- **Similarity is not a requirement.** Most of its score measures closeness to a hidden
-  reference part; this gauge checks declared bounds. Only the validity and keep-in/keep-out
-  ideas carry over.
+- **Only validity carries over to the T2S adapter.** Plan 010 (proposed) also checks validity
+  first. CADGenBench's keep-in and keep-out sub-volumes sit in its private ground truth, so
+  this gauge cannot run that check on its samples.
 - **Its baseline loops until valid.** The reference generator rewrites its CAD code until the
   artifact validates. That is generation, not checking; this gauge still runs no
   auto-critique loop (`.claude/rules/verification-honesty.md`).
