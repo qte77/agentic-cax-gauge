@@ -8,6 +8,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **nasa/T2S in the landscape decisions (owner, 2026-12-31).** NASA's Text-to-Structure Design
+  Challenge (18 spacecraft bracket cases, read at source at v0.57) gets a §3.2 entry, an
+  entry-index row and a decision-bearing row: adjacent (low), outside support for the premise,
+  and the owner's decision to draft questions and plan an adapter. Changes no check.
 - **A landscape page on Pages, built by `make landscape` (#242, plan 009 row L).**
   `site/landscape/index.html` shows the decision file's entry index and decision-bearing entries,
   cells copied as written, as a map and not a verdict on any tool. Built with the standard library

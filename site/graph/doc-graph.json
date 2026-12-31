@@ -722,6 +722,12 @@
   },
   {
    "kind": "in-section",
+   "source": "entry:nasa/T2S (Text-to-Structure Design Challenge)",
+   "target": "3.2",
+   "weight": 1
+  },
+  {
+   "kind": "in-section",
    "source": "entry:neka-nat/freecad-mcp",
    "target": "3.5",
    "weight": 1
@@ -790,7 +796,7 @@
    "kind": "mentions",
    "source": "3.2",
    "target": "3.1",
-   "weight": 2
+   "weight": 3
   },
   {
    "kind": "mentions",
@@ -1832,6 +1838,14 @@
    "kind": "entry",
    "label": "microsoft/CADFusion",
    "rank": "not stated",
+   "section": "3.2"
+  },
+  {
+   "date": "2026-12-31 (read at source)",
+   "id": "entry:nasa/T2S (Text-to-Structure Design Challenge)",
+   "kind": "entry",
+   "label": "nasa/T2S (Text-to-Structure Design Challenge)",
+   "rank": "adjacent (low)",
    "section": "3.2"
   },
   {
