@@ -8,6 +8,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **Plan 010, a T2S adapter (proposed; owner, 2026-12-31: "Plan a T2S adapter").** A plan only:
+  read a nasa/T2S bracket case and a candidate STEP, check mass, keep-outs (paired with fastener
+  connection) and thread depth, report strength and first mode as `SKIP`, render the keep-outs
+  beside the part. Nothing is built until the owner approves it. Changes no check.
 - **nasa/T2S in the landscape decisions (owner, 2026-12-31).** NASA's Text-to-Structure Design
   Challenge (18 spacecraft bracket cases, read at source at v0.57) gets a §3.2 entry, an
   entry-index row and a decision-bearing row: adjacent (low), outside support for the premise,
