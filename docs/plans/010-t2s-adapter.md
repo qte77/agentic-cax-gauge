@@ -43,18 +43,19 @@ Per must-have, what this gauge could report. The case files give sizes as names 
 | M1 strength | `SKIP`: "needs FEA, not done here" | Plan 001 §2 keeps CAE "documented only, not built" |
 | M2 first-mode floor | `SKIP`, same reason; `SKIP` "no floor in case" when the case has none | As M1 |
 | M3 mass | `PASS`/`FAIL` against `max_mass (kg)`: volume (mm³ → m³) × `density (kg/m^3)`, all bracket material counted; `SKIP` when the case sets no limit (16 of 18) | Deterministic. One-sided, so an empty part passes: like M4, it reports `SKIP` "not meaningful without M5" unless M5 passes |
-| M4 keep-outs (solids) | `PASS`/`FAIL` on the overlap volume between candidate and obstacle solids, under a stated tolerance (Q5) | One-sided: `SKIP` "not meaningful without M5" unless M5 passes (the same pairing as BENCH-MEP's no-clash rule, plan 001 §5) |
+| M4 keep-outs (solids) | `PASS`/`FAIL` on penetration depth into the obstacle solids, under a stated tolerance (Q5); overlap volume reported, not judged | One-sided: `SKIP` "not meaningful without M5" unless M5 passes (the same pairing as BENCH-MEP's no-clash rule, plan 001 §5) |
 | M4 behind a slab | `SKIP`: "slabs not marked in the case files" | The STEP bodies carry generic names and the JSON doesn't list slabs; unblocked if the maintainer answers draft question 1 |
-| M5 fasteners connected | `PASS`/`FAIL` per fastener: a cylindrical hole face coaxial with the fastener axis, on the bracket side `mount_type` sets, with its diameter inside a two-sided window (Q5); plus one connected solid | Deterministic, but a proxy for "connected"; Q2 |
+| M5 fastener holes present | `PASS`/`FAIL` per fastener: a cylindrical hole face coaxial with the fastener axis, on the bracket side `mount_type` sets | Deterministic, but a proxy for "connected" (Q2). This is the condition M3 and M4 are paired with |
+| Hole size (M5, M8) | `PASS`/`FAIL` per fastener: hole diameter inside a two-sided window from a cited size table (Q5); `SKIP` "no size source" without one | Kept apart from M5, so a missing size table leaves M3 and M4 meaningful |
 | M6 material | `SKIP`: "judgement" | Alloy substitution is the maintainer's call |
 | M7 manufacturable | `SKIP`: "judgement" | Same |
-| M8 hole depth (threaded) | `PASS`/`FAIL`: length of the coaxial hole wall from where the fastener enters ≥ 1.5 D, D from a cited size table; unknown size → `SKIP`. Labelled "hole depth, not full thread" | A proxy: T2S asks for 1.5 D of full thread, but threads are not modelled |
+| M8 hole depth (threaded) | `PASS`/`FAIL`: length of the coaxial hole wall from where the fastener enters ≥ 1.5 D − 0.01 mm, D from a cited size table; unknown size → `SKIP`. Labelled "hole depth, not full thread" | A proxy: T2S asks for 1.5 D of full thread, but threads are not modelled |
 | M8 seat (clearance) | `SKIP`: "flat seat not checked" | Not in scope for a first build |
 | M8 tool access | `SKIP`: "no tool size given" | Unblocked if the maintainer answers draft question 2 |
 | Render | Four views and the orbit, keep-out solids drawn translucent, fastener axes drawn | The render is the gate; a human decides (plan 001 §3) |
 
 **Validity first.** Two more checks run before the table: **solid validity** and **one body**.
-If either fails, M3, M4, M5 and M8 report `SKIP` "invalid solid": a mass or overlap measured on a
+If either fails, M3, M4, M5, hole size and M8 report `SKIP` "validity or body count failed": a mass or overlap measured on a
 broken solid means nothing. **The maintainer screens the same way.** On a 2026-12-31 entry
 ([nasa/T2S#7][t2s-7], a pull request) the maintainer reported geometry checks before any
 analysis: mass, a single body, nothing in the keep-outs, every hole found at an accepted size.
@@ -66,8 +67,9 @@ near its verdict: *these checks cover part of T2S's must-haves; passing them doe
 design passes the challenge.* The leaderboard's word for its own re-run is not echoed.
 
 **Units and frame are assumed, then checked.** T2S fixes millimetres and one frame for the case.
-The candidate's STEP unit is read, not assumed; a candidate whose bounding box sits nowhere near
-the fasteners fails a frame check before the rest runs.
+The candidate's STEP unit is read, not assumed: a non-mm unit is converted, a missing or unknown
+one fails. A frame check runs before the rest: every fastener location must lie inside the
+candidate's bounding box grown by 5 mm (our margin, not T2S's), or the run fails.
 
 ## 2. Shape
 
@@ -79,9 +81,13 @@ Proposed default (Q6): **a `bench/` pair, like BENCH-MEP**, not a package subcom
 - **`bench/t2s_checks.py` decides** in pure Python from the facts and the case: every `PASS`,
   `FAIL` and `SKIP` above. CI tests it with hand-written facts, including a known-bad case per
   check and an empty part.
-- **The render** reuses `caxgauge check` on the candidate tessellated to STL, with the keep-outs
-  added as an overlay (row E). Preflight results on that STL test our own export, not the
-  candidate, and are labelled so.
+- **The render** reuses `caxgauge check` on the candidate tessellated to STL. Preflight results
+  on that STL test our own export, not the candidate, and are labelled so. The keep-out overlay
+  (row D) needs a package change: the viewer loads one mesh today, so `check` and the viewer
+  gain a second, translucent mesh. The input stays STL, so plan 001 §2 holds.
+- **One verdict, not two.** The runner fails the run on any T2S `FAIL`, as `bench/run.sh` does
+  for a failed IFC bound, and shows the T2S rows and the report sentence beside the render, so
+  a T2S `FAIL` never sits next to a `review` report unflagged.
 - **The case reader is strict on what it uses** (pydantic) and refuses a `schema_version` it
   doesn't know: the rules went from v0.52 to v0.57 between 2026-12-29 and 12-31. T2S itself is
   strict only in value objects and `design_constraints`; ours is strict on the fields it reads.
@@ -102,11 +108,11 @@ in CI only through the decision layer; their measuring tests are marked and run 
 |---|---|---|
 | **G0** | Owner approves this plan (or changes it), with answers to Q1–Q6 | Owner answers recorded here, verbatim |
 | **G1** | Owner disk decision: where build123d installs (dev disk < 2 GB free) | Owner answer recorded; install location has ≥ 2 GB |
-| **A** | Case reader, the report skeleton with every T2S row as `SKIP` and the report sentence | CI tests: a valid fixture loads; unknown version, missing field and unknown key in a strict block fail; the report lists every row; no "verified" |
-| **B** | Validity, one body, frame check, M3 mass, M8 hole depth | CI tests on facts: known-good and known-bad per check; invalid solid → dependents `SKIP`; no limit → `SKIP`; unknown size → `SKIP`. Marked local test measures fixtures |
-| **C** | M4 overlap and M5 hole faces, with M3/M4 reporting `SKIP` unless M5 passes | CI tests on facts: overlap over tolerance fails; touching passes; hole outside the window fails; an empty part fails M5 and leaves M3/M4 `SKIP` |
-| **E** | Render overlay: keep-outs translucent, fastener axes | Marked browser test: the overlay shows in every view; a human looks at one real case's report |
-| **F** | Docs: README, CONTRIBUTING, CHANGELOG, plan 001 row | Links and lint pass |
+| **A** | Case reader, and the T2S checks report (`bench/t2s_checks.py` output) with every row as `SKIP` and the report sentence | CI tests: a valid fixture loads; unknown version, missing field and unknown key in a strict block fail; the report lists every row; no "verified" |
+| **B** | Validity, one body, unit and frame checks, M3 mass, M8 hole depth | CI tests on facts: known-good and known-bad per check; invalid solid → dependents `SKIP`; no limit → `SKIP`; unknown size → `SKIP`; a non-mm unit converts, an unknown unit fails; a fastener outside the grown box fails. Marked local test measures fixtures |
+| **C** | M4 overlap, M5 hole faces, hole size; M3/M4 report `SKIP` unless M5 passes; the runner fails the run on any T2S `FAIL` | CI tests on facts: penetration deeper than the tolerance fails; touching passes; a hole outside the window fails; no size source → hole size `SKIP` with M3/M4 still judged; an empty part fails M5 and leaves M3/M4 `SKIP` |
+| **D** | Render overlay (package change: a second, translucent mesh in `check` and the viewer): keep-outs, fastener axes | Marked browser test: the overlay shows in every view; a human looks at one real case's report |
+| **E** | Docs: README, CONTRIBUTING, CHANGELOG, plan 001 row | Links and lint pass |
 
 ## 4. Open questions for the owner (asked at G0)
 
@@ -119,17 +125,19 @@ in CI only through the decision layer; their measuring tests are marked and run 
   rows can be real checks instead of `SKIP`, or build with `SKIP` and revisit?
 - **Q4. One real case in a marked test,** fetched at run time at the pinned commit (CC0), or
   synthetic fixtures only?
-- **Q5. Tolerances and size source.** The overlap tolerance (proposed: 0.01 mm³ and no
-  penetration deeper than 0.01 mm), the hole-diameter windows (T2S says close or normal fit for
-  clearance, tap drill up to nominal for threaded, and names no standard) and the size table for
-  D. Without a cited source, the check reports `SKIP`.
+- **Q5. Tolerances and size source.** All values here are ours, not T2S's. Keep-outs: judged on
+  depth only, "the candidate meets no obstacle shrunk by 0.01 mm", with the overlap volume
+  reported, not judged (a coincident mating face overlaps by a few mm³ of kernel noise). M8
+  depth: 0.01 mm. Hole windows: T2S says close or normal fit for clearance, tap drill up to
+  nominal for threaded, and names no standard, so a size table must be chosen and cited;
+  without one, hole size reports `SKIP`.
 - **Q6. `bench/` pair or package subcommand?** Proposed: `bench/`, as above.
 
 ## 5. Risks
 
 - **False confidence.** Passing rows look like "passes the challenge". Mitigation: the report
   sentence; M1 and M2 always `SKIP`, so a T2S run never reads green; M3 and M4 `SKIP` unless M5
-  passes; dependents `SKIP` on an invalid solid.
+  passes; dependents `SKIP` on an invalid solid; any T2S `FAIL` fails the run.
 - **Proxies.** M5 and M8 depth are stand-ins, labelled as such in the report.
 - **Rule churn.** Pin the commit and `schema_version`; refuse unknown versions; one row to bump.
 - **B-rep fragility.** OCP operations can fail on bad input; a failed measurement reports `FAIL`
