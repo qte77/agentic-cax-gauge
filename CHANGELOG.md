@@ -12,6 +12,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
   its README: STEP entries scored server-side against private ground truth; adjacent (medium);
   only its validity gate carries over to the T2S adapter plan. The nasa/T2S entry now links
   the two READMEs its provenance sentence rests on. Changes no check.
+- **Plan 010, a T2S adapter (proposed; owner, 2026-12-31: "Plan a T2S adapter").** A plan only:
+  read a nasa/T2S bracket case and a candidate STEP, check mass, keep-outs (paired with fastener
+  connection) and hole depth, report strength and first mode as `SKIP`, render the keep-outs
+  beside the part. Nothing is built until the owner approves it. Changes no check.
 - **nasa/T2S in the landscape decisions (owner, 2026-12-31).** NASA's Text-to-Structure Design
   Challenge (18 spacecraft bracket cases, read at source at v0.57) gets a §3.2 entry, an
   entry-index row and a decision-bearing row: adjacent (low), outside support for the premise,
