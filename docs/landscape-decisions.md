@@ -1,7 +1,7 @@
 ---
 title: Landscape decisions — what this project adopts, rejects, holds and ranks
 purpose: The gauge's own decisions about the CAx landscape, kept here after the research moved to ai-agents-research
-status: decisions — dated; each entry's facts live in the research copy it links to
+status: decisions — dated; each entry's facts live in the research copy it links to (nasa/T2S excepted, §3.2)
 ---
 
 # Landscape decisions
@@ -63,9 +63,10 @@ iteration-cap finding is corroborated twice, not a CAx-specific artifact.
 ### Entry index
 
 One row per named entry of §3.1–§3.8. Dates and ranks are copied from each entry's own wording
-as it stood here on 2026-12-27; "not stated" means the entry gave none. §3.8 is ranked adjacent
+as it stood here on 2026-12-27 (later rows: as added); "not stated" means the entry gave none. §3.8 is ranked adjacent
 (low) as a whole, in its intro. The § link opens the section of the research copy (§3.8: the
-videos file in this repo). `make graph` builds one node per row.
+videos file in this repo; nasa/T2S: its own repo, pinned to the commit read, as no research copy
+holds it yet). `make graph` builds one node per row.
 
 | Entry | § | Added or read at source | Rank |
 |---|---|---|---|
@@ -200,6 +201,7 @@ videos file in this repo). `make graph` builds one node per row.
 | Printables | [§3.8][s38] | 2026-11-22 (section heading) | not stated |
 | Fusion 360 Gallery | [§3.8][s38] | 2026-11-22 (section heading) | not stated |
 | QuickTube | [§3.8][s38] | 2026-11-22 (tried) | not stated |
+| nasa/T2S (Text-to-Structure Design Challenge) | [§3.2][t2s] | 2026-12-31 (read at source) | adjacent (low) |
 
 ### Decision-bearing entries
 
@@ -222,6 +224,7 @@ the record.
 | Solvaix | §3.2 | Self-review is what §3.1 rules out as sufficient; effect none | plan 001 (#132) |
 | Moving Atoms | §3.7 | Per-element idea sound for row MB; effect none | plan 008 (closed) |
 | Altium post | §3.2 | Owner lead; changes nothing | plan 004 (closed) |
+| nasa/T2S | §3.2 | Machine-readable bracket requirements with keep-out geometry, and organisers who re-run every entry's analysis | owner 2026-12-31: record it; draft questions for owner review; plan an adapter from T2S case files to gauge checks, no code |
 
 ### 3.1 Backend decision
 
@@ -267,6 +270,7 @@ Facts per project: [research §3.2][a-s32]. Overlap with this project, as rated 
 | AutoBrep | Generation-side; confirms the field chases the defect class our preflight checks |
 | CAD-Llama, CADmium, GeoCAD | Generation-side |
 | OpenECAD | Generation-side; no LoRA model for CAD *verification* yet |
+| nasa/T2S | Low. Rank: adjacent (low). A design challenge, not a tool; see the note below the per-entry decisions |
 
 **Honest read, corrected 2026-07-25.** The differentiator is **one thing, and it is thin**: the
 epistemic framing. Generate-render-self-correct is commodity, and so is deterministic geometry
@@ -306,6 +310,32 @@ Per-entry decisions (Lines: [adjacent at e8c2104][g-adj]):
 | Agents-and-checks group (USDCraft v2, Forgis, Duygun, Molitor videos) | All adjacent (low); none changes the plan. USDCraft v2's self-improving loop may edit its own tests, which is why this repo rules out self-critique loops | 757-768 |
 | Marketplace re-sweep 2026-12-26 | All adjacent (low). AryaVora agentcad's licence rules out reusing its code here. Near plan 001 §12 item 7; no decision changes; the honesty rules stay | 782-812 |
 | CLI-Anything, blender-anything | Adjacent (low); tagging idea only, not planned; effect none | 826-848 |
+
+**nasa/T2S, the Text-to-Structure Design Challenge** (read at source 2026-12-31, v0.57 at
+[`ada84a9`][t2s]; no research copy holds it yet, so only the facts that bear on a decision are
+here). NASA Goddard published 18 real spacecraft bracket problems from its Evolved Structures
+work. Each case gives the requirements in the repo's own JSON format (fasteners, carried masses,
+load factors, material, limits, objective) and the keep-out volumes as a STEP file. A design must
+meet eight must-haves: strength, a first-mode floor and a mass limit where the case sets them,
+keep-outs, every fastener connected, material, manufacturable, installable. Passing designs rank
+by mass, or by first mode within the mass limit. Entries arrive through an issue form only; the
+maintainer re-runs the stress and modal analysis and lists the re-run numbers, not the entrant's.
+The dataset is CC0, the schemas Apache-2.0. Rank: adjacent (low). What bears on this project:
+
+- **Outside support for the premise** (plan 001 §3.1): the challenge ranks on its own re-run
+  of each entry's analysis, not on the entrant's numbers.
+- **Requirements a check can read, in part.** Mass, fastener connection and overlap with the
+  keep-out solids could be checked deterministically against the case files. The rule against
+  material behind a mounting slab needs the slabs identified first: the case files don't mark
+  them. Strength and first mode need FEA, which this gauge does not do (plan 001 keeps CAE
+  documented only), so any T2S check here would report them `SKIP`. An empty part would pass a
+  keep-out check, so that result means something only alongside the fastener check.
+- **Not a benchmark for this repo yet.** BENCH-3 (the next benchmark round) still waits for the
+  blind labels (#97), and no new runs go into the unlabelled queue.
+
+Owner 2026-12-31: record it here; draft questions on unclear rules for the owner to review
+(nothing is posted on the challenge repo without the owner's OK on the text); plan an adapter
+from T2S case files to gauge checks, plan only, no code. Effect on the plan: none until the owner approves that plan.
 
 ### 3.3 `earthtojake/text-to-cad` — the largest adjacent project
 
@@ -556,3 +586,4 @@ The full text as it stood here before the move is kept at commit `e8c2104`:
 [g-map]: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/engineering-ai-map.md
 [g-bench]: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/benchmarking.md
 [s38]: reference/landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22
+[t2s]: https://github.com/nasa/T2S/tree/ada84a97e5e713d8f86a57f9b7f81f3a26a92f6e
