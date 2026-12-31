@@ -1,7 +1,7 @@
 ---
 title: Landscape decisions — what this project adopts, rejects, holds and ranks
 purpose: The gauge's own decisions about the CAx landscape, kept here after the research moved to ai-agents-research
-status: decisions — dated; each entry's facts live in the research copy it links to (nasa/T2S excepted, §3.2)
+status: decisions — dated; each entry's facts live in the research copy it links to (nasa/T2S §3.2 and the CADGenBench note in §6 excepted)
 ---
 
 # Landscape decisions
@@ -314,7 +314,8 @@ Per-entry decisions (Lines: [adjacent at e8c2104][g-adj]):
 **nasa/T2S, the Text-to-Structure Design Challenge** (read at source 2026-12-31, v0.57 at
 [`ada84a9`][t2s]; no research copy holds it yet, so only the facts that bear on a decision are
 here). NASA Goddard published 18 real spacecraft bracket problems from its Evolved Structures
-work. Each case gives the requirements in the repo's own JSON format (fasteners, carried masses,
+work ([challenge README][t2s-ch], lines 5 and 9; [repo README][t2s-readme], lines 11 and 26).
+Each case gives the requirements in the repo's own JSON format (fasteners, carried masses,
 load factors, material, limits, objective) and the keep-out volumes as a STEP file. A design must
 meet eight must-haves: strength, a first-mode floor and a mass limit where the case sets them,
 keep-outs, every fastener connected, material, manufacturable, installable. Passing designs rank
@@ -529,6 +530,23 @@ only (119-156); our control parts test the checker on a smaller scale, and Workf
 Noncommercial) and data (CC BY-NC 4.0) can't be reused here (158-163); ArchLang's
 practices are things we don't yet do, recorded only (185-222). Effect on the plan: none.
 
+**CADGenBench, re-read at source 2026-12-31** ([README at `33304cf`][cgb]; owner 2026-12-31:
+add it here; the earlier reading is the CADGenBench line above). Like nasa/T2S (§3.2), it is an
+external task set with its own scoring: one STEP/BREP per sample from any tool, scored
+server-side against ground truth it keeps private, with rows unvalidated until a maintainer
+promotes them. The code is Apache-2.0; the data licence was not read at source. Rank: adjacent
+(medium). New since the earlier reading:
+
+- **Only validity carries over to the T2S adapter.** Plan 010 (proposed) also checks validity
+  first. CADGenBench's keep-in and keep-out sub-volumes sit in its private ground truth, so
+  this gauge cannot run that check on its samples.
+- **Its baseline loops until valid.** The reference generator rewrites its CAD code until the
+  artifact validates. That is generation, not checking; this gauge still runs no
+  auto-critique loop (`.claude/rules/verification-honesty.md`).
+
+Effect on the plan: none. It stays the candidate external task set named above if BENCH-3
+needs one, and BENCH-3 still waits for the blind labels (#97).
+
 ## 7. Engineering-AI map — scope
 
 Facts: [map][a-map]; its category table gives the reason each group is outside geometry
@@ -587,3 +605,6 @@ The full text as it stood here before the move is kept at commit `e8c2104`:
 [g-bench]: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/benchmarking.md
 [s38]: reference/landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22
 [t2s]: https://github.com/nasa/T2S/tree/ada84a97e5e713d8f86a57f9b7f81f3a26a92f6e
+[t2s-ch]: https://github.com/nasa/T2S/blob/ada84a97e5e713d8f86a57f9b7f81f3a26a92f6e/challenges/text-to-structure/README.md
+[t2s-readme]: https://github.com/nasa/T2S/blob/ada84a97e5e713d8f86a57f9b7f81f3a26a92f6e/README.md
+[cgb]: https://github.com/huggingface/cadgenbench/blob/33304cf771fc5639144b1df9611e347251052cf8/README.md

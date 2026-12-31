@@ -8,6 +8,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **CADGenBench re-read in landscape decisions §6 (owner, 2026-12-31).** A dated note pinned to
+  its README: STEP entries scored server-side against private ground truth; adjacent (medium);
+  only its validity gate carries over to the T2S adapter plan. The nasa/T2S entry now links
+  the two READMEs its provenance sentence rests on. Changes no check.
 - **Plan 010, a T2S adapter (proposed; owner, 2026-12-31: "Plan a T2S adapter").** A plan only:
   read a nasa/T2S bracket case and a candidate STEP, check mass, keep-outs (paired with fastener
   connection) and hole depth, report strength and first mode as `SKIP`, render the keep-outs
