@@ -129,7 +129,8 @@ class StepObstacle(_Open):
     """A keep-out volume from a STEP file supplied with the case, already in the case frame."""
 
     type: Literal["step"]
-    file: Annotated[str, Field(min_length=1)]
+    # A bare .step or .stp file name, as the T2S schema requires: no directory part.
+    file: Annotated[str, Field(pattern=r"^[^/\\]+\.([Ss][Tt][Ee][Pp]|[Ss][Tt][Pp])$")]
 
 
 class BoxObstacle(_Open):

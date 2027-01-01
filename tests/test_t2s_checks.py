@@ -206,6 +206,7 @@ def test_box_and_cone_obstacles_keep_their_geometry() -> None:
     assert loaded.obstacle_types == ("box", "cone", "step")
     box, cone, step = loaded.obstacles
     assert (box.length, box.width, box.height, box.rz) == (10, 20, 30, 45)  # type: ignore[union-attr]
+    assert (box.rx, box.ry) == (0, 0)  # type: ignore[union-attr]
     assert cone.end.radius == 0  # type: ignore[union-attr]
     assert step.file == "obstacles.step"  # type: ignore[union-attr]
 
@@ -215,9 +216,28 @@ def test_box_and_cone_obstacles_keep_their_geometry() -> None:
     [
         {"type": "step"},
         {"type": "step", "file": ""},
+        {"type": "step", "file": "../obstacles.step"},
+        {"type": "step", "file": "obstacles.txt"},
         {k: v for k, v in BOX.items() if k != "length (mm)"},
         {**BOX, "width (mm)": 0},
+        {**BOX, "height (mm)": 0},
+        {**BOX, "length (mm)": "10"},
         {"type": "cone", "start": CONE["start"]},
+        {**CONE, "end": {**CONE["end"], "radius (mm)": -1}},
+        {**CONE, "end": {**CONE["end"], "colour": "red"}},
+    ],
+    ids=[
+        "step-no-file",
+        "step-empty-file",
+        "step-file-with-path",
+        "step-file-not-step",
+        "box-no-length",
+        "box-zero-width",
+        "box-zero-height",
+        "box-length-as-text",
+        "cone-no-end",
+        "cone-negative-radius",
+        "cone-point-unknown-key",
     ],
 )
 def test_an_obstacle_missing_its_geometry_is_refused(obstacle: dict[str, Any]) -> None:
