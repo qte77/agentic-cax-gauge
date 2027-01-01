@@ -8,6 +8,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/), [Semantic Versi
 
 ### Added
 
+- **A nasa/T2S case reader, `bench/t2s_checks.py` (plan 010 row A; owner G0, 2027-01-01).**
+  Reads a T2S `problem.json` (schema 0.57 only; an unknown or missing version, a missing field,
+  or an unknown key in a block T2S closes is refused, exit 2). It reports every plan 010 row as
+  `SKIP` with its reason, beside the note that passing these checks does not mean the design
+  passes the challenge. The verdict is `review`, never green. Nothing is measured yet; CI tests
+  it on a hand-written case, and no T2S file is committed.
 - **CADGenBench re-read in landscape decisions §6 (owner, 2026-12-31).** A dated note pinned to
   its README: STEP entries scored server-side against private ground truth; adjacent (medium);
   only its validity gate carries over to the T2S adapter plan. The nasa/T2S entry now links

@@ -2,29 +2,38 @@
 title: Plan 010 — a T2S adapter, from NASA's bracket case files to gauge checks
 purpose: Decide whether and how the gauge reads a nasa/T2S case and a candidate bracket, runs the deterministic checks the case files allow, and renders the part with its keep-outs for a human
 created: 2026-12-31
-updated: 2026-12-31
-status: proposed — plan only, no code; building waits for the owner's approval of this plan (gate G0)
+updated: 2027-01-01
+status: in progress — owner gave G0 on 2027-01-01 (quoted in the Handoff); row A built; Q2–Q5 and G1 open, so rows B–D wait
 ---
 
 # Plan 010: a T2S adapter
 
 Plan of record: [001](001-v0.md). Landscape entry: nasa/T2S in
 [landscape decisions §3.2](../landscape-decisions.md#32-adjacent-projects). This plan proposes
-new scope while the project is paused on #97. Nothing here starts until the owner approves it
-(G0). The verification-honesty rule holds throughout: a passing check is necessary, not
-sufficient; an unsupplied bound reports `SKIP`; the word "verified" does not appear in a report.
+new scope while the project is paused on #97. Nothing here started until the owner approved it
+(G0, given 2027-01-01). The verification-honesty rule holds throughout: a passing check is
+necessary, not sufficient; an unsupplied bound reports `SKIP`; the word "verified" does not
+appear in a report.
 
 ## Handoff: read this first
 
 **Owner decision, 2026-12-31 (verbatim):** T2S = "Landscape entry only (Recommended), Draft
-Question issues, Plan a T2S adapter"; gates = "Stay paused (Recommended)". So this file is a
+Question issues, Plan a T2S adapter"; gates = "Stay paused (Recommended)". So this file was a
 plan, not a go-ahead to build.
 
-**State on 2026-12-31:** `main` is `0002aea`, with the T2S landscape entry merged (#247). Two draft
-questions for the T2S maintainer (how mounting slabs are marked, what tool space M8 assumes)
-are with the owner and not posted. The CAD extra (`build123d`) is not installed in the dev
-environment, and the dev disk has under 2 GB free, so any build needs the owner's disk decision
-first (G1).
+**Owner decision, 2027-01-01 (verbatim):** asked "Plan 010 … needs your G0 to start. Start it?",
+the owner answered "propose for 2 give go0 start"; #97 stays "Stay paused (Recommended)". Our
+reading, not the owner's words, and awaiting the owner's confirmation: G0 is given with the
+plan's proposed defaults, so Q1 is an exception to the pause like BENCH-MEP, and Q6 is the
+`bench/` pair. Q2–Q5 were asked the same day and not answered, so they stay open. Row A comes
+out the same under any answer to them; rows B–D do not.
+
+**State on 2027-01-01:** `main` is `03c69f2` (#247–#249 merged). Row A is built:
+`bench/t2s_checks.py` reads a case and reports every row as `SKIP`. It loads all 18 cases at the
+pinned commit, checked locally without committing them. Two draft questions for the T2S
+maintainer (how mounting slabs are marked, what tool space M8 assumes) are with the owner and
+not posted. The CAD extra (`build123d`) is not installed in the dev environment, so rows B and C
+need the owner's disk decision first (G1).
 
 ## 1. What T2S gives, and what the gauge can honestly say about it
 
@@ -106,9 +115,9 @@ in CI only through the decision layer; their measuring tests are marked and run 
 
 | Row | What | Done when |
 |---|---|---|
-| **G0** | Owner approves this plan (or changes it), with answers to Q1–Q6 | Owner answers recorded here, verbatim |
+| **G0** | Owner approves this plan (or changes it), with answers to Q1–Q6. **Given 2027-01-01** (Handoff, verbatim); Q1 and Q6 by our reading, awaiting confirmation; Q2–Q5 open | Owner answers recorded here, verbatim |
 | **G1** | Owner disk decision: where build123d installs (dev disk < 2 GB free) | Owner answer recorded; install location has ≥ 2 GB |
-| **A** | Case reader, and the T2S checks report (`bench/t2s_checks.py` output) with every row as `SKIP` and the report sentence | CI tests: a valid fixture loads; unknown version, missing field and unknown key in a strict block fail; the report lists every row; no "verified" |
+| ~~**A**~~ | ~~Case reader, and the T2S checks report (`bench/t2s_checks.py` output) with every row as `SKIP` and the report sentence~~ **shipped #PRNUM**. Beyond the plan: a missing `schema_version` is refused too (optional upstream); a name-only material loads with no density, so M3 reports `SKIP` "no density in case"; box and cone obstacles are read as types, not dropped | CI tests: a valid fixture loads; unknown version, missing field and unknown key in a strict block fail; the report lists every row; no "verified" |
 | **B** | Validity, one body, unit and frame checks, M3 mass, M8 hole depth | CI tests on facts: known-good and known-bad per check; invalid solid → dependents `SKIP`; no limit → `SKIP`; unknown size → `SKIP`; a non-mm unit converts, an unknown unit fails; a fastener outside the grown box fails. Marked local test measures fixtures |
 | **C** | M4 overlap, M5 hole faces, hole size; M3/M4 report `SKIP` unless M5 passes; the runner fails the run on any T2S `FAIL` | CI tests on facts: penetration deeper than the tolerance fails; touching passes; a hole outside the window fails; no size source → hole size `SKIP` with M3/M4 still judged; an empty part fails M5 and leaves M3/M4 `SKIP` |
 | **D** | Render overlay (package change: a second, translucent mesh in `check` and the viewer): keep-outs, fastener axes | Marked browser test: the overlay shows in every view; a human looks at one real case's report |
