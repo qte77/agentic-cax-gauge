@@ -2,29 +2,62 @@
 title: Plan 010 — a T2S adapter, from NASA's bracket case files to gauge checks
 purpose: Decide whether and how the gauge reads a nasa/T2S case and a candidate bracket, runs the deterministic checks the case files allow, and renders the part with its keep-outs for a human
 created: 2026-12-31
-updated: 2026-12-31
-status: proposed — plan only, no code; building waits for the owner's approval of this plan (gate G0)
+updated: 2027-01-01
+status: proposed — G0 not given; the owner asked for a proposed approach to starting (2027-01-01, quoted in the Handoff); row A built in draft PR #250, not merged; Q1–Q3 and Q6 open (Q2 and Q3 falsified, back with the owner), Q4, Q5 and G1 answered
 ---
 
 # Plan 010: a T2S adapter
 
 Plan of record: [001](001-v0.md). Landscape entry: nasa/T2S in
 [landscape decisions §3.2](../landscape-decisions.md#32-adjacent-projects). This plan proposes
-new scope while the project is paused on #97. Nothing here starts until the owner approves it
-(G0). The verification-honesty rule holds throughout: a passing check is necessary, not
-sufficient; an unsupplied bound reports `SKIP`; the word "verified" does not appear in a report.
+new scope while the project is paused on #97. Nothing here merges until the owner approves it
+(G0, not given). The verification-honesty rule holds throughout: a passing check is
+necessary, not sufficient; an unsupplied bound reports `SKIP`; the word "verified" does not
+appear in a report.
 
 ## Handoff: read this first
 
 **Owner decision, 2026-12-31 (verbatim):** T2S = "Landscape entry only (Recommended), Draft
-Question issues, Plan a T2S adapter"; gates = "Stay paused (Recommended)". So this file is a
+Question issues, Plan a T2S adapter"; gates = "Stay paused (Recommended)". So this file was a
 plan, not a go-ahead to build.
 
-**State on 2026-12-31:** `main` is `0002aea`, with the T2S landscape entry merged (#247). Two draft
-questions for the T2S maintainer (how mounting slabs are marked, what tool space M8 assumes)
-are with the owner and not posted. The CAD extra (`build123d`) is not installed in the dev
-environment, and the dev disk has under 2 GB free, so any build needs the owner's disk decision
-first (G1).
+**Owner decision, 2027-01-01 (verbatim):** asked "Plan 010 … needs your G0 to start. Start it?",
+the owner answered "propose for 2 give go0 start"; #97 stays "Stay paused (Recommended)". We first
+read that as G0 given and built row A. Asked again the same day, the owner answered: G0 reading
+= "propose an approach for g0 start"; Q2–Q4 = "Let me pick each"; Q5 = "Keep, size SKIP
+(Recommended)"; G1 = "/tmp, when row B starts (Recommended)". So **G0 is not given**: the owner
+wants a proposed approach to starting first, and Q2, Q3 and Q4 asked one at a time. Row A stays
+a draft PR (#250) until then. Q5: keep the tolerances proposed in §4, and hole size reports
+`SKIP` until a size source is chosen. G1: build123d installs under `/tmp` when row B starts.
+
+**Owner decision, 2027-01-01, third round (verbatim):** G0 approach = "discuss"; Q2 = "falsify ";
+Q3 = "falsify"; Q4 = "Add one real case (Recommended)". So Q4 is answered: one real case goes
+into a marked test, fetched at run time at the pinned commit. It is built only after G0. G0, Q2
+and Q3 went back to the owner with the findings below; no answer yet.
+
+**Falsification, 2027-01-01 (our reading of the public T2S record, not confirmed by the
+maintainer):**
+
+- Q2: nothing public shows how the maintainer finds a hole, and no published M5 verdict
+  contradicts the proxy. But this plan contradicts itself. Q2 says "at an accepted size", while
+  the M5 row in §1 leaves size to the hole-size row, which reports `SKIP` without a size source.
+  The maintainer's pre-screen of [PR #7][t2s-7] counts holes at accepted sizes. So the M5 row as
+  written is weaker than T2S's M5, and it gates M3 and M4. Row C also needs a concave-face test
+  (a solid coaxial boss is not a hole). The owner picks the fix.
+- Q3: the slab rule is partly published. The challenge README models an unknown mounting surface
+  as a plain 10 mm slab behind the fasteners, and the structures format's `mount_type` sets which
+  side is behind. One text-level geometry probe, not yet rerun, found the slabs in 3 of the 18
+  cases (a favourable sample).
+  Draft question 1's fallback rule is wrong for threaded fasteners: there "behind" points against
+  the install direction (case A68). For M8, the published verifications say the maintainer judges
+  installability, so an answer on tool space may still leave that row `SKIP`.
+
+**State on 2027-01-01:** `main` is `03c69f2` (#247–#249 merged). Row A is built in draft PR #250:
+`bench/t2s_checks.py` reads a case and reports every row as `SKIP`. It loads all 18 cases at the
+pinned commit, checked locally without committing them. Two draft questions for the T2S
+maintainer (how mounting slabs are marked, what tool space M8 assumes) are with the owner and
+not posted. The CAD extra (`build123d`) is not installed in the dev environment; per G1 it
+installs under `/tmp` when row B starts.
 
 ## 1. What T2S gives, and what the gauge can honestly say about it
 
@@ -106,9 +139,9 @@ in CI only through the decision layer; their measuring tests are marked and run 
 
 | Row | What | Done when |
 |---|---|---|
-| **G0** | Owner approves this plan (or changes it), with answers to Q1–Q6 | Owner answers recorded here, verbatim |
-| **G1** | Owner disk decision: where build123d installs (dev disk < 2 GB free) | Owner answer recorded; install location has ≥ 2 GB |
-| **A** | Case reader, and the T2S checks report (`bench/t2s_checks.py` output) with every row as `SKIP` and the report sentence | CI tests: a valid fixture loads; unknown version, missing field and unknown key in a strict block fail; the report lists every row; no "verified" |
+| **G0** | Owner approves this plan (or changes it), with answers to Q1–Q6. **Not given**: the owner asked for a proposed approach to starting (2027-01-01, Handoff, verbatim); Q5 answered; Q1–Q4 and Q6 open | Owner answers recorded here, verbatim |
+| **G1** | Owner disk decision: where build123d installs (dev disk < 2 GB free). **Answered 2027-01-01**: `/tmp`, when row B starts (Handoff, verbatim) | Owner answer recorded; install location has ≥ 2 GB |
+| **A** | Case reader, and the T2S checks report (`bench/t2s_checks.py` output) with every row as `SKIP` and the report sentence. **Built in draft PR #250, merges after G0.** Beyond the plan: a missing `schema_version` is refused too (optional upstream); types are strict (a number given as text is refused); a name-only material loads with no density, so when the case sets a mass limit M3 reports `SKIP` "no density in case"; step, box and cone obstacles are read with their geometry; `maximize_stiffness` without a mass limit is refused, as the schema requires | CI tests: a valid fixture loads; unknown version, missing field and unknown key in a strict block fail; the report lists every row; no "verified" |
 | **B** | Validity, one body, unit and frame checks, M3 mass, M8 hole depth | CI tests on facts: known-good and known-bad per check; invalid solid → dependents `SKIP`; no limit → `SKIP`; unknown size → `SKIP`; a non-mm unit converts, an unknown unit fails; a fastener outside the grown box fails. Marked local test measures fixtures |
 | **C** | M4 overlap, M5 hole faces, hole size; M3/M4 report `SKIP` unless M5 passes; the runner fails the run on any T2S `FAIL` | CI tests on facts: penetration deeper than the tolerance fails; touching passes; a hole outside the window fails; no size source → hole size `SKIP` with M3/M4 still judged; an empty part fails M5 and leaves M3/M4 `SKIP` |
 | **D** | Render overlay (package change: a second, translucent mesh in `check` and the viewer): keep-outs, fastener axes | Marked browser test: the overlay shows in every view; a human looks at one real case's report |
@@ -124,7 +157,7 @@ in CI only through the decision layer; their measuring tests are marked and run 
 - **Q3. Wait for the maintainer?** Post draft questions 1 and 2 first, so the slab and tool-space
   rows can be real checks instead of `SKIP`, or build with `SKIP` and revisit?
 - **Q4. One real case in a marked test,** fetched at run time at the pinned commit (CC0), or
-  synthetic fixtures only?
+  synthetic fixtures only? Answered 2027-01-01: add one real case (see the Handoff).
 - **Q5. Tolerances and size source.** All values here are ours, not T2S's. Keep-outs: judged on
   depth only, "the candidate meets no obstacle shrunk by 0.01 mm", with the overlap volume
   reported, not judged (a coincident mating face overlaps by a few mm³ of kernel noise). M8
