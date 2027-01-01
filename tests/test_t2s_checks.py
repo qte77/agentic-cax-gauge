@@ -184,14 +184,115 @@ def test_a_named_material_loads_without_a_density() -> None:
     assert load_case(_case(material="Some alloy")).density_kg_m3 is None
 
 
-def test_box_and_cone_obstacles_are_kept_not_dropped() -> None:
+BOX = {
+    "type": "box",
+    "center (mm)": {"x": 0, "y": 0, "z": 50},
+    "length (mm)": 10,
+    "width (mm)": 20,
+    "height (mm)": 30,
+    "rz": 45,
+}
+CONE = {
+    "type": "cone",
+    "start": {"location (mm)": {"x": 0, "y": 0, "z": 0}, "radius (mm)": 5},
+    "end": {"location (mm)": {"x": 0, "y": 0, "z": 40}, "radius (mm)": 0},
+}
+
+
+def test_box_and_cone_obstacles_keep_their_geometry() -> None:
     case = _case()
-    case["geometry"]["obstacles"] = [
-        {"type": "box", "center (mm)": {"x": 0, "y": 0, "z": 0}},
-        {"type": "cone"},
-        {"type": "step", "file": "obstacles.step"},
-    ]
-    assert load_case(case).obstacle_types == ("box", "cone", "step")
+    case["geometry"]["obstacles"] = [BOX, CONE, {"type": "step", "file": "obstacles.step"}]
+    loaded = load_case(case)
+    assert loaded.obstacle_types == ("box", "cone", "step")
+    box, cone, step = loaded.obstacles
+    assert (box.length, box.width, box.height, box.rz) == (10, 20, 30, 45)  # type: ignore[union-attr]
+    assert cone.end.radius == 0  # type: ignore[union-attr]
+    assert step.file == "obstacles.step"  # type: ignore[union-attr]
+
+
+@pytest.mark.parametrize(
+    "obstacle",
+    [
+        {"type": "step"},
+        {"type": "step", "file": ""},
+        {k: v for k, v in BOX.items() if k != "length (mm)"},
+        {**BOX, "width (mm)": 0},
+        {"type": "cone", "start": CONE["start"]},
+    ],
+)
+def test_an_obstacle_missing_its_geometry_is_refused(obstacle: dict[str, Any]) -> None:
+    case = _case()
+    case["geometry"]["obstacles"] = [obstacle]
+    with pytest.raises(CaseError):
+        load_case(case)
+
+
+@pytest.mark.parametrize(
+    ("block", "key"),
+    [
+        (("design_constraints",), "max_mass"),
+        (("material",), "density"),
+        (("geometry", "fixed_fasteners", 0), "location"),
+    ],
+)
+def test_a_python_field_name_is_not_a_key(block: tuple[Any, ...], key: str) -> None:
+    # Only the T2S key is read: `max_mass` is not `max_mass (kg)`.
+    case = _case()
+    node: Any = case
+    for part in block:
+        node = node[part]
+    if key == "density":
+        node.pop("density (kg/m^3)")
+    if key == "location":
+        node.pop("location (mm)")
+    node[key] = 1.0 if key != "location" else {"x": 0, "y": 0, "z": 0}
+    with pytest.raises(CaseError):
+        load_case(case)
+
+
+@pytest.mark.parametrize(
+    ("path", "value"),
+    [
+        (("design_constraints", "max_mass (kg)"), True),
+        (("design_constraints", "max_mass (kg)"), "0.2"),
+        (("geometry", "fixed_fasteners", 0, "location (mm)", "x"), "1"),
+        (("design_constraints", "max_mass (kg)"), float("inf")),
+        (("design_constraints", "safety_factor"), 0),
+        (("geometry", "fixed_fasteners", 0, "bolt_spec", "size"), ""),
+        (("geometry", "loading_interfaces"), []),
+        (("geometry", "loading_interfaces", 0, "load_fasteners"), []),
+    ],
+)
+def test_a_wrong_type_or_empty_value_is_refused(path: tuple[Any, ...], value: object) -> None:
+    case = _case()
+    node: Any = case
+    for key in path[:-1]:
+        node = node[key]
+    node[path[-1]] = value
+    with pytest.raises(CaseError):
+        load_case(case)
+
+
+def test_a_missing_loading_interfaces_list_is_refused() -> None:
+    case = _case()
+    del case["geometry"]["loading_interfaces"]
+    with pytest.raises(CaseError):
+        load_case(case)
+
+
+def test_maximize_stiffness_needs_a_mass_limit() -> None:
+    # The schema's one conditional rule: stiffness is maximised under a mass cap.
+    with pytest.raises(CaseError, match="max_mass"):
+        load_case(_case(optimization_criteria="maximize_stiffness"))
+    capped = _case(optimization_criteria="maximize_stiffness")
+    capped["design_constraints"]["max_mass (kg)"] = 0.3
+    assert load_case(capped).max_mass_kg == 0.3
+
+
+@pytest.mark.parametrize("version", [[], {}, 0.57, None])
+def test_a_schema_version_that_is_not_text_is_refused(version: object) -> None:
+    with pytest.raises(CaseError, match="schema_version"):
+        load_case(_case(schema_version=version))
 
 
 # --- the report -----------------------------------------------------------------------------
@@ -218,8 +319,8 @@ def test_an_all_skip_report_reads_review_never_green() -> None:
 
 def test_fea_rows_say_why() -> None:
     rows = _by_name(CASE)
-    assert "FEA" in rows["M1 strength"].detail
-    assert "FEA" in rows["M2 first mode"].detail
+    assert rows["M1 strength"].detail == "needs FEA, not done here"
+    assert rows["M2 first mode"].detail == "needs FEA, not done here"
     no_floor = _case()
     del no_floor["design_constraints"]["min_natural_frequency (Hz)"]
     assert "no floor in case" in _by_name(no_floor)["M2 first mode"].detail
@@ -229,7 +330,7 @@ def test_mass_skip_names_what_is_missing() -> None:
     assert "no mass limit in case" in _by_name(CASE)["M3 mass"].detail
     limited = _case()
     limited["design_constraints"]["max_mass (kg)"] = 0.2
-    assert "no mass limit" not in _by_name(limited)["M3 mass"].detail
+    assert _by_name(limited)["M3 mass"].detail == "not built yet (plan 010 row B)"
     named = _case(material={"name": "Some alloy"})
     named["design_constraints"]["max_mass (kg)"] = 0.2
     assert "no density in case" in _by_name(named)["M3 mass"].detail
@@ -268,9 +369,39 @@ def test_cli_prints_the_report_and_exits_0_with_no_fail(tmp_path: Path) -> None:
     assert FAIL not in {r["status"] for r in out["results"]}
 
 
-@pytest.mark.parametrize("case", ["{not json", _case(schema_version="9.9")])
+@pytest.mark.parametrize(
+    "case",
+    [
+        "{not json",
+        _case(schema_version="9.9"),
+        _case(schema_version=[]),
+        "[" * 100_000 + "]" * 100_000,
+    ],
+    # Short ids: pytest puts the test id in the child's environment, and a 200k-character id
+    # overflows it.
+    ids=["bad-json", "unknown-version", "version-not-text", "nested-too-deep"],
+)
 def test_cli_exits_2_when_the_case_cannot_be_read(tmp_path: Path, case: object) -> None:
+    # Exit 1 means a row failed; a case nothing was checked against must never look like that.
     done = _run(tmp_path, case)
-    assert done.returncode == 2
+    assert done.returncode == 2, done.stderr
     assert done.stdout == ""
-    assert done.stderr.strip()
+    assert "cannot read the case" in done.stderr
+
+
+def _cli(*args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, "-I", str(SCRIPT), *args],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def test_cli_exits_2_on_a_file_that_is_not_utf8_or_missing(tmp_path: Path) -> None:
+    latin = tmp_path / "latin.json"
+    latin.write_bytes(b'{"bracket_id": "\xe9"}')
+    for path in (latin, tmp_path / "absent.json"):
+        done = _cli(str(path))
+        assert done.returncode == 2, done.stderr
+        assert "cannot read the case" in done.stderr

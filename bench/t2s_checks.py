@@ -3,10 +3,11 @@
 Usage: uv run python -I bench/t2s_checks.py problem.json
 
 The case is a T2S `problem.json` in the challenge's structures format. The reader checks the
-fields this module uses. It refuses a `schema_version` it does not know, and a missing one,
-because the rules change between versions. It also refuses an unknown key in the blocks T2S
-itself closes (points, vectors, bolt specs, design constraints, materials), so a misspelled
-limit never turns into a quiet skip.
+fields this module uses, with strict types (a number given as text is refused). It refuses a
+`schema_version` it does not know, and a missing one, because the rules change between
+versions. It also refuses an unknown key inside the blocks T2S itself closes (points, vectors,
+bolt specs, design constraints, materials), so a misspelled limit there never turns into a
+quiet skip. Top-level and geometry keys it does not read are ignored, as T2S leaves them open.
 
 Row A measures nothing: every row reports `skip` with its reason, and the verdict is `review`.
 A report is never green: strength and first mode need FEA, which this gauge does not do, so the
@@ -72,13 +73,13 @@ Positive = Annotated[float, Field(gt=0, allow_inf_nan=False)]
 class _Closed(BaseModel):
     """A block T2S closes: an unknown key is refused."""
 
-    model_config = ConfigDict(extra="forbid", frozen=True, populate_by_name=True)
+    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
 
 
 class _Open(BaseModel):
     """A block T2S leaves open: keys this module does not read are ignored."""
 
-    model_config = ConfigDict(extra="ignore", frozen=True, populate_by_name=True)
+    model_config = ConfigDict(extra="ignore", frozen=True, strict=True)
 
 
 class Point3D(_Closed):
@@ -121,20 +122,52 @@ class LoadInterface(_Open):
     """A carried point mass and the fasteners that hold it."""
 
     load_name: str
-    load_fasteners: list[Fastener]
+    load_fasteners: Annotated[list[Fastener], Field(min_length=1)]
 
 
-class Obstacle(_Open):
-    """A keep-out volume; only its type is read here."""
+class StepObstacle(_Open):
+    """A keep-out volume from a STEP file supplied with the case, already in the case frame."""
 
-    type: Literal["step", "box", "cone"]
+    type: Literal["step"]
+    file: Annotated[str, Field(min_length=1)]
+
+
+class BoxObstacle(_Open):
+    """A box keep-out volume, rotated by `rx`, `ry`, `rz` degrees."""
+
+    type: Literal["box"]
+    center: Point3D = Field(alias="center (mm)")
+    length: Positive = Field(alias="length (mm)")
+    width: Positive = Field(alias="width (mm)")
+    height: Positive = Field(alias="height (mm)")
+    rx: Finite = 0.0
+    ry: Finite = 0.0
+    rz: Finite = 0.0
+
+
+class ConePoint(_Closed):
+    """One end of a cone or cylinder."""
+
+    location: Point3D = Field(alias="location (mm)")
+    radius: Annotated[float, Field(ge=0, allow_inf_nan=False)] = Field(alias="radius (mm)")
+
+
+class ConeObstacle(_Open):
+    """A cone keep-out volume (a cylinder when both radii are equal)."""
+
+    type: Literal["cone"]
+    start: ConePoint
+    end: ConePoint
+
+
+Obstacle = Annotated[StepObstacle | BoxObstacle | ConeObstacle, Field(discriminator="type")]
 
 
 class Geometry(_Open):
     """All geometry, in one frame, in millimetres."""
 
     fixed_fasteners: Annotated[list[Fastener], Field(min_length=1)]
-    loading_interfaces: list[LoadInterface] = []
+    loading_interfaces: Annotated[list[LoadInterface], Field(min_length=1)]
     obstacles: list[Obstacle] = []
 
 
@@ -174,6 +207,16 @@ class _Problem(_Open):
     geometry: Geometry
     material: CustomMaterial | NamedMaterial | str
     design_constraints: DesignConstraints = DesignConstraints()
+    optimization_criteria: Literal["minimize_mass", "maximize_stiffness"] = "minimize_mass"
+
+    @model_validator(mode="after")
+    def _stiffness_needs_a_mass_cap(self) -> _Problem:
+        if (
+            self.optimization_criteria == "maximize_stiffness"
+            and self.design_constraints.max_mass is None
+        ):
+            raise ValueError("maximize_stiffness needs design_constraints max_mass (kg)")
+        return self
 
 
 @dataclass(frozen=True)
@@ -183,6 +226,7 @@ class Case:
     bracket_id: str
     schema_version: str
     fasteners: tuple[Fastener, ...]
+    obstacles: tuple[StepObstacle | BoxObstacle | ConeObstacle, ...]
     obstacle_types: tuple[str, ...]
     density_kg_m3: float | None
     max_mass_kg: float | None
@@ -214,7 +258,7 @@ def load_case(raw: object) -> Case:
     if not isinstance(raw, dict):
         raise CaseError("the case is not a JSON object")
     version = cast("dict[str, object]", raw).get("schema_version")
-    if version not in KNOWN_VERSIONS:
+    if not isinstance(version, str) or version not in KNOWN_VERSIONS:
         known = ", ".join(sorted(KNOWN_VERSIONS))
         raise CaseError(f"schema_version {version!r} is not one this reader knows ({known})")
     try:
@@ -229,6 +273,7 @@ def load_case(raw: object) -> Case:
         bracket_id=p.bracket_id,
         schema_version=p.schema_version,
         fasteners=tuple(fasteners),
+        obstacles=tuple(p.geometry.obstacles),
         obstacle_types=tuple(o.type for o in p.geometry.obstacles),
         density_kg_m3=p.material.density if isinstance(p.material, CustomMaterial) else None,
         max_mass_kg=dc.max_mass,
@@ -282,7 +327,9 @@ def main(argv: list[str]) -> int:
         return 2
     try:
         case = load_case(json.loads(Path(argv[1]).read_text(encoding="utf-8")))
-    except (OSError, json.JSONDecodeError, CaseError) as err:
+    # ValueError covers bad JSON, a file that is not UTF-8 and CaseError; RecursionError covers
+    # JSON nested too deep to parse. Each means nothing was checked, so exit 2, never 1.
+    except (OSError, ValueError, RecursionError) as err:
         print(f"t2s_checks: cannot read the case: {err}", file=sys.stderr)
         return 2
     out = report(case)
